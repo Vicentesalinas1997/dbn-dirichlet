@@ -35,8 +35,8 @@ No collaborators are invited by this archive's tools.
 - `src/reference_snapshot/`: unchanged current GP/Python sources, one file per
   program. Current sources are not automatically assumed to be the historical
   sources that produced every certificate.
-- `src/verification/`: maintained AB/C kernels checked against the reference
-  programs, not yet substituted into historical proof runs.
+- `src/verification/`: maintained AB/C, derivative, geometry and region-(a) modules.
+  New integrated runs are separate from preserved historical proof runs.
 - `historical/workspace/`: byte-preserved evidence, configurations, GP meshes,
   and producer-source snapshots reached from the retained table. Old absolute
   paths inside these files are retained as historical data.
@@ -104,8 +104,8 @@ The current working TeX is identified by `manuscript/current.json`; see
 [the C audit](docs/formula-audit-c.md).
 The original `Main.tex` is preserved byte-for-byte. The new draft clarifies
 endpoint rules, the removable limit and the conservative GP bounds, without
-changing tables or certificates. The maintained AB/C kernels are checked but
-are not yet substituted into the historical full proof programs.
+changing tables or certificates. The maintained AB/C kernels are checked and are used by the separate
+integrated region-(a) verifier. Historical full proof programs remain unchanged.
 
 
 The type-C audit separates the pointwise bound, the uniform ordinate envelope
@@ -127,5 +127,14 @@ interpolation have been reviewed. See [the derivative audit](docs/formula-audit-
 and run `.venv/bin/python scripts/audit_derivatives.py` for the recorded checks.
 All 255 linked retained configurations have constant natural M on their boxes:
 253 use 3989 and two use 3988. This is geometry, not a replay of every proof.
-The maintained integer-boundary guards are not yet integrated into the frozen
-full verifiers; future genuinely variable-M runs need that integration.
+The maintained integer-boundary guards are now used by the separate region-(a)
+verifier. Historical full verifiers remain unchanged. Variable-M coverage has
+focused geometry tests; a fresh L-function proof run with changing M is still pending.
+
+## Integrated region-(a) workflow
+
+Use `scripts/run_integrated_case.py` for the new m=4 and composed d=-7
+workflow. It freezes exact inputs and sources, runs the maintained region-(a)
+and full-left-edge verifier, recomputes (b),(c) using the preserved source,
+and checks component coverage. See [the integration guide](docs/integrated-verifier-es.md).
+The historical replay command remains available for its original purpose.

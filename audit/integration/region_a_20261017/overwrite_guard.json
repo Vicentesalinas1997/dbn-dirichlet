@@ -1,0 +1,9 @@
+{
+  "check": "started_run_not_silently_resumed",
+  "passed": true,
+  "command": "scripts/run_integrated_case.py --case m4 --run-name m004_integrated_20261017 --execute-prepared",
+  "observed_returncode": 1,
+  "observed_exception": "FileExistsError: A started run is never silently resumed.",
+  "retained_certificate_sha256": "83764d19f2b929d2cdd0081d9148346fbc46e549fd8d698d46eea516cc4d5709",
+  "certificate_unchanged": true
+}

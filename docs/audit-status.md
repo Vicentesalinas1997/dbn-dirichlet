@@ -172,3 +172,32 @@ The current manuscript is identified by `manuscript/current.json` and is
 or historical proof source was changed. Upstream analytic inputs, complete
 certificate provenance/composition audits and the clean reviewer package
 remain open. See `docs/formula-audit-derivatives.md` for the precise scope.
+
+
+## Checkpoint 9: maintained region-(a) integration and fresh runs
+
+The separate maintained verifier now imports the reviewed AB, C and derivative
+kernels, enumerates every positive-width stripe with Arb, reconstructs the
+mathematical endpoint anchors and recomputes the boundary values and winding
+intervals. It does not use GP function values or GP derivative/error bounds.
+The full left edge is independently verified for the b/c input.
+
+Fresh sequential runs for m=4,d=-4 and the composed d=-7 case passed (a),
+the full left edge and (b),(c). The latter two regions still run the preserved
+source, with actual 256-bit precision recorded. Exact tuple, block adjacency,
+parent inclusion and source-hash checks precede the combined certificates.
+The retained lambda pairs remain 0.26 and 0.28097; both cover the numerical
+requirements for caps 1 and 3/4, the latter conditional on the initial strip.
+
+Thirty targeted integration controls exercised missing stripes, a positive
+1e-50 time stripe, collapsed endpoint identities, winding rejection and
+inconclusive integer decisions. No fresh L-function proof with changing M
+was run; no other historical table row was recertified. Historical sources,
+certificates, figures and tables remain unchanged. The current manuscript
+also remains byte-identical because its latest derivative/interpolation
+text already describes these rules.
+
+See `docs/integrated-verifier-es.md` and
+`audit/integration/region_a_20261017/replays.json`. Upstream Riemann--Siegel,
+contour/coefficient and Stirling inputs, the remaining provenance/reuse
+chains and the complete private reviewer package remain open.

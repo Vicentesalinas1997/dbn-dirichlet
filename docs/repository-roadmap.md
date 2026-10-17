@@ -9,7 +9,8 @@ It is not yet a complete review package or a fully maintained numerical suite.
 - An indexed local evidence archive with hashes; the complete bulk archive
   is not yet uploaded to GitHub.
 - Documented individual interval replays and coverage audits for m=4,d=-4
-  and the composed m=7,d=-7 case.
+  and the composed m=7,d=-7 case. A separate integrated region-(a) workflow
+  now uses the reviewed kernels; see `integrated-verifier-es.md`.
 - A project-local Python environment, pinned dependencies and clearly named
   entry points for preparation, replay, coverage and archive integrity.
 - GP preparation from an exact case JSON into an isolated new run folder.
@@ -38,8 +39,9 @@ It is not yet a complete review package or a fully maintained numerical suite.
    both discriminants for a shared conductor, and an actual change of M.
    All current linked configurations have fixed M. A geometric variable-M
    test has been added, but a one-M proof replay does not establish every
-   variable-M edge case. Integrate the interval integer-boundary guards
-   before claiming coverage for arbitrary future multi-M runs.
+   variable-M edge case. The separate maintained verifier now integrates the integer-boundary guards
+   and reconstructs endpoints. A fresh L-function run with changing M and
+   additional representative cases are still required before a general release.
 
 These steps give a sound working basis for searching better parameters. New
 searches need not wait for every historical case to be replayed, but failed

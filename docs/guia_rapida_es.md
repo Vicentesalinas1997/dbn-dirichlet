@@ -163,3 +163,19 @@ de las configuraciones retenidas. No reejecuta todas las regiones.
 El borrador vigente es `manuscript/Main_derivatives_interpolation.tex`,
 identificado por `manuscript/current.json`. Véase [el alcance y las cautelas
 para M variable](formula-audit-derivatives.md).
+
+## Ejecutar el verificador integrado
+
+La entrada nueva para repetir el cálculo con los núcleos revisados es:
+
+```sh
+.venv/bin/python scripts/run_integrated_case.py --case m4 --run-name m004_integrated_trial02
+.venv/bin/python scripts/run_integrated_case.py --case m7 --run-name m007_integrated_trial02
+```
+
+Espera el término de un caso antes de ejecutar el siguiente y usa carpetas
+nuevas. No hace falta ejecutar GP para estas dos mallas guardadas. El cálculo
+repite (a), el lado izquierdo y (b),(c); no vuelve a buscar los parámetros.
+Los detalles, los módulos y las limitaciones están en [la guía del verificador
+integrado](integrated-verifier-es.md). La entrada histórica `reproduce_case.py`
+sigue conservando sus repeticiones originales y no las reemplaza.

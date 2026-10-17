@@ -52,3 +52,12 @@ The maintained entry points in `scripts/` now expose the individual m=4 and
 m=7 replays without changing archived originals. See `guia_rapida_es.md`.
 Parameter searches and plot production have not yet been migrated to this
 interface; they remain a later audit step.
+
+## Integrated verifier
+
+The separately maintained `certify_region_a.py` now applies the reviewed
+AB/C and derivative kernels, certified stripe enumeration and mathematical
+endpoint anchors. `run_integrated_case.py` freezes a documented case, executes
+that verifier and the preserved b/c program, and validates the composition.
+See `integrated-verifier-es.md`. Historical replay programs are unchanged;
+the presence of a new entry point does not recertify the full table.

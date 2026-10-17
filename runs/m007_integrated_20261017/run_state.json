@@ -1,0 +1,61 @@
+{
+  "status": "passed_numerical_regions",
+  "started_at_utc": "2026-10-17T18:29:50.781856+00:00",
+  "producer_manifest_sha256": "2c019feaa2f4395ac9071ebf72ed3fc39ed70c4358ec40ad5d7c6a7825dcc1b3",
+  "stages": [
+    {
+      "name": "region_a",
+      "command": [
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/.venv/bin/python",
+        "-u",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/code/scripts/certify_region_a.py",
+        "--config",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/parent/selected_candidate.json",
+        "--output",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/parent",
+        "--mesh-dir",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/parent/gp_region_a_full_boundary_time"
+      ],
+      "status": "passed",
+      "started_at_utc": "2026-10-17T18:29:50.782051+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 72.03203116706572,
+      "finished_at_utc": "2026-10-17T18:31:02.814805+00:00"
+    },
+    {
+      "name": "full_left_edge",
+      "command": [
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/.venv/bin/python",
+        "-u",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/code/scripts/certify_region_a.py",
+        "--config",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/candidate/selected_candidate.json",
+        "--output",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/candidate",
+        "--left-segments",
+        "722"
+      ],
+      "status": "passed",
+      "started_at_utc": "2026-10-17T18:31:02.815381+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 2.8990540420636535,
+      "finished_at_utc": "2026-10-17T18:31:05.714597+00:00"
+    },
+    {
+      "name": "regions_bc",
+      "command": [
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/.venv/bin/python",
+        "-u",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_integrated_20261017/code/preserved_bc/05_certify_regions_bc.py"
+      ],
+      "status": "passed",
+      "started_at_utc": "2026-10-17T18:31:05.714968+00:00",
+      "returncode": 0,
+      "elapsed_seconds": 58.81584537506569,
+      "finished_at_utc": "2026-10-17T18:32:04.467005+00:00"
+    }
+  ],
+  "certificate": "combined_certificate.json",
+  "certificate_sha256": "4ec9fa8e5c270f2327c4b4728ee7d21432dfa42756103ce07a4bb87ccfd84c14",
+  "finished_at_utc": "2026-10-17T18:32:04.494506+00:00"
+}

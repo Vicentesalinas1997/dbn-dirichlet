@@ -1,0 +1,109 @@
+Arb precision: 256 bits; m=4, d=-4; D=1; M1=530969
+  Arb coefficient tables: 10000/200000
+  Arb coefficient tables: 20000/200000
+  Arb coefficient tables: 30000/200000
+  Arb coefficient tables: 40000/200000
+  Arb coefficient tables: 50000/200000
+  Arb coefficient tables: 60000/200000
+  Arb coefficient tables: 70000/200000
+  Arb coefficient tables: 80000/200000
+  Arb coefficient tables: 90000/200000
+  Arb coefficient tables: 100000/200000
+  Arb coefficient tables: 110000/200000
+  Arb coefficient tables: 120000/200000
+  Arb coefficient tables: 130000/200000
+  Arb coefficient tables: 140000/200000
+  Arb coefficient tables: 150000/200000
+  Arb coefficient tables: 160000/200000
+  Arb coefficient tables: 170000/200000
+  Arb coefficient tables: 180000/200000
+  Arb coefficient tables: 190000/200000
+  Arb coefficient tables: 200000/200000
+Arb region (b): testing M=3989..4308
+  subdividing failed block M=3989..4308; top=[0.4808127024092288920804171327700934102199331661848561068983239542669 +/- 3.19e-68], bottom=[-0.014920612165654420067958711706290166904200108118983330198826773194465627 +/- 4.32e-73]
+  subdividing failed block M=3989..4148; top=[0.4815182447406501419156671166062236597375670971628049242380963143030 +/- 2.09e-68], bottom=[-0.005760153701327273385762909086500996033996091776970762597887833216290100 +/- 4.30e-73]
+  subdividing failed block M=3989..4068; top=[0.4818514940025567567883816656162010981570812024435634047112066773707 +/- 2.13e-68], bottom=[-0.001062481493347849068790813421877835382511471409861426169932761168505377 +/- 1.01e-73]
+Arb region (b): testing M=4029..4351
+  subdividing failed block M=4029..4351; top=[0.4814207428120351722045999877173093813302955412114590426890886924736 +/- 4.18e-68], bottom=[-0.012122849973120952016977532755798832523129606733358252485685393157557979 +/- 1.71e-73]
+  subdividing failed block M=4029..4190; top=[0.4821164501182371330359359279076939578038981537889010582579677668026 +/- 4.67e-68], bottom=[-0.002981465339206067162494802592527603257297401140535240637344025916053852 +/- 1.76e-73]
+Arb region (b): testing M=4110..4438
+  subdividing failed block M=4110..4438; top=[0.4826302711813870007526579543162912160825469423794252309459116107481 +/- 2.13e-68], bottom=[-0.006104220154675347668189070959863429731884940311725803209647409783424386 +/- 1.54e-73]
+Arb region (b): testing M=4275..4617
+Arb region (b): testing M=4618..4987
+Arb region (b): certified 5 blocks; M=4618..4987
+Arb region (b): testing M=4988..5387
+Arb region (b): testing M=5388..5819
+Arb region (b): testing M=5820..6285
+Arb region (b): testing M=6286..6788
+Arb region (b): testing M=6789..7332
+Arb region (b): certified 10 blocks; M=6789..7332
+Arb region (b): testing M=7333..7919
+Arb region (b): testing M=7920..8553
+Arb region (b): testing M=8554..9238
+Arb region (b): testing M=9239..9978
+Arb region (b): testing M=9979..10777
+Arb region (b): certified 15 blocks; M=9979..10777
+Arb region (b): testing M=10778..11640
+Arb region (b): testing M=11641..12572
+Arb region (b): testing M=12573..13578
+Arb region (b): testing M=13579..14665
+Arb region (b): testing M=14666..15839
+Arb region (b): certified 20 blocks; M=14666..15839
+Arb region (b): testing M=15840..17107
+Arb region (b): testing M=17108..18476
+Arb region (b): testing M=18477..19955
+Arb region (b): testing M=19956..21552
+Arb region (b): testing M=21553..23277
+Arb region (b): certified 25 blocks; M=21553..23277
+Arb region (b): testing M=23278..25140
+Arb region (b): testing M=25141..27152
+Arb region (b): testing M=27153..29325
+Arb region (b): testing M=29326..31672
+Arb region (b): testing M=31673..34206
+Arb region (b): certified 30 blocks; M=31673..34206
+Arb region (b): testing M=34207..36943
+Arb region (b): testing M=36944..39899
+Arb region (b): testing M=39900..43092
+Arb region (b): testing M=43093..46540
+Arb region (b): testing M=46541..50264
+Arb region (b): certified 35 blocks; M=46541..50264
+Arb region (b): testing M=50265..54286
+Arb region (b): testing M=54287..58629
+Arb region (b): testing M=58630..63320
+Arb region (b): testing M=63321..68386
+Arb region (b): testing M=68387..73857
+Arb region (b): certified 40 blocks; M=68387..73857
+Arb region (b): testing M=73858..79766
+Arb region (b): testing M=79767..86148
+Arb region (b): testing M=86149..93040
+Arb region (b): testing M=93041..100484
+Arb region (b): testing M=100485..108523
+Arb region (b): certified 45 blocks; M=100485..108523
+Arb region (b): testing M=108524..117205
+Arb region (b): testing M=117206..126582
+Arb region (b): testing M=126583..136709
+Arb region (b): testing M=136710..147646
+Arb region (b): testing M=147647..159458
+Arb region (b): certified 50 blocks; M=147647..159458
+Arb region (b): testing M=159459..172215
+Arb region (b): testing M=172216..185993
+Arb region (b): testing M=185994..200873
+Arb region (b): testing M=200874..216943
+Arb region (b): testing M=216944..234299
+Arb region (b): certified 55 blocks; M=216944..234299
+Arb region (b): testing M=234300..253044
+Arb region (b): testing M=253045..273288
+Arb region (b): testing M=273289..295152
+Arb region (b): testing M=295153..318765
+Arb region (b): testing M=318766..344267
+Arb region (b): certified 60 blocks; M=318766..344267
+Arb region (b): testing M=344268..371809
+Arb region (b): testing M=371810..401554
+Arb region (b): testing M=401555..433679
+Arb region (b): testing M=433680..468374
+Arb region (b): testing M=468375..505845
+Arb region (b): certified 65 blocks; M=468375..505845
+Arb region (b): testing M=505846..530969
+Region-(b)/(c) certificate: /Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m004_integrated_20261017/candidate/arb_certification_m4_d-4/regions_bc_certificate_m4_d-4.json
+Combined certificate: /Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m004_integrated_20261017/candidate/arb_certification_m4_d-4/certificate_m4_d-4_all.json
+Status: passed

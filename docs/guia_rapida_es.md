@@ -128,3 +128,16 @@ Repite las comparaciones de las cotas AB y el control del límite theta=0.
 No ejecuta nuevas certificaciones de regiones. El texto actualizado está en
 `manuscript/Main_error_bounds_AB.tex`; `manuscript/current.json` identifica
 esa versión. Véase [la explicación de la auditoría AB](formula-audit-ab.md).
+
+
+## Revisar las fórmulas C
+
+```sh
+.venv/bin/python scripts/audit_c_errors.py
+```
+
+Compara las expresiones C, sus constantes y los programas conservados. No
+recalcula las regiones completas. El borrador actual pasa a ser
+`manuscript/Main_error_bounds_ABC.tex`, como indica `manuscript/current.json`.
+La [explicación del paso C](formula-audit-c.md) distingue la cota puntual,
+la envolvente por ordenadas y el uso de los extremos temporales.

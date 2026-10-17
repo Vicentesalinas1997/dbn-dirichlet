@@ -20,8 +20,9 @@ It is not yet a complete review package or a fully maintained numerical suite.
 
 1. **Check the error formulas against the manuscript.** Match e_A+e_B,
    e_C, the C0 majorants, derivative bounds and temporal endpoint choices.
-   The AB step is now documented in `formula-audit-ab.md`; its upstream
-   dependencies and the other terms remain open. Record when a program uses
+   The AB and C correspondence steps are documented in `formula-audit-ab.md`
+   and `formula-audit-c.md`; upstream dependencies and derivative estimates
+   remain open. Record when a program uses
    a valid coarser bound rather than the printed pointwise expression. Do not
    optimize those bounds before documenting this.
 2. **Expose one complete new-candidate workflow.** From one exact configuration:

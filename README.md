@@ -35,7 +35,7 @@ No collaborators are invited by this archive's tools.
 - `src/reference_snapshot/`: unchanged current GP/Python sources, one file per
   program. Current sources are not automatically assumed to be the historical
   sources that produced every certificate.
-- `src/verification/`: maintained AB kernels checked against the reference
+- `src/verification/`: maintained AB/C kernels checked against the reference
   programs, not yet substituted into historical proof runs.
 - `historical/workspace/`: byte-preserved evidence, configurations, GP meshes,
   and producer-source snapshots reached from the retained table. Old absolute
@@ -53,7 +53,8 @@ No collaborators are invited by this archive's tools.
 - `scripts/`: maintained entry points: `check_archive.py`, `reproduce_case.py`,
   `audit_case.py` and `prepare_gp_run.py`. Individual replay currently supports
   m=4 and m=7; GP preparation accepts an explicit admissible case configuration.
-  `audit_ab_errors.py` checks AB formulas and their removable limit.
+  `audit_ab_errors.py` checks AB formulas and their removable limit;
+  `audit_c_errors.py` checks the type-C formulas and constants.
 - `runs/`: isolated replay inputs, frozen sources, logs and interval outputs.
 - `tools/`: internal archive, replay and coverage implementations.
 - `environment/`: observed environment information, explicitly distinguished
@@ -96,11 +97,18 @@ in those checks. See [the remaining work](docs/repository-roadmap.md) before
 interpreting a new candidate as certified.
 
 
-## Working manuscript and AB formula audit
+## Working manuscript and AB/C formula audits
 
-The updated working TeX is `manuscript/Main_error_bounds_AB.tex`; see
-`manuscript/current.json` and [the AB audit](docs/formula-audit-ab.md).
+The current working TeX is `manuscript/Main_error_bounds_ABC.tex`; see
+`manuscript/current.json`, [the AB audit](docs/formula-audit-ab.md) and
+[the C audit](docs/formula-audit-c.md).
 The original `Main.tex` is preserved byte-for-byte. The new draft clarifies
 endpoint rules, the removable limit and the conservative GP bounds, without
-changing tables or certificates. The maintained AB kernels are checked but
+changing tables or certificates. The maintained AB/C kernels are checked but
 are not yet substituted into the historical full proof programs.
+
+
+The type-C audit separates the pointwise bound, the uniform ordinate envelope
+and the whole-time-cell bound. The original source choices for C0 are retained
+and documented: logarithmic in region (a), coarser 3.33*sqrt(m) in (b),(c).
+No full proof run or parameter search was repeated in this formula audit.

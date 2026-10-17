@@ -113,3 +113,25 @@ Three LaTeX passes succeeded without undefined references; changed PDF pages
 were inspected. See `docs/formula-audit-ab.md` for scope and remaining work:
 the upstream lemmas, e_C, derivative estimates and other proof dependencies
 are not all independently audited by this step.
+
+
+## Checkpoint 6: type-C formula correspondence
+
+The two sigma contributions, their leading terms and S(y) combine consistently.
+The M0/Mt prefactor cancellation and the x/y/t monotonicities were checked.
+An exact inequality mT'/(2pi)>=360/pi>81 replaces a rounded threshold in the
+working manuscript. The uniform-in-ordinate envelope is distinguished from
+its pointwise counterpart; the earliest-time/lowest-ordinate rule is explicit.
+
+Both documented verifier implementations use valid C0 choices: the logarithmic
+bound for (a) and the uniform 3.33*sqrt(m) bound for (b),(c). Scalar checks
+support the manuscript's analytic proof of that constant over 3<=m<=400000.
+The maintained kernels passed 214 formula, constant, correspondence and
+control-point checks. These are not a replacement for continuous-domain
+arguments or full zero-free-region certification.
+
+The current draft is `Main_error_bounds_ABC.tex`, retaining the AB changes
+and adding six local C-related changes. No tables, figures, labels or
+historical proof outputs were changed. Upstream contour/coefficient/Stirling
+inputs, derivative estimates and broader certificate provenance remain open.
+The new kernels have not been silently integrated into historical verifiers.

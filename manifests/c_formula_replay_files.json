@@ -1,0 +1,82 @@
+[
+  {
+    "repository_path": "audit/formulas/c/checks.json",
+    "bytes": 25942,
+    "sha256": "9adf984d31b637595efd8ad3fde14f31cfc4808307636398a2e203f92f83f743"
+  },
+  {
+    "repository_path": "audit/formulas/c/compilation.json",
+    "bytes": 237,
+    "sha256": "55bfd816512b32a6384b627cd4f303046f24ed63faa7735a9dd6a01eb758a9cc"
+  },
+  {
+    "repository_path": "audit/formulas/c/gp_diagnostic/compare_c.gp",
+    "bytes": 38306,
+    "sha256": "39c9c3d656adf802005ed96f72223c82aa1cc70d6402157ddadd1382c7ba9fee"
+  },
+  {
+    "repository_path": "audit/formulas/c/gp_diagnostic/selected_candidate.gp",
+    "bytes": 93,
+    "sha256": "d8f804fe60905545e6fdf37c40ac2b03e9fcd04658de99cfddefffcce2474fee"
+  },
+  {
+    "repository_path": "audit/formulas/c/gp_diagnostic/stderr.txt",
+    "bytes": 132,
+    "sha256": "3d6a82b2ffc98cdf77d43074ab154a940a4fb665fbcc27b3e3b7170081b92353"
+  },
+  {
+    "repository_path": "audit/formulas/c/gp_diagnostic/stdout.txt",
+    "bytes": 363,
+    "sha256": "14b0d15b407e70db38704a21f2bca69f14a8036f1376be47bb3ed0e0d9b2ccb5"
+  },
+  {
+    "repository_path": "audit/formulas/c/manuscript_changes.diff",
+    "bytes": 3498,
+    "sha256": "4df06a3274ddd0ba1925df157e5ad362fbdb951a5ad8b714dc98cec9271639dd"
+  },
+  {
+    "repository_path": "audit/formulas/c/manuscript_changes.json",
+    "bytes": 999,
+    "sha256": "faef36f361bd5533918a09f04a8905015db033e51e7d68b7350231cec7cbf770"
+  },
+  {
+    "repository_path": "audit/formulas/c/mutable_inventory_refresh.json",
+    "bytes": 420,
+    "sha256": "c67685c700eba762308d38e9150b1c9da2b2972eb0aeb40ed9c3d92a40fdb968"
+  },
+  {
+    "repository_path": "audit/formulas/c/pdf_pages.json",
+    "bytes": 256,
+    "sha256": "fdbbcae3d2ae3b021773c68030c5d540d08c1470868eecbce2e96c643d74c228"
+  },
+  {
+    "repository_path": "audit/formulas/c/scope_checks.json",
+    "bytes": 218,
+    "sha256": "aab000a74c94cbb255ca6d4f550f25cbad5bf3307a54d7937d0b5b24bf1e372f"
+  },
+  {
+    "repository_path": "docs/formula-audit-c.md",
+    "bytes": 6378,
+    "sha256": "23439475f61410683a5a651d4fdfaa9624d989255c0afd37be77df091e8fc605"
+  },
+  {
+    "repository_path": "manuscript/Main_error_bounds_ABC.tex",
+    "bytes": 294458,
+    "sha256": "e4317954f4bcafe3785904c0b5dce4b36e1307a19193e1cb44575384cfc8a4ea"
+  },
+  {
+    "repository_path": "manuscript/current.json",
+    "bytes": 228,
+    "sha256": "437e30b201e954193dfda58aba57b7eb211d7d1dd44b0f51762b7e6c9b759117"
+  },
+  {
+    "repository_path": "scripts/audit_c_errors.py",
+    "bytes": 9896,
+    "sha256": "577625e3926079837c00f4fb91f022ad9a52196eb1e3090c9f1a90d0fc986c74"
+  },
+  {
+    "repository_path": "src/verification/c_errors.py",
+    "bytes": 4205,
+    "sha256": "ac85864cebab96d184e049d0c0d4f790ef9c9a7fc168ea4dd7909a2dcc7fe523"
+  }
+]

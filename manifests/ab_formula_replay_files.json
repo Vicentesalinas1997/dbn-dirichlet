@@ -61,8 +61,8 @@
   },
   {
     "repository_path": "manuscript/current.json",
-    "bytes": 212,
-    "sha256": "b23f492d6cf9001ffb7fd8c2f9fdb062dae96048cd32f9bda957d84bc82c4ce2"
+    "bytes": 228,
+    "sha256": "437e30b201e954193dfda58aba57b7eb211d7d1dd44b0f51762b7e6c9b759117"
   },
   {
     "repository_path": "scripts/audit_ab_errors.py",

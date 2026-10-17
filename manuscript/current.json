@@ -1,6 +1,6 @@
 {
-  "file": "Main_error_bounds_AB.tex",
-  "sha256": "90e3db9a553bf7e575675836ce5d94ddb8bb38eb081070dce48d5d4586881de5",
-  "previous_snapshot": "Main.tex",
-  "audit": "audit/formulas/ab/manuscript_changes.json"
+  "file": "Main_error_bounds_ABC.tex",
+  "sha256": "e4317954f4bcafe3785904c0b5dce4b36e1307a19193e1cb44575384cfc8a4ea",
+  "previous_snapshot": "Main_error_bounds_AB.tex",
+  "audit": "audit/formulas/c/manuscript_changes.json"
 }

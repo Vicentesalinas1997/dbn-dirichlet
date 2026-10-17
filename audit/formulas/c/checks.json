@@ -1,0 +1,955 @@
+{
+  "status": "passed",
+  "scope": "type-C algebra, scalar constants, local program correspondence and diagnostic controls",
+  "upstream_contour_theorems_independently_certified": false,
+  "full_zero_free_regions_rerun": false,
+  "monotonicity_proved_by_point_sampling": false,
+  "historical_certificates_modified": false,
+  "maintained_kernels_integrated_into_historical_verifiers": false,
+  "GP_status": "executed_float_diagnostics_only",
+  "GP_version": "2.17.4",
+  "precision_bits": 256,
+  "checks": [
+    {
+      "check": "Euler_decimal_is_upper",
+      "passed": true
+    },
+    {
+      "check": "V_positive_at_minimum_x_t",
+      "passed": true
+    },
+    {
+      "check": "ordinate_monotonicity_power_dominates_S",
+      "passed": true
+    },
+    {
+      "check": "ordinate_monotonicity_lambda_bound",
+      "passed": true
+    },
+    {
+      "check": "A0_bracket",
+      "passed": true,
+      "A0": "[1.276872823143148942737310455204409078544854683529577109121821290856121273180 +/- 5.18e-76]"
+    },
+    {
+      "check": "C0_small_conductor_scalar",
+      "passed": true,
+      "upper": "[2.088993734516098360408673626657057784276965639296075317535844323231806375192 +/- 4.01e-76]"
+    },
+    {
+      "check": "C0_large_conductor_monotonicity_start",
+      "passed": true,
+      "margin": "[0.13139121974997535301758269362976142871257349316607568616343458842672029546 +/- 2.08e-75]"
+    },
+    {
+      "check": "C0_400000_scalar",
+      "passed": true,
+      "upper": "[3.329853959640911785090356251680807563041738399699783385544891370947288091863 +/- 2.57e-76]"
+    },
+    {
+      "check": "C0_exponential_tail_scalar",
+      "passed": true,
+      "upper": "[2.69380718142794224444057205705098332627701808671835688880836250212940012617e-10 +/- 2.58e-85]"
+    },
+    {
+      "check": "C0_finite_log_coarse_m3",
+      "passed": true,
+      "finite_bound": "[2.59968497620051695177218276169155008391999630851312112902687609581448982 +/- 7.54e-72]",
+      "logarithmic_bound": "[3.001736562440219085970494376640731530116353002149282124954988769992125333307 +/- 6.40e-76]",
+      "coarse_bound": "[5.767729189204361387446396317214554981919541495188567491425837241574936946306 +/- 3.93e-76]"
+    },
+    {
+      "check": "C0_finite_log_coarse_m4",
+      "passed": true,
+      "finite_bound": "[2.83682377965126326388677846377533474023360642711530151234005149526558 +/- 3.50e-69]",
+      "logarithmic_bound": "[3.214534778546058577883890598077895913842861167176489725637501873938522564166 +/- 6.83e-76]",
+      "coarse_bound": "[6.660000000000000000000000000000000000000000000000000000000000000000000000000 +/- 3.88e-77]"
+    },
+    {
+      "check": "C0_finite_log_coarse_m5",
+      "passed": true,
+      "finite_bound": "[3.46227325507340206913868837029899818059462333641533289502718273175 +/- 1.05e-66]",
+      "logarithmic_bound": "[3.825990670197037120186497164709138759093640630788197681690625874691175793184 +/- 4.14e-76]",
+      "coarse_bound": "[7.446106365074299689042548316875149864017259137506380661822087827217034682374 +/- 3.83e-76]"
+    },
+    {
+      "check": "C0_finite_log_coarse_m7",
+      "passed": true,
+      "finite_bound": "[4.198323658760790285300430427009604873919162993617586981330624 +/- 2.97e-61]",
+      "logarithmic_bound": "[4.546599927088207687655069019669374901250444848391295118400506186015552749396 +/- 9.56e-76]",
+      "coarse_bound": "[8.810351865845086666370380459618737217615163079664559100626553749139559181357 +/- 5.91e-76]"
+    },
+    {
+      "check": "C0_finite_log_coarse_m8",
+      "passed": true,
+      "finite_bound": "[4.12158556750842152493550407452535167400894082841752708296191747 +/- 1.62e-63]",
+      "logarithmic_bound": "[4.465153767094127001641965269482496371361358302500029672395743700867050526623 +/- 7.93e-76]",
+      "coarse_bound": "[9.418662325404813025019246903236589203274014690010474167356687055018278306557 +/- 7.75e-76]"
+    },
+    {
+      "check": "C0_finite_log_coarse_m11",
+      "passed": true,
+      "finite_bound": "[5.45854185860575025463237036671096187270466992762497879715253 +/- 8.29e-60]",
+      "logarithmic_bound": "[5.79327104522253909981094022404504181480596080837733299099939912635068534708 +/- 5.16e-75]",
+      "coarse_bound": "[11.04436055188348149755272601311338665747720485681254747820541154656789385989 +/- 2.21e-75]"
+    },
+    {
+      "check": "C0_log_reference_m4",
+      "passed": true
+    },
+    {
+      "check": "C_pointwise_coarse_reference_m4",
+      "passed": true
+    },
+    {
+      "check": "C_envelope_reference_m4_D1_t0",
+      "passed": true,
+      "maintained": "[0.0594779804667972785509939499314858315891549478353063322468423420579321494302 +/- 4.49e-77]",
+      "reference": "[0.0594779804667972785509939499314858315891549478353063322468423420579321494302 +/- 4.22e-77]"
+    },
+    {
+      "check": "C_envelope_reference_m4_D1_t[0.2515500000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.79e-78]",
+      "passed": true,
+      "maintained": "[0.00078840974931393952974508032687236232018117185819046121753864622156880048910 +/- 1.55e-78]",
+      "reference": "[0.000788409749313939529745080326872362320181171858190461217538646221568800489099 +/- 8.07e-79]"
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_summary_m4_D1",
+      "passed": true,
+      "cell_upper_bound": "[0.01190038812158024579376644091985829991230621382005044566051188624750231577197 +/- 8.42e-78]",
+      "maximum_control_value": "[0.00512806776308671105148302062906510268965000395682441126019250422237854388108 +/- 3.41e-78]"
+    },
+    {
+      "check": "C_envelope_reference_m4_D3/4_t0",
+      "passed": true,
+      "maintained": "[0.0594609827229914592583461672718719628391227194586141718468981427652796695040 +/- 7.57e-77]",
+      "reference": "[0.0594609827229914592583461672718719628391227194586141718468981427652796695040 +/- 7.24e-77]"
+    },
+    {
+      "check": "C_envelope_reference_m4_D3/4_t[0.2515500000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.79e-78]",
+      "passed": true,
+      "maintained": "[0.000788184435898769432951068022629248338543790651549187043919425540394451778135 +/- 9.09e-79]",
+      "reference": "[0.000788184435898769432951068022629248338543790651549187043919425540394451778135 +/- 8.57e-79]"
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m4_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_summary_m4_D3/4",
+      "passed": true,
+      "cell_upper_bound": "[0.01189698720333860752311696251915018794992103470594383232134795422001683989731 +/- 8.23e-78]",
+      "maximum_control_value": "[0.00512806776308671105148302062906510268965000395682441126019250422237854388108 +/- 3.41e-78]"
+    },
+    {
+      "check": "C0_log_reference_m7",
+      "passed": true
+    },
+    {
+      "check": "C_pointwise_coarse_reference_m7",
+      "passed": true
+    },
+    {
+      "check": "C_envelope_reference_m7_D1_t0",
+      "passed": true,
+      "maintained": "[0.0776635316654918084822667273851837364578097235543905759681181850280232372794 +/- 8.71e-77]",
+      "reference": "[0.0776635316654918084822667273851837364578097235543905759681181850280232372794 +/- 8.10e-77]"
+    },
+    {
+      "check": "C_envelope_reference_m7_D1_t[0.2697200000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.65e-78]",
+      "passed": true,
+      "maintained": "[0.00075334325348387366676372529820540556517059115254500966490868998422764602197 +/- 2.35e-78]",
+      "reference": "[0.00075334325348387366676372529820540556517059115254500966490868998422764602197 +/- 2.35e-78]"
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D1",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_summary_m7_D1",
+      "passed": true,
+      "cell_upper_bound": "[0.01538181690241867369547260120958070067872642944238240854938919224556988469877 +/- 8.60e-78]",
+      "maximum_control_value": "[0.00646055957845268266273377127568402958315173462197346025989698355919002648608 +/- 8.30e-78]"
+    },
+    {
+      "check": "C_envelope_reference_m7_D3/4_t0",
+      "passed": true,
+      "maintained": "[0.0776014245666382286667593980134059506184406322005023814306431895409847431975 +/- 7.15e-77]",
+      "reference": "[0.0776014245666382286667593980134059506184406322005023814306431895409847431975 +/- 6.55e-77]"
+    },
+    {
+      "check": "C_envelope_reference_m7_D3/4_t[0.2697200000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.65e-78]",
+      "passed": true,
+      "maintained": "[0.000752740809032293911425583499781342645147800609780378572193679768170039253708 +/- 7.95e-79]",
+      "reference": "[0.000752740809032293911425583499781342645147800609780378572193679768170039253708 +/- 7.60e-79]"
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_encloses_control_m7_D3/4",
+      "passed": true
+    },
+    {
+      "check": "C_time_cell_summary_m7_D3/4",
+      "passed": true,
+      "cell_upper_bound": "[0.0153695161480678602697608182362972610274131488373409479536907750255083363076 +/- 2.09e-77]",
+      "maximum_control_value": "[0.00646055957845268266273377127568402958315173462197346025989698355919002648608 +/- 8.30e-78]"
+    },
+    {
+      "check": "sigma_assembly_m3_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m3_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a0_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m3_a1_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m4_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a0_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m4_a1_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m7_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a0_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m7_a1_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x480_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x480_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x480_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x480_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x480_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x480_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x10000_y0_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x10000_y0_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x10000_y3/4_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x10000_y3/4_t1/2",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x10000_y1_t0",
+      "passed": true
+    },
+    {
+      "check": "sigma_assembly_m400000_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a0_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "prefactor_m400000_a1_x10000_y1_t1/2",
+      "passed": true
+    },
+    {
+      "check": "GP_C_diagnostic_execution",
+      "passed": true
+    },
+    {
+      "check": "GP_C_matches_D1_m4",
+      "passed": true,
+      "GP_approximation": "0.00078840974931393952974508032687236232018117185819046121753864622156880048909896225",
+      "Arb_value": "[0.00078840974931393952974508032687236232018117185819046121753864622156880048910 +/- 1.55e-78]"
+    },
+    {
+      "check": "GP_C_matches_D1_m7",
+      "passed": true,
+      "GP_approximation": "0.00075334325348387366676372529820540556517059115254500966490868998422764602196829081",
+      "Arb_value": "[0.00075334325348387366676372529820540556517059115254500966490868998422764602197 +/- 2.35e-78]"
+    }
+  ],
+  "sources": [
+    {
+      "path": "src/verification/c_errors.py",
+      "sha256": "ac85864cebab96d184e049d0c0d4f790ef9c9a7fc168ea4dd7909a2dcc7fe523"
+    },
+    {
+      "path": "src/verification/ab_errors.py",
+      "sha256": "33a33a56debe65964f21135b9d3153807866c04ca30b8a856112309ad93cbf74"
+    },
+    {
+      "path": "scripts/audit_c_errors.py",
+      "sha256": "577625e3926079837c00f4fb91f022ad9a52196eb1e3090c9f1a90d0fc986c74"
+    },
+    {
+      "path": "src/reference_snapshot/03_region_a.gp",
+      "sha256": "e8622dc4aa58a135ae88a94456ffa5eaefde4e53d14288a7e414d54b57647a44"
+    },
+    {
+      "path": "src/reference_snapshot/04_certify_region_a.py",
+      "sha256": "7c4d5db9b177baf55590983a9a171c78179ac6bcbb757781c72fe307ceb43cf9"
+    },
+    {
+      "path": "src/reference_snapshot/05_certify_regions_bc.py",
+      "sha256": "fbce4d3c9f76c9e4f3c2b2ec38ad3684147374d95d43e1ae80da491762470058"
+    },
+    {
+      "path": "cases/m004_d-004.json",
+      "sha256": "34033f350572effeceea4af59aa047c83c387d448f2f9545ef68a2af61d76c46"
+    },
+    {
+      "path": "cases/m007_d-007.json",
+      "sha256": "0cc0bf74a43cb0a490fc112fe4de04b6ed693175dc908718b8be4e4b28c70116"
+    }
+  ]
+}

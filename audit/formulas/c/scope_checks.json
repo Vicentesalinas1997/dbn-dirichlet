@@ -1,0 +1,13 @@
+{
+  "tables_identical_to_AB": true,
+  "figures_identical_to_AB": true,
+  "labels_identical_to_AB": true,
+  "pages_inspected": [
+    36,
+    56,
+    61,
+    71,
+    104
+  ],
+  "whole_region_certificates_rerun": false
+}

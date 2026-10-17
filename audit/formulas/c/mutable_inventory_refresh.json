@@ -1,0 +1,17 @@
+{
+  "scope": "current documentation inventory only; historical producer files unchanged",
+  "updates": [
+    {
+      "inventory": "m7_replay_files.json",
+      "path": "docs/guia_rapida_es.md"
+    },
+    {
+      "inventory": "gp_preparation_replay_files.json",
+      "path": "docs/repository-roadmap.md"
+    },
+    {
+      "inventory": "ab_formula_replay_files.json",
+      "path": "manuscript/current.json"
+    }
+  ]
+}

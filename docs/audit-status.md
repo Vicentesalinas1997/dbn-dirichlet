@@ -135,3 +135,40 @@ and adding six local C-related changes. No tables, figures, labels or
 historical proof outputs were changed. Upstream contour/coefficient/Stirling
 inputs, derivative estimates and broader certificate provenance remain open.
 The new kernels have not been silently integrated into historical verifiers.
+
+
+## Checkpoint 7: public-facing numerical presentation
+
+Section 7 now presents the verification method and results without script
+names, commands or file formats. Operational details remain in private
+documentation. This editorial change preserved tables, figures, exact
+parameters and historical certificates; it did not close mathematical audits.
+
+## Checkpoint 8: derivatives and interpolation
+
+The fixed-M derivative formulas, positive box majorants, bilinear corner rule,
+full-stripe spatial bound, cell-local time derivatives and both moving
+vertical speeds were checked. The half-segment disk argument justifies the
+polygon homotopy. The lemma now states its exact fixed-truncation domain.
+The maintained kernel and audit passed 356 checks, including independent Acb
+series differentiation, local interval boxes, full M=3989 finite sums, GP/Arb
+correspondence and selected cells from the two documented replays.
+
+All 255 distinct linked retained configurations have a rigorous constant-M
+separation on their enclosing boxes: 253 use 3989 and two d=-395
+configurations use 3988. No new zero-free verification follows from this
+geometry-only check. A synthetic real-character example exercises multiple
+M stripes and an interior active-time endpoint, without claiming nonvanishing.
+
+The historical general enumeration uses floating-point candidate indices and
+tiny-duration tolerances; printed irrational endpoints also need careful
+coverage. New interval helpers reject ambiguous integer decisions or
+undecidable stripe durations. They are not yet integrated into the frozen
+full verifiers. This limitation matters before claiming arbitrary future
+variable-M coverage; it does not undo the checked fixed-M separations.
+
+The current manuscript is identified by `manuscript/current.json` and is
+`Main_derivatives_interpolation.tex`. No numerical parameter, table, figure
+or historical proof source was changed. Upstream analytic inputs, complete
+certificate provenance/composition audits and the clean reviewer package
+remain open. See `docs/formula-audit-derivatives.md` for the precise scope.

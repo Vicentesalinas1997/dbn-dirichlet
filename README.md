@@ -99,8 +99,8 @@ interpreting a new candidate as certified.
 
 ## Working manuscript and AB/C formula audits
 
-The current working TeX is `manuscript/Main_numerical_results.tex`; see
-`manuscript/current.json`, [the AB audit](docs/formula-audit-ab.md) and
+The current working TeX is identified by `manuscript/current.json`; see
+[the AB audit](docs/formula-audit-ab.md) and
 [the C audit](docs/formula-audit-c.md).
 The original `Main.tex` is preserved byte-for-byte. The new draft clarifies
 endpoint rules, the removable limit and the conservative GP bounds, without
@@ -119,3 +119,13 @@ Section 7 now presents the mathematical verification and numerical results
 without script names, commands or file formats. Operational details remain in
 [the private implementation note](docs/numerical-implementation-private.md).
 Tables, figures, parameters and mathematical audit status are unchanged.
+
+## Derivatives and interpolation audit
+
+The fixed-M derivative calculation, corner bounds, boundary speeds and spatial
+interpolation have been reviewed. See [the derivative audit](docs/formula-audit-derivatives.md)
+and run `.venv/bin/python scripts/audit_derivatives.py` for the recorded checks.
+All 255 linked retained configurations have constant natural M on their boxes:
+253 use 3989 and two use 3988. This is geometry, not a replay of every proof.
+The maintained integer-boundary guards are not yet integrated into the frozen
+full verifiers; future genuinely variable-M runs need that integration.

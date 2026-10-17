@@ -1,7 +1,7 @@
 {
-  "file": "Main_numerical_results.tex",
-  "sha256": "a022eb60d3dd60afa8b16fb993348ad7aea41587c40e7c7393553036e3840a2a",
-  "previous_snapshot": "Main_error_bounds_ABC.tex",
-  "audit": "audit/formulas/c/manuscript_changes.json",
+  "file": "Main_derivatives_interpolation.tex",
+  "sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
+  "previous_snapshot": "Main_numerical_results.tex",
+  "audit": "audit/formulas/derivatives/manuscript_changes.json",
   "editorial_changes": "audit/editorial/section7/changes.json"
 }

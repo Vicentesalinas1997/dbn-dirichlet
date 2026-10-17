@@ -21,8 +21,8 @@ It is not yet a complete review package or a fully maintained numerical suite.
 1. **Check the error formulas against the manuscript.** Match e_A+e_B,
    e_C, the C0 majorants, derivative bounds and temporal endpoint choices.
    The AB and C correspondence steps are documented in `formula-audit-ab.md`
-   and `formula-audit-c.md`; upstream dependencies and derivative estimates
-   remain open. Record when a program uses
+   and `formula-audit-c.md`. The derivative and interpolation step is in
+   `formula-audit-derivatives.md`; upstream dependencies remain open. Record when a program uses
    a valid coarser bound rather than the printed pointwise expression. Do not
    optimize those bounds before documenting this.
 2. **Expose one complete new-candidate workflow.** From one exact configuration:
@@ -36,7 +36,10 @@ It is not yet a complete review package or a fully maintained numerical suite.
    modulus-parity height choice in maintained code, leaving frozen originals.
 4. **Exercise representative cases.** Include a genuinely cap-specific case,
    both discriminants for a shared conductor, and an actual change of M.
-   A one-M replay does not establish every variable-M edge case.
+   All current linked configurations have fixed M. A geometric variable-M
+   test has been added, but a one-M proof replay does not establish every
+   variable-M edge case. Integrate the interval integer-boundary guards
+   before claiming coverage for arbitrary future multi-M runs.
 
 These steps give a sound working basis for searching better parameters. New
 searches need not wait for every historical case to be replayed, but failed

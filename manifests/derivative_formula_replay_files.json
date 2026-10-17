@@ -1,0 +1,87 @@
+[
+  {
+    "repository_path": "src/verification/derivatives.py",
+    "bytes": 5782,
+    "sha256": "446e1be15cfe357a63d1722db8ad42ed2d0f0281504fceb715299a121fbfab8b"
+  },
+  {
+    "repository_path": "scripts/audit_derivatives.py",
+    "bytes": 13309,
+    "sha256": "89e1c7ea0eef1714816782b781f2a4f4463d1037c6ee08dc7fa102a0344955d2"
+  },
+  {
+    "repository_path": "docs/formula-audit-derivatives.md",
+    "bytes": 7808,
+    "sha256": "9fc94cdd0e7cf8b4efd61e414bbfd2f5ccb818b0a02a68da76d3e3ef99eeeb5e"
+  },
+  {
+    "repository_path": "manuscript/Main_derivatives_interpolation.tex",
+    "bytes": 293491,
+    "sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416"
+  },
+  {
+    "repository_path": "manuscript/current.json",
+    "bytes": 313,
+    "sha256": "12337398b55d2bf14d1dcb265f3307205185265bb98d747574111adf83f2470c"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/checks.json",
+    "bytes": 114564,
+    "sha256": "9891893d6d5f9126666f566fb9c526284107a4a92a2365df10efa46d6579b307"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/compilation.json",
+    "bytes": 264,
+    "sha256": "03886854f15519d7ad6c8efb796ad4dd1c04a0b15cb9004d7444741ba27612cc"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/gp_diagnostic/compare_derivatives.gp",
+    "bytes": 38356,
+    "sha256": "50ff4dd9e02aad3f0d828c838d0ac560adb969bc71b4648093a8c58ebb592cbd"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/gp_diagnostic/selected_candidate.gp",
+    "bytes": 93,
+    "sha256": "d8f804fe60905545e6fdf37c40ac2b03e9fcd04658de99cfddefffcce2474fee"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/gp_diagnostic/stderr.txt",
+    "bytes": 132,
+    "sha256": "3d6a82b2ffc98cdf77d43074ab154a940a4fb665fbcc27b3e3b7170081b92353"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/gp_diagnostic/stdout.txt",
+    "bytes": 533,
+    "sha256": "dbc1edabb43676c1b01307cb684737c1219d4a8dc6735d99b4f8dd1cbaa3f116"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/manuscript_changes.diff",
+    "bytes": 4865,
+    "sha256": "adb0d7619b1791632964cb2c6143b917def809dc6a39e7201f515dcbfd71d7f3"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/manuscript_changes.json",
+    "bytes": 951,
+    "sha256": "919e42d9a938a2600966ee42a39039b10b5a5d8fc7293730c18bd4dffa8ce004"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/mutable_inventory_refresh.json",
+    "bytes": 1249,
+    "sha256": "db87e8109ed43fa1f0c84653ec519b56179a1bf4166f02362fd0866135cec4a1"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/pdf_pages.json",
+    "bytes": 226,
+    "sha256": "3e31ce9064ef9d08e01347096315b253b72420ccc648702c9964010cacd7d3af"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/reference.json",
+    "bytes": 235,
+    "sha256": "ad4907c3f5971438cb027564e820d9becfcfb25f69638e2530c0a7f6ef4450c2"
+  },
+  {
+    "repository_path": "audit/formulas/derivatives/scope_checks.json",
+    "bytes": 223,
+    "sha256": "dd8ee620de459660454c68a17590618696eae0189f2588315f02467407aa8039"
+  }
+]

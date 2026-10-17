@@ -1,0 +1,19 @@
+{
+  "source": "manuscript/Main_numerical_results.tex",
+  "source_sha256": "a022eb60d3dd60afa8b16fb993348ad7aea41587c40e7c7393553036e3840a2a",
+  "working_manuscript": "manuscript/Main_derivatives_interpolation.tex",
+  "working_sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
+  "changes": [
+    "State the fixed-M derivative lemma with its explicit conductor, cap and truncation domain.",
+    "Apply the lemma directly to fixed truncations on enclosing boxes.",
+    "Justify the corner rule by bilinear interpolation.",
+    "Explain the half-segment polygon homotopy bound.",
+    "Record rigorously separated, constant truncations for the retained configurations."
+  ],
+  "outside_derivative_and_region_a_block_unchanged": true,
+  "tables_unchanged": true,
+  "figures_unchanged": true,
+  "labels_unchanged": true,
+  "historical_sources_and_certificates_modified": false,
+  "complete_analytic_and_certificate_audit": false
+}

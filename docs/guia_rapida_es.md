@@ -145,8 +145,21 @@ la envolvente por ordenadas y el uso de los extremos temporales.
 
 ## Presentación de la sección 7
 
-La versión vigente es `manuscript/Main_numerical_results.tex`. La sección 7
+La revisión editorial quedó en `manuscript/Main_numerical_results.tex`. La sección 7
 conserva el método matemático, las tablas y las figuras, y deja los detalles
 de ejecución en [la nota privada](numerical-implementation-private.md).
 Esta revisión editorial no cambia los certificados ni cierra auditorías
 matemáticas pendientes.
+
+## Revisar derivadas e interpolación
+
+```sh
+.venv/bin/python scripts/audit_derivatives.py
+```
+
+El paso compara las cotas con GP y Arb, diferencia sumas finitas mediante
+series, comprueba celdas guardadas y separa con intervalos los índices M
+de las configuraciones retenidas. No reejecuta todas las regiones.
+El borrador vigente es `manuscript/Main_derivatives_interpolation.tex`,
+identificado por `manuscript/current.json`. Véase [el alcance y las cautelas
+para M variable](formula-audit-derivatives.md).

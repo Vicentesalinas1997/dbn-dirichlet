@@ -2,8 +2,8 @@
 
 The complete collected archive is local. The GitHub checkpoint contains the
 source snapshot, documentation, inventory manifests, per-case index and tables.
-The documented m=4 replay and its case-specific historical inputs are also
-uploaded. The rest of the large `historical/workspace/` evidence directory and
+The documented m=4 and composed m=7 replays and their case-specific inputs
+are also uploaded. The rest of the large `historical/workspace/` evidence directory and
 manuscript assets are not yet uploaded. Consequently, a fresh GitHub clone alone is not yet a complete
 verification package; the integrity command needs the full local archive.
 

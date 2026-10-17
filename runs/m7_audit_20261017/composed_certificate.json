@@ -1,0 +1,31 @@
+{
+  "status": "passed_by_composition_of_fresh_replays",
+  "m": 7,
+  "d": -7,
+  "X": "28570747.258932396769524",
+  "t0": "6743/25000",
+  "y0": "3/20",
+  "lambda": "28097/100000",
+  "caps": [
+    "1",
+    "3/4"
+  ],
+  "region_a_parent": {
+    "path": "parent/arb_certification_m7_d-7/certificate_m7_d-7.json",
+    "sha256": "ac0be9b84d40df0ff7a082806e1787a05aa66190426da44ccc1b7e2fcc78335e"
+  },
+  "candidate_left_edge": {
+    "path": "candidate/arb_certification_m7_d-7/left_edge_full_m7_d-7.json",
+    "sha256": "c7f54b7b28a46f93f588eda9ae767a86ddc10e16c2d03708958621faa9cb1d7e"
+  },
+  "regions_bc": {
+    "path": "candidate/arb_certification_m7_d-7/regions_bc_certificate_m7_d-7.json",
+    "sha256": "ca0c22bc03f1e83d07b3bfa9506dc2c25ea6a8429d35f2e7c730283aaed08272"
+  },
+  "region_a_minimum_margin": "[0.123669581809624713278695337840365055944033937271378683711385137433619 +/- 2.14e-70]",
+  "region_b_minimum_bottom_margin": "[2.47041061533284551110899099946174903442520092334428177311294172803e-5 +/- 1.91e-71]",
+  "region_c_margin": "[0.0498886773765650276426216950670363245697034581839358389813777261714622100 +/- 8.77e-74]",
+  "coverage_report": "audit/m7/coverage.json",
+  "smaller_cap_requires_initial_strip_hypothesis": true,
+  "analytic_formula_audit_complete": false
+}

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "input preparation and coverage auditor in an isolated copied project subset",
+  "fresh_numerical_replay_repeated_in_copy": false,
+  "requires_original_workspace_files": false,
+  "checks": [
+    {
+      "command": [
+        "/var/folders/mm/7jkp12ds1vb37ys9f49x2sv00000gn/T/dbn-m7-portable-3tgqge4f/scripts/reproduce_case.py",
+        "--m",
+        "7",
+        "--d",
+        "-7",
+        "--prepare-only"
+      ],
+      "returncode": 0,
+      "last_stdout_line": "Prepared m=7 inputs: /private/var/folders/mm/7jkp12ds1vb37ys9f49x2sv00000gn/T/dbn-m7-portable-3tgqge4f/runs/m7_audit_20261017/producer_manifest.json",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/var/folders/mm/7jkp12ds1vb37ys9f49x2sv00000gn/T/dbn-m7-portable-3tgqge4f/scripts/audit_case.py",
+        "--m",
+        "7",
+        "--d",
+        "-7"
+      ],
+      "returncode": 0,
+      "last_stdout_line": "}",
+      "stderr": ""
+    }
+  ]
+}

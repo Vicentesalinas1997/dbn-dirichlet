@@ -6,7 +6,7 @@ D = 1 and D = 3/4. It is an audit checkpoint, not a completed independent
 certification or a portable release of the proof programs.
 
 The complete evidence archive is currently local. GitHub stores code, tables,
-audit indexes and the documented m=4 replay; the rest of the bulk historical
+audit indexes and the documented m=4 and m=7 replays; the rest of the bulk historical
 evidence is pending transfer.
 See [storage status](docs/storage-status.md).
 
@@ -16,11 +16,12 @@ No collaborators are invited by this archive's tools.
 
 ## Start here
 
-1. Read [audit status](docs/audit-status.md) for what has and has not been checked.
+1. Start with [the Spanish quick guide](docs/guia_rapida_es.md), then read
+   [audit status](docs/audit-status.md) for what has and has not been checked.
 2. Run the lightweight inventory check:
 
    ```sh
-   python3 tools/verify_inventory.py
+   python3 scripts/check_archive.py
    ```
 
    This needs only the Python standard library and works without the original
@@ -45,7 +46,11 @@ No collaborators are invited by this archive's tools.
 - `manuscript/`: exact current manuscript snapshot and its images.
 - `manifests/files.json`: hashes and a portable origin-to-archive path map.
 - `audit/`: per-case provenance, saved-data checks, warnings, and source inventory.
-- `tools/`: archive collection and dependency-free integrity checks.
+- `cases/`: clearly named exact configurations for individual audited cases.
+- `scripts/`: maintained entry points: `check_archive.py`, `reproduce_case.py`,
+  and `audit_case.py`. These currently support individual replay for m=4 and m=7.
+- `runs/`: isolated replay inputs, frozen sources, logs and interval outputs.
+- `tools/`: internal archive, replay and coverage implementations.
 - `environment/`: observed environment information, explicitly distinguished
   from the environments of past runs.
 
@@ -60,8 +65,17 @@ The intended audience is the authors and, when explicitly arranged, journal
 reviewers. The author controls access. See [privacy and access](docs/privacy.md).
 No public code availability or software license grant is asserted here.
 
-## First case replay
+## Individual case replays
 
 The selected m=4,d=-4 pair has now been replayed with a preserved producer
-manifest. See [the case report](docs/cases/m4.md) for the command, coverage
-and limits. This does not change the status of the remaining characters.
+manifest. See [the m=4 report](docs/cases/m4.md) and
+[the composed m=7 report](docs/cases/m7.md) for commands, coverage and limits.
+The general analytic formula audit and the other characters remain open.
+
+## Names and compatibility
+
+Use the named commands in `scripts/` for the audited workflow. Historical
+folder names and numbered source filenames remain only where needed to preserve
+provenance and existing imports. They are not the interface for new work.
+The quick guide states which stages have a maintained entry point and which
+still require auditing before migration.

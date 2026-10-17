@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "quantity": "a",
+      "fresh": "[0.123669581809624713278695337840365055944033937271378683711385137433619 +/- 2.14e-70]",
+      "historical": "[0.1236695818096247132787 +/- 5.40e-23]",
+      "intervals_overlap": true
+    },
+    {
+      "quantity": "b-bottom",
+      "fresh": "[2.47041061533284551110899099946174903442520092334428177311294172803e-5 +/- 1.91e-71]",
+      "historical": "[2.47041061533284551110899100e-5 +/- 1.06e-32]",
+      "intervals_overlap": true
+    },
+    {
+      "quantity": "c",
+      "fresh": "[0.0498886773765650276426216950670363245697034581839358389813777261714622100 +/- 8.77e-74]",
+      "historical": "[0.0498886773765650276426216950670363 +/- 6.59e-35]",
+      "intervals_overlap": true
+    }
+  ],
+  "historical_bc_precision": 128,
+  "fresh_bc_precision": 256,
+  "bit_identical_historical_environment_claimed": false
+}

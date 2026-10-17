@@ -1,4 +1,4 @@
-# Audit status: checkpoint 1
+# Audit status
 
 ## Completed readback
 
@@ -26,9 +26,8 @@ have no producer manifest linked by this inventory. They involve
 not that the numerical results have been disproved. Do not substitute the
 current source snapshot for an unidentified historical producer.
 
-The d=-7 composition is identified but its complete inclusion argument is
-reserved for the next audit step. Its fixed-box parent and newer b/c child
-were copied as separate evidence.
+The d=-7 composition was identified at checkpoint 1. Checkpoint 3 below
+records its completed fresh replay and explicit inclusion audit.
 
 ## Known code issues not changed in this checkpoint
 
@@ -43,7 +42,7 @@ were copied as separate evidence.
 
 ## Not performed
 
-No GP or Arb proof run was replayed. The analytic correctness of the verifier
+At checkpoint 1, no GP or Arb proof run was replayed. The analytic correctness of the verifier
 formulas, time/space coverage, dependencies and all reuse chains has not been
 fully audited. The current files are an audit checkpoint, not a release
 claiming complete certification.
@@ -58,5 +57,25 @@ The m=4,d=-4 retained pair was replayed successfully in a separate folder
 using pre-recorded source and input hashes. Both interval stages passed.
 See [the case report](cases/m4.md). Historical producer identity remains
 unreconstructed; the new run supplies its own documented provenance.
-No other case was replayed, and the general analytic formula audit is open.
+At checkpoint 2, no other case had been replayed; the general analytic formula
+audit remains open.
 The earlier "Not performed" section describes checkpoint 1 only.
+
+
+## Checkpoint 3: composed d=-7 replay and clear entry points
+
+The fixed-box parent region (a), the candidate full left edge, and candidate
+regions (b),(c) passed fresh sequential runs. A separate exact-domain audit
+checked q=28097/50000<9/16, time-cell coverage, fixed M=3989, the full left
+edge and 53 consecutive finite M blocks up to M1=185906. See
+[the case report](cases/m7.md). The old relative left-edge link, its CSV and
+the child configuration were explicitly preserved, supplementing checkpoint 1.
+The completed case index now contains four cap rows for two characters:
+m=4,d=-4 and m=7,d=-7, each with D=1 and D=3/4 by restriction/inclusion.
+Smaller-strip hypotheses remain external assumptions.
+
+The `scripts/` entry points and `docs/guia_rapida_es.md` are the maintained
+user interface. A project-local `.venv` was prepared with pinned dependencies.
+Frozen numerical sources retain their historical names for traceability.
+No mathematical formulas in those files, manuscript content, or historical
+table entries were modified in this step.

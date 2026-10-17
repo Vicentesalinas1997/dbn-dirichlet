@@ -20,7 +20,7 @@ for a certificate.
    inequalities using the same exact tuple. Record the Euler prime set and M1.
 6. **Combine or restrict certificates.** Record all parents and the precise
    domain inclusion. A smaller-cap certificate does not automatically extend
-   to a larger cap. The composed d=-7 case must be checked explicitly.
+   to a larger cap. The composed d=-7 case has now passed its explicit inclusion check; see its case report.
 7. **Generate tables and figures.** Use identified saved outputs. Label sampled
    minima and floating-point diagnostics as such; report certified margins
    separately.
@@ -35,13 +35,16 @@ for a certificate.
   document the C0 majorant, temporal endpoint choices, local/global derivatives,
   M changes, winding argument arithmetic, and full left edge.
 - Step 4: build portable one-case commands and pin the necessary environment.
-  First replay m=4, then the composed case, a cap-specific case such as d=365,
-  and a case attaining the uniform bound. Do not describe this planned replay
-  as already completed.
+  The m=4 and composed m=7 replays are now complete. A cap-specific case such
+  as d=365 and a case attaining the uniform bound remain planned; do not
+  describe those planned replays as completed.
 - Step 5: prepare a frozen review release after the provenance and formula
   checks. Additional optimization or conductor extension is outside this audit.
 
 The historical programs retain their filenames and imports in this checkpoint.
 Moving numerical functions between modules before checking their provenance
 would make it harder to identify the implementation behind a saved result.
-A cleaned interface can be added later without changing archived originals.
+The maintained entry points in `scripts/` now expose the individual m=4 and
+m=7 replays without changing archived originals. See `guia_rapida_es.md`.
+Parameter searches and plot production have not yet been migrated to this
+interface; they remain a later audit step.

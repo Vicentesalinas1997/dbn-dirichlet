@@ -1,0 +1,8 @@
+Arb precision: 256 bits
+Global E=50 Taylor remainder upper bound: [1.495433375264412758604517245318645342136582209063195114916794714023895907753e-10 +/- 3.46e-86]
+ETA_NUM allowance: [1.000000000000000000000000000000000000000000000000000000000000000000000000000e-8 +/- 8.78e-86]; E=50 remainder is smaller: True
+Building the E=50 Arb coefficient table for M=3989...
+Direct finite-sum cross-check passed: [1.416262821167871781620865344454691878707280627323449433888931136969749995957e-33 +/- 3.47e-109]
+Arb region (a), M=3989: 233 nodes, minimum interval margin=[0.123669581809624713278695337840365055944033937271378683711385137433619 +/- 2.14e-70]
+Certificate report: /Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m7_audit_20261017/parent/arb_certification_m7_d-7/certificate_m7_d-7.json
+Status: passed

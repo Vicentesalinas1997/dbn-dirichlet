@@ -1,0 +1,19 @@
+{
+  "m": "7",
+  "d": "-7",
+  "X": "28570747.258932396769524",
+  "D_cap": "1",
+  "M1": 185906,
+  "Euler_primes": [
+    2,
+    3,
+    5,
+    11,
+    13,
+    17
+  ],
+  "t0": "3/10",
+  "y0": "1/10",
+  "geometry_mode": "fixed_box",
+  "config_provenance": "Reconstructed explicitly from the saved fixed-box region-a parent; not a recovered producer configuration."
+}

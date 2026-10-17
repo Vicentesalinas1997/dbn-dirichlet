@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "m": 7,
+  "d": -7,
+  "X": "28570747.258932396769524",
+  "y0": "0.15",
+  "t0": "0.26972",
+  "M": 3989,
+  "arithmetic": "Arb/Acb, 256-bit precision",
+  "E50_remainder_hypotheses": {
+    "log_n0_below_8": true,
+    "delta0_over_n0_above_3_over_2": true,
+    "delta0_over_n0_below_11_over_5": true,
+    "centered_shift_below_1": true,
+    "lambda_below_8": true,
+    "mu_below_8": true,
+    "real_alpha_gap_positive": true,
+    "global_gamma_bound_below_2": true,
+    "M_between_10_and_5000": true,
+    "log_n0_upper": "[7.598399329323963831110384745479746611047555902972257180644692611458545845743 +/- 5.61e-76]",
+    "delta0_over_n0": "[1.999686836073987524709603409777829779833015370892439599700856495747823976281 +/- 3.94e-76]",
+    "centered_shift_upper": "[0.8588242811865475244008443621048490392848359376884740365883398689953662392310 +/- 6.44e-77]",
+    "lambda_upper": "[3.893116387765532316025208097656096525838353591040072650805905544241806415028 +/- 4.76e-76]",
+    "mu_upper": "[6.525689842174998037617803189409984871226398027754274166034394775681236142636 +/- 7.47e-76]",
+    "real_alpha_gap_lower": "[0.4054650381064902263233834235504182109342172185377442716406554138187912280826 +/- 5.88e-77]",
+    "global_gamma_upper": "[1.002515239538965234600687958206541182504744576533511795641458145399297967189 +/- 9.73e-77]"
+  },
+  "direct_finite_sum_cross_check": {
+    "max_direct_arb_discrepancy_upper": "[8.457482157509762833092846681187955333835292397325978479276407353263638111472e-34 +/- 6.72e-110]"
+  },
+  "left_edge": {
+    "domain": "full left edge for region (b)",
+    "y_lower_exact": "0.15",
+    "y_upper_exact": "1",
+    "full_height_certified": true,
+    "points": 723,
+    "Nseg": 722,
+    "Dz_edge_upper_recomputed_with_Arb": "[16.943382935233023874984428411097577616305082307640527310121952518132596290 +/- 8.91e-73]",
+    "Dz_edge_reported_by_GP": "not used",
+    "independent_Arb_Dz_edge_upper": "[16.943382935233023874984428411097577616305082307640527310121952518132596290 +/- 8.91e-73]",
+    "mesh_source": "independent uniform Arb mesh",
+    "GP_interpolation_radius_verified_conservative": "not applicable",
+    "Taylor_remainder_upper": "[1.495433375264412758604517245318645342136582209063195114916794714023895907753e-10 +/- 3.46e-86]",
+    "interpolation_radius_upper": "[0.009973598137734521940386403387759855400188162995856592245380217613848935977 +/- 8.74e-76]",
+    "L_a_lower_bound": "[1.5420304180097878096470581942917219762498653397343136317139816095202546408 +/- 5.79e-74]",
+    "psi_a_upper_bound_radians": "0.06556797469966113567352294921875000000000000000000000000000000000000000000000",
+    "eAB_uniform_upper": "[1.402702039426086626449277316995422081427295254976516521732237576156088e-5 +/- 7.60e-75]",
+    "eC_uniform_upper": "[0.000753343253483873666763725298205405565170591152545009664908689984227646021968 +/- 9.67e-79]",
+    "left_edge_minimum_margin_lower": "[1.5412630477359096751140299762203466164638804756292188568838555971602654339 +/- 5.78e-74]",
+    "csv_certificate": "codigosfinales2/output/d_specific_improvement_certificates/run_m7_lower_t4/arb_certification_m7_d-7/left_edge_full_arb_certificate.csv"
+  }
+}

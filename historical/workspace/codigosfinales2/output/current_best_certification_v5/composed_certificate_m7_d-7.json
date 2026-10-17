@@ -1,0 +1,32 @@
+{
+  "status": "passed_by_composition",
+  "m": 7,
+  "d": -7,
+  "D_cap_source": "1",
+  "t0": "6743/25000",
+  "y0": "3/20",
+  "lambda": "28097/100000",
+  "region_a": {
+    "status": "inherited from a verified fixed-box certificate",
+    "parent_certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/arb_certification_m7_d-7/certificate_m7_d-7_all.json",
+    "parent_t0": "0.3",
+    "parent_y0": "0.1",
+    "geometry_mode": "fixed_box",
+    "all_polygon_windings_isolate_zero": true,
+    "all_endpoint_and_moving_time_margins_positive": true,
+    "minimum_parent_moving_time_margin": "[0.1236695818096247132787 +/- 5.40e-23]"
+  },
+  "region_b_c": {
+    "status": "passed",
+    "minimum_bottom_edge_clearance_lower": "[2.47041061533284551110899100e-5 +/- 1.06e-32]",
+    "minimum_top_edge_clearance_lower": "[0.1634980822921687071153875 +/- 8.32e-26]",
+    "left_edge_clearance_lower": "[0.75438698027723271317975398636349176 +/- 2.22e-36]",
+    "right_edge_clearance_lower": "[0.0232798631647117388171778991447510 +/- 5.21e-35]",
+    "blocks_certified": 53,
+    "region_c_clearance_lower": "[0.0498886773765650276426216950670363 +/- 6.59e-35]"
+  },
+  "region_a_parent_certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/arb_certification_m7_d-7/certificate_m7_d-7_all.json",
+  "region_b_c_certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/d_specific_improvement_certificates/run_m7_lower_t4/arb_certification_m7_d-7/regions_bc_certificate_m7_d-7.json",
+  "source_summary": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/d_specific_improvement_certificates/certified_improvement_summary.json",
+  "scope": "The D=1 enclosing certificates cover the required domains for D=3/4 and D=5/6; strict D-dependent parameter inequalities hold for all three caps."
+}

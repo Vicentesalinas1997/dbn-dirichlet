@@ -5,8 +5,9 @@ snapshot collects the evidence used for conductors 3 <= m <= 400 and caps
 D = 1 and D = 3/4. It is an audit checkpoint, not a completed independent
 certification or a portable release of the proof programs.
 
-The complete evidence archive is currently local. The GitHub checkpoint stores
-code, tables and audit indexes; bulk historical evidence is pending transfer.
+The complete evidence archive is currently local. GitHub stores code, tables,
+audit indexes and the documented m=4 replay; the rest of the bulk historical
+evidence is pending transfer.
 See [storage status](docs/storage-status.md).
 
 The repository must remain **private**. Uploading the paper to arXiv does not
@@ -58,3 +59,9 @@ algorithms. Missing historical provenance must remain visible until resolved.
 The intended audience is the authors and, when explicitly arranged, journal
 reviewers. The author controls access. See [privacy and access](docs/privacy.md).
 No public code availability or software license grant is asserted here.
+
+## First case replay
+
+The selected m=4,d=-4 pair has now been replayed with a preserved producer
+manifest. See [the case report](docs/cases/m4.md) for the command, coverage
+and limits. This does not change the status of the remaining characters.

@@ -1,0 +1,142 @@
+[
+  {
+    "repository_path": "runs/m4_audit_20261017/comparison_with_historical.json",
+    "sha256": "326b29bc6fd497bf192ca4fe62affd54a2bc0cd49af4b304559892259afd8bf7",
+    "bytes": 1095
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/replay_state.json",
+    "sha256": "58b685bc3c2b65ec4fc7e89e82a2a6b6d5339701b48519c2ddfa83d357b2f584",
+    "bytes": 1392
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/coverage_check.txt",
+    "sha256": "e7bc0f7a644600b02b253de6d699cd68aaa680d5aa4ec257b005cd7452358242",
+    "bytes": 1799
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/producer_manifest.json",
+    "sha256": "f9d725d7b7689544c092be2176e6412007f92337af542bfedd73b686b980bd5d",
+    "bytes": 2116
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/region_a.log",
+    "sha256": "825b4b0b6536b07067adfb57a683eaad3a92cd15f5a105b4edc3c612229cdb8b",
+    "bytes": 815
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/regions_bc.log",
+    "sha256": "18243fbdc7bf6252b4c003c144dbed8b2b9904a317eb176de6c85ef7af4dced4",
+    "bytes": 5832
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/selected_candidate.json",
+    "sha256": "34033f350572effeceea4af59aa047c83c387d448f2f9545ef68a2af61d76c46",
+    "bytes": 621
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/gp_region_a_full_boundary_time/boundary_time_m4_d-4.csv",
+    "sha256": "8eeed0c35e67227a0d040b9c11644bd759ddcf00bac7cdc2ee05826881bb2896",
+    "bytes": 412052
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/gp_region_a_full_boundary_time/summary_boundary_time_m4_d-4.csv",
+    "sha256": "5f809bf7cc485c11c7eef8430664cfafe52e0a9f38baa1122aa2443ee0f3da98",
+    "bytes": 795
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/code/04_certify_region_a.py",
+    "sha256": "7c4d5db9b177baf55590983a9a171c78179ac6bcbb757781c72fe307ceb43cf9",
+    "bytes": 45810
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/code/quadratic_characters.py",
+    "sha256": "3d3734660add5389686a5c695fb9ba0a9710513c549cd5ac960649059f62ce69",
+    "bytes": 5061
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/code/05_certify_regions_bc.py",
+    "sha256": "fbce4d3c9f76c9e4f3c2b2ec38ad3684147374d95d43e1ae80da491762470058",
+    "bytes": 30687
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/arb_certification_m4_d-4/region_b_blocks_arb_m4_d-4.csv",
+    "sha256": "ffc97875c0e249a6cc639fd819ed9c214082b94c08d068b2f07d098c8489b5a7",
+    "bytes": 71638
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/arb_certification_m4_d-4/regions_bc_certificate_m4_d-4.json",
+    "sha256": "69ab37833ba824c635d1fa96f07743737e897804d3f6330d8d4b920bdcae5ca7",
+    "bytes": 4236
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/arb_certification_m4_d-4/region_a_arb_certificate.csv",
+    "sha256": "95163a979b75000aef54811aa07462f0f09cccf2dcc93eb0be0fbc685c9ae208",
+    "bytes": 434219
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/arb_certification_m4_d-4/certificate_m4_d-4.json",
+    "sha256": "e6cae3c3051590fea2332e26b6a6de38cb5f51d40dbe80ab6dab426198409f34",
+    "bytes": 7256
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/arb_certification_m4_d-4/certificate_m4_d-4_all.json",
+    "sha256": "79c9899a84196ce91d379f5e11c51c07e937f53b08422c4d7351f5eac315ddaf",
+    "bytes": 11319
+  },
+  {
+    "repository_path": "runs/m4_audit_20261017/arb_certification_m4_d-4/left_edge_full_arb_certificate.csv",
+    "sha256": "6b4969fec3cd66a23b299cf47a216ffaa10a1b15db11819c3f9031d5a70b35e2",
+    "bytes": 1779742
+  },
+  {
+    "repository_path": "audit/m4/portability_check.json",
+    "sha256": "363a81770b46c75830ebe5d4e35554bceb15215885df60bb98a57e5b1294b4d2",
+    "bytes": 452
+  },
+  {
+    "repository_path": "audit/m4/coverage.json",
+    "sha256": "101e6803fede0ff1ea633063c4555a37cd136bfcca68a73e886070242db719b2",
+    "bytes": 2798
+  },
+  {
+    "repository_path": "audit/m4/historical_context/summary.json",
+    "sha256": "a34ae99acdee7d1fefbc7463173db093a460630c5ba8c7f7232cd932037d8157",
+    "bytes": 1850
+  },
+  {
+    "repository_path": "audit/m4/historical_context/m4_d-4/region_a_gp.log",
+    "sha256": "fde8113ec020a77d37542fa6948cdd76e542ba495d6ac58fbbf0559dcf41bfa9",
+    "bytes": 5523
+  },
+  {
+    "repository_path": "audit/m4/historical_context/m4_d-4/regions_bc_arb.log",
+    "sha256": "edbdc58d19a0d79a0de551f787a6a985a350b6795b5f3ff228169b181256b2f9",
+    "bytes": 5398
+  },
+  {
+    "repository_path": "audit/m4/historical_context/m4_d-4/export.log",
+    "sha256": "9b1bb0d976e559d4153a34835248548371fd123db52260f9ec119c501cf5bca0",
+    "bytes": 756
+  },
+  {
+    "repository_path": "audit/m4/historical_context/m4_d-4/region_a_arb.log",
+    "sha256": "14741424539f6eb3e8b9d4a1b94fa6f955c38116d3434d5b1ebfe4d60c99d57f",
+    "bytes": 719
+  },
+  {
+    "repository_path": "audit/m4/historical_context/m4_d-4/region_a.gp",
+    "sha256": "79eb42d61b4fc31afe3edb292dcd089e328eb5bc8e552cd11256611610af233e",
+    "bytes": 37881
+  },
+  {
+    "repository_path": "tools/replay_m4.py",
+    "sha256": "622cd2f3c8c87d1c1d1a1549b57178bd838f400a02f5352024bea706337ce38f",
+    "bytes": 4346
+  },
+  {
+    "repository_path": "tools/audit_m4_coverage.py",
+    "sha256": "82e52a0993767b6f87095d8c33d61ba8c164cb4e171f5b55e82a4246adfe8009",
+    "bytes": 7441
+  }
+]

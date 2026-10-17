@@ -51,3 +51,12 @@ claiming complete certification.
 The full table is a finite search record. Rows without an improving candidate
 do not establish impossibility. D<1 conclusions require the global strip
 hypothesis in the manuscript.
+
+## Checkpoint 2: one-case replay
+
+The m=4,d=-4 retained pair was replayed successfully in a separate folder
+using pre-recorded source and input hashes. Both interval stages passed.
+See [the case report](cases/m4.md). Historical producer identity remains
+unreconstructed; the new run supplies its own documented provenance.
+No other case was replayed, and the general analytic formula audit is open.
+The earlier "Not performed" section describes checkpoint 1 only.

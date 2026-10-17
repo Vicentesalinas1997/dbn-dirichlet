@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "m": 3,
+      "d": -3,
+      "status": "passed_all_regions",
+      "t0": "5211/20000",
+      "y0": "27/200",
+      "certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_m4_stronger_pair_audit/m3_d-3/arb_certification_m3_d-3/certificate_m3_d-3_all.json",
+      "region_a_report": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_m4_stronger_pair_audit/m3_d-3/arb_certification_m3_d-3/certificate_m3_d-3.json",
+      "regions_bc_report": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_m4_stronger_pair_audit/m3_d-3/arb_certification_m3_d-3/regions_bc_certificate_m3_d-3.json",
+      "region_a_min_margin": "[0.1023344871944924179411 +/- 7.98e-23]",
+      "region_b_min_bottom_clearance": "[0.00046573770507209669614345262783 +/- 5.84e-33]",
+      "region_c_clearance": "[0.0384772266197051581332918033730258 +/- 6.25e-35]"
+    },
+    {
+      "m": 4,
+      "d": -4,
+      "status": "passed_all_regions",
+      "t0": "5031/20000",
+      "y0": "13/100",
+      "certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_m4_stronger_pair_audit/m4_d-4/arb_certification_m4_d-4/certificate_m4_d-4_all.json",
+      "region_a_report": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_m4_stronger_pair_audit/m4_d-4/arb_certification_m4_d-4/certificate_m4_d-4.json",
+      "regions_bc_report": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_m4_stronger_pair_audit/m4_d-4/arb_certification_m4_d-4/regions_bc_certificate_m4_d-4.json",
+      "region_a_min_margin": "[0.077221473916526778867 +/- 2.29e-22]",
+      "region_b_min_bottom_clearance": "[0.00124755165822603223766572603260 +/- 7.49e-33]",
+      "region_c_clearance": "[0.0629643556910472688156885296767461 +/- 3.65e-35]"
+    }
+  ],
+  "status": "completed"
+}

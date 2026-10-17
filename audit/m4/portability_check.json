@@ -1,0 +1,18 @@
+{
+  "scope": "frozen input validation and case geometry/readback in a separate temporary copy; full numerical replay was not repeated in this temporary copy",
+  "results": [
+    {
+      "tool": "replay_m4.py",
+      "argument": [
+        "--prepare-only"
+      ],
+      "returncode": 0
+    },
+    {
+      "tool": "audit_m4_coverage.py",
+      "argument": [],
+      "returncode": 0
+    }
+  ],
+  "original_workspace_required_for_these_commands": false
+}

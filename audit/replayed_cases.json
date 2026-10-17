@@ -1,0 +1,30 @@
+[
+  {
+    "m": 4,
+    "d": -4,
+    "D": "1",
+    "t0": "5031/20000",
+    "y0": "13/100",
+    "lambda": "13/50",
+    "method": "direct interval replay",
+    "certificate": "runs/m4_audit_20261017/arb_certification_m4_d-4/certificate_m4_d-4_all.json",
+    "certificate_sha256": "79c9899a84196ce91d379f5e11c51c07e937f53b08422c4d7351f5eac315ddaf",
+    "producer_manifest": "runs/m4_audit_20261017/producer_manifest.json",
+    "analytic_formula_audit_complete": false,
+    "historical_table_modified": false
+  },
+  {
+    "m": 4,
+    "d": -4,
+    "D": "3/4",
+    "t0": "5031/20000",
+    "y0": "13/100",
+    "lambda": "13/50",
+    "method": "restriction of direct D=1 replay, q=13/25<9/16",
+    "certificate": "runs/m4_audit_20261017/arb_certification_m4_d-4/certificate_m4_d-4_all.json",
+    "certificate_sha256": "79c9899a84196ce91d379f5e11c51c07e937f53b08422c4d7351f5eac315ddaf",
+    "producer_manifest": "runs/m4_audit_20261017/producer_manifest.json",
+    "analytic_formula_audit_complete": false,
+    "historical_table_modified": false
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "started_at_utc": "2026-10-17T13:47:08.236747+00:00",
+  "status": "passed_saved_code_replay",
+  "stages": [
+    {
+      "name": "region_a",
+      "command": [
+        "/Users/vicentesalinas/Desktop/Polymath/codigosfinales/.venv-arb/bin/python",
+        "-u",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m4_audit_20261017/code/04_certify_region_a.py",
+        "--left-segments",
+        "4000"
+      ],
+      "started_at_utc": "2026-10-17T13:47:08.236764+00:00",
+      "status": "passed",
+      "returncode": 0,
+      "elapsed_seconds": 117.59819908300415,
+      "finished_at_utc": "2026-10-17T13:49:05.867172+00:00"
+    },
+    {
+      "name": "regions_bc",
+      "command": [
+        "/Users/vicentesalinas/Desktop/Polymath/codigosfinales/.venv-arb/bin/python",
+        "-u",
+        "/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m4_audit_20261017/code/05_certify_regions_bc.py"
+      ],
+      "started_at_utc": "2026-10-17T13:49:05.867451+00:00",
+      "status": "passed",
+      "returncode": 0,
+      "elapsed_seconds": 41.703183917095885,
+      "finished_at_utc": "2026-10-17T13:49:47.576673+00:00"
+    }
+  ],
+  "finished_at_utc": "2026-10-17T13:49:47.577130+00:00",
+  "certificate": "arb_certification_m4_d-4/certificate_m4_d-4_all.json",
+  "certificate_sha256": "79c9899a84196ce91d379f5e11c51c07e937f53b08422c4d7351f5eac315ddaf"
+}

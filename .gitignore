@@ -8,8 +8,8 @@ __pycache__/
 *.key
 *.p12
 *.aux
-*.log
-*.out
+manuscript/*.log
+manuscript/*.out
 *.toc
 *.synctex.gz
 scratch/

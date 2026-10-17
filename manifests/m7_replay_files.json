@@ -36,8 +36,8 @@
   },
   {
     "repository_path": "docs/guia_rapida_es.md",
-    "bytes": 5911,
-    "sha256": "d5203c83ca5f40fa9230569e9fc1ddaee8159f0ad2280eae00230a0f13c72330"
+    "bytes": 6307,
+    "sha256": "79eb6ee19dd057a4c48f60092d1aaf2e2b6623726c1f8cc97f313191b7966187"
   },
   {
     "repository_path": "environment/requirements.txt",

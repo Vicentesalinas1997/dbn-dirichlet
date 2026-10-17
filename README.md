@@ -99,7 +99,7 @@ interpreting a new candidate as certified.
 
 ## Working manuscript and AB/C formula audits
 
-The current working TeX is `manuscript/Main_error_bounds_ABC.tex`; see
+The current working TeX is `manuscript/Main_numerical_results.tex`; see
 `manuscript/current.json`, [the AB audit](docs/formula-audit-ab.md) and
 [the C audit](docs/formula-audit-c.md).
 The original `Main.tex` is preserved byte-for-byte. The new draft clarifies
@@ -112,3 +112,10 @@ The type-C audit separates the pointwise bound, the uniform ordinate envelope
 and the whole-time-cell bound. The original source choices for C0 are retained
 and documented: logarithmic in region (a), coarser 3.33*sqrt(m) in (b),(c).
 No full proof run or parameter search was repeated in this formula audit.
+
+## Public-facing numerical section
+
+Section 7 now presents the mathematical verification and numerical results
+without script names, commands or file formats. Operational details remain in
+[the private implementation note](docs/numerical-implementation-private.md).
+Tables, figures, parameters and mathematical audit status are unchanged.

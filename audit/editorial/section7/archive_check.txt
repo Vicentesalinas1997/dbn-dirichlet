@@ -1,0 +1,8 @@
+{
+  "scope": "integrity and exact saved-table checks only",
+  "archived_files_checked": 2513,
+  "table_rows_checked": 484,
+  "errors": [],
+  "proof_run_replayed": false
+}
+Supplementary replay files checked: 127

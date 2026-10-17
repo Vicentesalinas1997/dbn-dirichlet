@@ -126,8 +126,8 @@ para revisión.
 
 Repite las comparaciones de las cotas AB y el control del límite theta=0.
 No ejecuta nuevas certificaciones de regiones. El texto actualizado está en
-`manuscript/Main_error_bounds_AB.tex`; `manuscript/current.json` identifica
-esa versión. Véase [la explicación de la auditoría AB](formula-audit-ab.md).
+`manuscript/Main_error_bounds_AB.tex`; la versión vigente se identifica
+en `manuscript/current.json`. Véase [la explicación de la auditoría AB](formula-audit-ab.md).
 
 
 ## Revisar las fórmulas C
@@ -137,7 +137,16 @@ esa versión. Véase [la explicación de la auditoría AB](formula-audit-ab.md).
 ```
 
 Compara las expresiones C, sus constantes y los programas conservados. No
-recalcula las regiones completas. El borrador actual pasa a ser
-`manuscript/Main_error_bounds_ABC.tex`, como indica `manuscript/current.json`.
+recalcula las regiones completas. El paso C quedó recogido en
+`manuscript/Main_error_bounds_ABC.tex`; `manuscript/current.json` identifica
+la versión vigente.
 La [explicación del paso C](formula-audit-c.md) distingue la cota puntual,
 la envolvente por ordenadas y el uso de los extremos temporales.
+
+## Presentación de la sección 7
+
+La versión vigente es `manuscript/Main_numerical_results.tex`. La sección 7
+conserva el método matemático, las tablas y las figuras, y deja los detalles
+de ejecución en [la nota privada](numerical-implementation-private.md).
+Esta revisión editorial no cambia los certificados ni cierra auditorías
+matemáticas pendientes.

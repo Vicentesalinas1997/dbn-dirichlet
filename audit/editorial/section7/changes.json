@@ -1,0 +1,20 @@
+{
+  "source": "manuscript/Main_error_bounds_ABC.tex",
+  "source_sha256": "e4317954f4bcafe3785904c0b5dce4b36e1307a19193e1cb44575384cfc8a4ea",
+  "working_manuscript": "manuscript/Main_numerical_results.tex",
+  "working_sha256": "a022eb60d3dd60afa8b16fb993348ad7aea41587c40e7c7393553036e3840a2a",
+  "scope": "Editorial revision of section 7 only; numerical claims and outstanding mathematical audit unchanged.",
+  "checks": {
+    "outside_section7_unchanged": true,
+    "all_tabular_environments_unchanged": true,
+    "all_labels_unchanged": true,
+    "section7_no_script_names": true,
+    "refcheck_preserved": true,
+    "no_new_numerical_experiments": true,
+    "all_figure_contents_unchanged": true
+  },
+  "section7_words_before": 2603,
+  "section7_words_after": 2436,
+  "private_documentation": "docs/numerical-implementation-private.md",
+  "layout_adjustment": "The two section-7 figures use float pages to avoid an overfull page; graphics and captions unchanged."
+}

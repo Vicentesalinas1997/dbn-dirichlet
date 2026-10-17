@@ -1,0 +1,32 @@
+[
+  {
+    "manifest_origin": "codigosfinales2/output/m201_300_checkpointed/manifest.json",
+    "conductors": [
+      201,
+      300
+    ],
+    "all_declared_source_hashes_match": true,
+    "source_count": 10,
+    "inference_limit": "hashes confirm saved source copies, not correctness or runtime usage"
+  },
+  {
+    "manifest_origin": "codigosfinales2/output/m301_350_checkpointed/manifest.json",
+    "conductors": [
+      301,
+      350
+    ],
+    "all_declared_source_hashes_match": true,
+    "source_count": 10,
+    "inference_limit": "hashes confirm saved source copies, not correctness or runtime usage"
+  },
+  {
+    "manifest_origin": "codigosfinales2/output/m351_400_checkpointed/manifest.json",
+    "conductors": [
+      351,
+      400
+    ],
+    "all_declared_source_hashes_match": true,
+    "source_count": 10,
+    "inference_limit": "hashes confirm saved source copies, not correctness or runtime usage"
+  }
+]

@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv*/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+scratch/
+new_runs/
+*.tmp

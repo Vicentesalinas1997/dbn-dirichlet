@@ -228,3 +228,42 @@ proof by sampling and not new zero-free-region runs. See
 The coefficient/contour estimates, the RS_J bounds and their heat integration
 into prop:RtN_rigorous remain open. This checkpoint does not close those
 inputs or the remaining historical certificate provenance/reuse chains.
+
+## Checkpoint 11: integral remainder and heat integration
+
+The saddle decomposition prop:RtN_decomp, thm:Cjk_bound, the leading
+coefficient formula and its majorants, thm:RSJk_bound and the complete
+proof of prop:RtN_rigorous have been reviewed. The two Gaussian moments,
+the contour deformations, the real negative-sigma exponent and the
+negative-real-part tail support the printed constants and domains.
+This supersedes the corresponding pending items at checkpoint 10.
+
+The only TeX correction states sigma in R and T>0 explicitly in
+prop:RtN_decomp, avoiding a positive-sigma restriction at a step later
+integrated over all real parts. The source was edited in the existing
+open file; no replacement manuscript or PDF was created. No constants,
+numerical parameters, verifier sources, tables or certificates changed.
+
+The reference comparison uses the local Polymath PDF (Propositions
+6.2--6.3) and Arias de Reyna (2011, Theorems 4.1--4.2). The four
+auxiliary bounds on Arias de Reyna's line are used as published estimates;
+the audit does not claim a new interval certification of their global
+extrema or integral. Tyagi, arXiv:2203.02509v2, equations (24)--(30),
+independently supplies the exact Siegel kernel and phase normalization
+used here. The original 1943 Siegel text was not accessible in full;
+its exact page/equation locator remains bibliographic follow-up.
+
+The auxiliary script passed 174 controls at 256 bits. This is support
+for the written analytic review, not a proof of uniformity by sampling
+and not a new run of zero-free regions. See
+`docs/formula-audit-integral-remainder.md` and
+`audit/formulas/integral_remainder/review.json`.
+
+The required built-in compiler was called on the saved open source. It
+stopped because its standalone environment could not find setup.tex,
+which exists next to the manuscript. Compilation was not confirmed and
+no shell workaround, replacement document or separate PDF was generated.
+
+Remaining work includes historical producer/reuse chains, a fresh
+full L-function run with changing M, the complete private reviewer
+package, and the separate mathematical review of the other sections.

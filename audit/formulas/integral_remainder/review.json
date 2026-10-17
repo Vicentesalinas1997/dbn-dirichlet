@@ -1,0 +1,99 @@
+{
+  "status": "passed_local_analytic_audit_with_domain_clarification",
+  "manuscript": "manuscript/Main_derivatives_interpolation.tex",
+  "before_sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
+  "after_sha256": "38e5d91d731875bc182cbee97c9e70a9df73691ec3b64642d2e2a3bce52549d0",
+  "manuscript_modified": true,
+  "manuscript_changes": [
+    "State sigma in R and T>0 explicitly in prop:RtN_decomp; one line only."
+  ],
+  "reviewed_labels": [
+    "xi_L (normalization cross-check)",
+    "WL",
+    "prop:RtN_decomp",
+    "thm:Cjk_bound",
+    "eq:Cjk_common_bound",
+    "eq:C0_closed_direct",
+    "eq:C0_uniform_best",
+    "thm:RSJk_bound",
+    "eq:RSJ_AR_line_estimates",
+    "prop:RtN_rigorous",
+    "eq:RtN_epsilon_explicit",
+    "eq:boundepsilon_explicit"
+  ],
+  "primary_references": [
+    {
+      "path": "/Users/vicentesalinas/Desktop/Polymath/PDF/Polymath2019.pdf",
+      "sha256": "beea4d0da423279916c0a62e91389fe43717c623ca6b34f6f875d7c4c7f7ccdc",
+      "PDF_pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "results": [
+        "Proposition 6.2",
+        "Proposition 6.3"
+      ]
+    },
+    {
+      "path": "/Users/vicentesalinas/Desktop/Polymath/PDF/HIGH PRECISION COMPUTATION OF RIEMANN\u2019S ZETA FUNCTION BY THE RIEMANN-SIEGEL FORMULA, I.pdf",
+      "sha256": "8174ca321500ef81813f1bfb6a841308fc4885f19e1d3341afc4ac2e6a032c4c",
+      "PDF_pages": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "results": [
+        "Theorem 4.1",
+        "Theorem 4.2"
+      ]
+    }
+  ],
+  "additional_primary_reference": {
+    "url": "https://arxiv.org/pdf/2203.02509",
+    "version": "v2",
+    "PDF_pages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "equations": [
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "scope": "Same kernel and completion; rho=1 for primitive real characters."
+  },
+  "published_auxiliary_line_bounds_independently_interval_certified": false,
+  "published_auxiliary_line_bounds_checked_against_primary_source": true,
+  "supporting_controls": 174,
+  "precision_bits": 256,
+  "numerical_regions_rerun": false,
+  "certificate_parameters_modified": false,
+  "built_in_compilation": {
+    "attempted": true,
+    "success": false,
+    "reason": "Standalone built-in compiler cannot find setup.tex; file exists in manuscript directory.",
+    "source_preserved": true,
+    "separate_document_or_PDF_created": false
+  },
+  "remaining": [
+    "Exact page/equation locator in original Siegel 1943 text (same identity cross-checked in Tyagi primary source).",
+    "Historical certificate producer and reuse chains.",
+    "Fresh full L-function run with varying M.",
+    "Complete private reviewer package.",
+    "Separate review of the other mathematical sections."
+  ]
+}

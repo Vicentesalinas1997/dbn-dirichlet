@@ -1,7 +1,8 @@
 {
   "file": "Main_derivatives_interpolation.tex",
-  "sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
+  "sha256": "38e5d91d731875bc182cbee97c9e70a9df73691ec3b64642d2e2a3bce52549d0",
   "previous_snapshot": "Main_numerical_results.tex",
   "audit": "audit/formulas/derivatives/manuscript_changes.json",
-  "editorial_changes": "audit/editorial/section7/changes.json"
+  "editorial_changes": "audit/editorial/section7/changes.json",
+  "latest_analytic_audit": "audit/formulas/integral_remainder/review.json"
 }

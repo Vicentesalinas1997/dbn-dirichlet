@@ -144,6 +144,19 @@ The historical replay command remains available for its original purpose.
 The uniform horizontal Stirling bound and the Dirichlet-term approximation
 proof have been reviewed without changing the current manuscript or numerical
 parameters. See [the local analytic audit](docs/formula-audit-stirling-rtn.md).
-The integral remainder and its coefficient/contour inputs remain a separate
-pending step. The auxiliary script records control points; it does not
+The integral remainder and its coefficient/contour inputs are reviewed in
+the separate audit below. The auxiliary script records control points; it does not
 execute zero-free regions or replace the analytic argument.
+
+## Integral remainder and heat integration
+
+The saddle decomposition, coefficient bounds, C0 formula and majorants,
+RS_J bound and full heat-remainder proof have been reviewed against the
+local Polymath and Arias de Reyna PDFs. See
+[the analytic audit](docs/formula-audit-integral-remainder.md).
+The only manuscript change makes sigma in R explicit in prop:RtN_decomp;
+constants, numerical programs and saved certificates are unchanged.
+The auxiliary script passed 174 controls at 256 bits. The published
+auxiliary line estimates are cited, not newly certified by those samples.
+Historical provenance/reuse chains and the other mathematical sections
+remain separate audit tasks.

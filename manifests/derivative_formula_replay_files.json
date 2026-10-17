@@ -17,12 +17,12 @@
   {
     "repository_path": "manuscript/Main_derivatives_interpolation.tex",
     "bytes": 293491,
-    "sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416"
+    "sha256": "38e5d91d731875bc182cbee97c9e70a9df73691ec3b64642d2e2a3bce52549d0"
   },
   {
     "repository_path": "manuscript/current.json",
-    "bytes": 313,
-    "sha256": "12337398b55d2bf14d1dcb265f3307205185265bb98d747574111adf83f2470c"
+    "bytes": 389,
+    "sha256": "16b690317e5e77486e4bed5c1b61b5f3290fbc10c17eb90ad4c33a43a9a0ad4d"
   },
   {
     "repository_path": "audit/formulas/derivatives/checks.json",

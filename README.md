@@ -138,3 +138,12 @@ workflow. It freezes exact inputs and sources, runs the maintained region-(a)
 and full-left-edge verifier, recomputes (b),(c) using the preserved source,
 and checks component coverage. See [the integration guide](docs/integrated-verifier-es.md).
 The historical replay command remains available for its original purpose.
+
+## Uniform Stirling and Dirichlet terms
+
+The uniform horizontal Stirling bound and the Dirichlet-term approximation
+proof have been reviewed without changing the current manuscript or numerical
+parameters. See [the local analytic audit](docs/formula-audit-stirling-rtn.md).
+The integral remainder and its coefficient/contour inputs remain a separate
+pending step. The auxiliary script records control points; it does not
+execute zero-free regions or replace the analytic argument.

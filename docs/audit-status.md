@@ -201,3 +201,30 @@ See `docs/integrated-verifier-es.md` and
 `audit/integration/region_a_20261017/replays.json`. Upstream Riemann--Siegel,
 contour/coefficient and Stirling inputs, the remaining provenance/reuse
 chains and the complete private reviewer package remain open.
+
+
+## Checkpoint 10: uniform Stirling and Dirichlet-term proof audit
+
+The current uniform Stirling statement, its reflection argument, the bound
+on alpha_L', and the complete proof of lem:rtn_estimate were reviewed.
+The Dirichlet-term contour shift is justified on a closed horizontal strip
+away from the real poles. The Taylor prefactor and Gaussian majorant give
+the printed error with T>2 and 0<t<=1/2. The numerator constant 1/2 is a
+valid conservative replacement of the direct Stirling contribution 1/6.
+
+No manuscript correction, certificate change or numerical parameter change
+is required by this audit. The manuscript remains byte-identical. The
+comparison uses Lemma 5.1 and Proposition 6.1 of the local Polymath PDF;
+the right-half-plane remainder bound was also checked against DLMF 5.11.11.
+The reflection term explains why a modulus-only bound should not be used
+uniformly on the full left half-plane. The current manuscript already
+handles that issue correctly; the private audit note records the detail.
+
+The auxiliary scalar/Acb script passed 113 controls at 256 bits. They are
+control points supporting the written continuous-domain argument, not a
+proof by sampling and not new zero-free-region runs. See
+`docs/formula-audit-stirling-rtn.md` and `audit/formulas/stirling_rtn/checks.json`.
+
+The coefficient/contour estimates, the RS_J bounds and their heat integration
+into prop:RtN_rigorous remain open. This checkpoint does not close those
+inputs or the remaining historical certificate provenance/reuse chains.

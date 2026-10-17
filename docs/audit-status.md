@@ -79,3 +79,14 @@ user interface. A project-local `.venv` was prepared with pinned dependencies.
 Frozen numerical sources retain their historical names for traceability.
 No mathematical formulas in those files, manuscript content, or historical
 table entries were modified in this step.
+
+
+## Checkpoint 4: GP preparation
+
+`prepare_gp_run.py` creates isolated GP inputs, preserves the reference and
+records hashes. Only the output root and four run switches change; load-only
+checks are appended in the short check mode. Restoring those documented edits
+recovered the exact original source in the m=4 and m=7 checks. Both loaded
+successfully in PARI/GP 2.17.4. No full GP mesh run or optional heat-integral
+scan was executed in this step. The new-candidate GP-to-Arb command chain,
+formula audit, search/figure migration and bulk evidence upload remain open.

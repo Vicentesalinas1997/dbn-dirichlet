@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "GP_version": "2.17.4",
+  "returncode": 0,
+  "numerical_source_unchanged_except_documented_settings": true,
+  "full_GP_mesh_executed": false,
+  "certificate_claimed": false,
+  "command_in_GP": "\\r \"/Users/vicentesalinas/Desktop/Polymath/dbn-dirichlet-private/runs/m007_gp_load_check_20261017/region_a.gp\"",
+  "stdout": "Skipping the left-edge check.\nSkipping the full boundary/time check.\nSkipping the optional heat-integral residual scan.\nSkipping the optional Figure 5/6 comparison-data export.\nGP_LOAD_CHECK_PASS m=7; d=-7; M=3989\n",
+  "stderr": "  ***   Warning: new maximum stack size = 3000008704 (2861.031 Mbytes).\n  ***   Warning: new stack size = 64000000 (61.035 Mbytes).\n"
+}

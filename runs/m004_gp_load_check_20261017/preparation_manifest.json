@@ -1,0 +1,40 @@
+{
+  "prepared_at_utc": "2026-10-17T14:26:33.371578+00:00",
+  "m": 4,
+  "d": -4,
+  "D": "1",
+  "mode": "load_check_only",
+  "run_switches": {
+    "RUN_LEFT_EDGE_CHECK": false,
+    "RUN_FULL_BOUNDARY_TIME_CHECK": false,
+    "RUN_ERROR_SCAN": false,
+    "RUN_RIEMANN_SIEGEL_COMPARISONS": false
+  },
+  "reference_source_sha256": "e8622dc4aa58a135ae88a94456ffa5eaefde4e53d14288a7e414d54b57647a44",
+  "changes_to_working_copy": [
+    "output-root assignment",
+    "four execution switches",
+    "appended load checks"
+  ],
+  "numerical_functions_modified": false,
+  "GP_execution_performed_by_preparer": false,
+  "scope": "Input preparation only; GP samples do not replace interval verification.",
+  "files": [
+    {
+      "path": "source/region_a_reference.gp",
+      "sha256": "e8622dc4aa58a135ae88a94456ffa5eaefde4e53d14288a7e414d54b57647a44"
+    },
+    {
+      "path": "selected_candidate.json",
+      "sha256": "34033f350572effeceea4af59aa047c83c387d448f2f9545ef68a2af61d76c46"
+    },
+    {
+      "path": "selected_candidate.gp",
+      "sha256": "186f85d6b0ad35df36b2fe125459ff14738506b56636a5a1cc5373ce91bcc127"
+    },
+    {
+      "path": "region_a.gp",
+      "sha256": "d9ce0fc3bf4e746696b448b251a7108e4b7e00345c78519e63cc0ba12a5580c7"
+    }
+  ]
+}

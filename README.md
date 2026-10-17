@@ -48,7 +48,8 @@ No collaborators are invited by this archive's tools.
 - `audit/`: per-case provenance, saved-data checks, warnings, and source inventory.
 - `cases/`: clearly named exact configurations for individual audited cases.
 - `scripts/`: maintained entry points: `check_archive.py`, `reproduce_case.py`,
-  and `audit_case.py`. These currently support individual replay for m=4 and m=7.
+  `audit_case.py` and `prepare_gp_run.py`. Individual replay currently supports
+  m=4 and m=7; GP preparation accepts an explicit admissible case configuration.
 - `runs/`: isolated replay inputs, frozen sources, logs and interval outputs.
 - `tools/`: internal archive, replay and coverage implementations.
 - `environment/`: observed environment information, explicitly distinguished
@@ -79,3 +80,13 @@ folder names and numbered source filenames remain only where needed to preserve
 provenance and existing imports. They are not the interface for new work.
 The quick guide states which stages have a maintained entry point and which
 still require auditing before migration.
+
+
+## Preparing new GP runs
+
+Use `scripts/prepare_gp_run.py` rather than editing the frozen program's
+output path. See [the GP guide](docs/gp-workflow-es.md). The working copy
+changes only paths and execution switches. New GP load checks for m=4 and
+m=7 passed with PARI/GP 2.17.4; full mesh reconstruction was not repeated
+in those checks. See [the remaining work](docs/repository-roadmap.md) before
+interpreting a new candidate as certified.

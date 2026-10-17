@@ -33,7 +33,7 @@ Ejecuta los comandos siguientes desde la carpeta del proyecto. La guía distingu
 lo que se puede repetir con los archivos subidos a GitHub de lo que todavía
 requiere el archivo histórico local completo.
 
-## Los tres comandos actuales
+## Los comandos actuales
 
 **1. Comprobar el archivo guardado.**
 
@@ -80,6 +80,16 @@ Comprueba los parámetros, los extremos de las mallas, los bloques de (M) y las
 inclusiones de dominios que justifican reutilizar una región. No vuelve a
 evaluar las funciones. Necesita los resultados de la repetición correspondiente.
 
+**4. Preparar una ejecución nueva de GP.**
+
+```sh
+python3 scripts/prepare_gp_run.py --config cases/m004_d-004.json --run-name m004_gp_trial01
+```
+
+Genera los archivos en una carpeta nueva y muestra el comando que debes
+escribir dentro de PARI/GP. No ejecuta GP ni certifica las regiones.
+La explicación completa está en [Preparar y ejecutar GP](gp-workflow-es.md).
+
 ## Qué estamos revisando en (d=-7)
 
 La región (a) proviene de una caja más grande, con (t\le3/10) y
@@ -102,3 +112,7 @@ han preparado.
 
 El repositorio sigue siendo privado. La copia completa de todos los datos
 históricos aún no está subida; véase `docs/storage-status.md`.
+
+Los pasos pendientes se distinguen en [el plan del repositorio](repository-roadmap.md):
+primero una base cómoda para nuevas mejoras; después el paquete completo
+para revisión.

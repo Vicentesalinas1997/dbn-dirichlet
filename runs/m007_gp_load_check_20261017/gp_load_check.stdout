@@ -1,0 +1,5 @@
+Skipping the left-edge check.
+Skipping the full boundary/time check.
+Skipping the optional heat-integral residual scan.
+Skipping the optional Figure 5/6 comparison-data export.
+GP_LOAD_CHECK_PASS m=7; d=-7; M=3989

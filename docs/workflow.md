@@ -12,7 +12,8 @@ for a certificate.
 2. **Screen parameter pairs.** Store rational t0,y0 and the chosen cap. Reject
    failed algebraic constraints. Passing screening is not certification.
 3. **Construct GP meshes.** Export the exact configuration and run the GP
-   program. GP values guide meshes and diagnostics.
+   program. `scripts/prepare_gp_run.py` now prepares the isolated working copy.
+   GP values guide meshes and diagnostics.
 4. **Verify region (a) with Arb/Acb.** Recompute boundary values, Taylor errors,
    winding enclosures and whole time-cell margins. Include the separate full
    left-edge check needed by region (b). Handle every active M stripe.

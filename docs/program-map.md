@@ -4,6 +4,18 @@ Every file below is copied unchanged to `src/reference_snapshot/`.
 Execution from the new folder is not yet advertised as portable.
 Existing numerical names are retained to avoid changing imports and provenance.
 
+## Maintained entry points
+
+- `scripts/prepare_gp_run.py`: generate an isolated GP working copy and exact
+  configuration, without changing numerical functions or running GP.
+- `scripts/reproduce_case.py`: documented individual interval replays.
+- `scripts/audit_case.py`: case-specific coverage and inclusion checks.
+- `scripts/check_archive.py`: file integrity and saved-table arithmetic.
+
+The numbered programs below are preserved references, not a promise that
+all their old batch paths are portable. See `repository-roadmap.md` for the
+remaining migration work.
+
 ## Shared Module
 
 - [`quadratic_characters.py`](../src/reference_snapshot/quadratic_characters.py)

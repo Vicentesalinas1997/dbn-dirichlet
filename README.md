@@ -35,6 +35,8 @@ No collaborators are invited by this archive's tools.
 - `src/reference_snapshot/`: unchanged current GP/Python sources, one file per
   program. Current sources are not automatically assumed to be the historical
   sources that produced every certificate.
+- `src/verification/`: maintained AB kernels checked against the reference
+  programs, not yet substituted into historical proof runs.
 - `historical/workspace/`: byte-preserved evidence, configurations, GP meshes,
   and producer-source snapshots reached from the retained table. Old absolute
   paths inside these files are retained as historical data.
@@ -43,13 +45,15 @@ No collaborators are invited by this archive's tools.
 - `tables/certified_pairs_m400_historical.csv`: original three-cap consolidated
   CSV, kept only for provenance. Historical D = 5/6 rows are not new simulations
   or part of the current two-cap audit.
-- `manuscript/`: exact current manuscript snapshot and its images.
+- `manuscript/`: preserved input snapshot, images and the current working draft
+  identified by `current.json`. `Main.tex` remains the original audit snapshot.
 - `manifests/files.json`: hashes and a portable origin-to-archive path map.
 - `audit/`: per-case provenance, saved-data checks, warnings, and source inventory.
 - `cases/`: clearly named exact configurations for individual audited cases.
 - `scripts/`: maintained entry points: `check_archive.py`, `reproduce_case.py`,
   `audit_case.py` and `prepare_gp_run.py`. Individual replay currently supports
   m=4 and m=7; GP preparation accepts an explicit admissible case configuration.
+  `audit_ab_errors.py` checks AB formulas and their removable limit.
 - `runs/`: isolated replay inputs, frozen sources, logs and interval outputs.
 - `tools/`: internal archive, replay and coverage implementations.
 - `environment/`: observed environment information, explicitly distinguished
@@ -90,3 +94,13 @@ changes only paths and execution switches. New GP load checks for m=4 and
 m=7 passed with PARI/GP 2.17.4; full mesh reconstruction was not repeated
 in those checks. See [the remaining work](docs/repository-roadmap.md) before
 interpreting a new candidate as certified.
+
+
+## Working manuscript and AB formula audit
+
+The updated working TeX is `manuscript/Main_error_bounds_AB.tex`; see
+`manuscript/current.json` and [the AB audit](docs/formula-audit-ab.md).
+The original `Main.tex` is preserved byte-for-byte. The new draft clarifies
+endpoint rules, the removable limit and the conservative GP bounds, without
+changing tables or certificates. The maintained AB kernels are checked but
+are not yet substituted into the historical full proof programs.

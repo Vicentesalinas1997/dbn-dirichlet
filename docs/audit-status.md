@@ -90,3 +90,26 @@ recovered the exact original source in the m=4 and m=7 checks. Both loaded
 successfully in PARI/GP 2.17.4. No full GP mesh run or optional heat-integral
 scan was executed in this step. The new-candidate GP-to-Arb command chain,
 formula audit, search/figure migration and bulk evidence upload remain open.
+
+
+## Checkpoint 5: AB formula correspondence
+
+The derivation and x/y/t monotonicity of the closed AB majorant were checked
+from the preceding manuscript estimates. The finite-sum x/y monotonicity and
+stripe corner bounds were checked separately; no time monotonicity of that
+finite sum is assumed. GP uses conservative D=1 and H_n=1 replacements;
+Arb uses the selected cap and actual H_n corner bounds.
+
+The original closed Arb expression is nonfinite at t=0,y=1 because it divides
+by theta=0. The maintained standalone AB kernel evaluates the continuous
+limit. It passed 22 correspondence, elementary-limit and diagnostic GP
+checks. This endpoint is not used by the documented m=4 and m=7 proof calls.
+Historical verifiers and certificates were not modified, and the new kernels
+have not yet been substituted into the complete proof programs.
+
+The working manuscript `Main_error_bounds_AB.tex` now matches these distinctions.
+Seven local text changes leave the tables, figures and labels unchanged.
+Three LaTeX passes succeeded without undefined references; changed PDF pages
+were inspected. See `docs/formula-audit-ab.md` for scope and remaining work:
+the upstream lemmas, e_C, derivative estimates and other proof dependencies
+are not all independently audited by this step.

@@ -116,3 +116,15 @@ históricos aún no está subida; véase `docs/storage-status.md`.
 Los pasos pendientes se distinguen en [el plan del repositorio](repository-roadmap.md):
 primero una base cómoda para nuevas mejoras; después el paquete completo
 para revisión.
+
+
+## Revisar las fórmulas AB
+
+```sh
+.venv/bin/python scripts/audit_ab_errors.py
+```
+
+Repite las comparaciones de las cotas AB y el control del límite theta=0.
+No ejecuta nuevas certificaciones de regiones. El texto actualizado está en
+`manuscript/Main_error_bounds_AB.tex`; `manuscript/current.json` identifica
+esa versión. Véase [la explicación de la auditoría AB](formula-audit-ab.md).

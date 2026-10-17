@@ -1,0 +1,18 @@
+{
+  "source": "manuscript/Main.tex",
+  "source_sha256": "8a1d22dc68fb7202d30a52f60860d699bd29b4504e5b281ea16ea234bcbeb2c9",
+  "working_manuscript": "manuscript/Main_error_bounds_AB.tex",
+  "working_sha256": "90e3db9a553bf7e575675836ce5d94ddb8bb38eb081070dce48d5d4586881de5",
+  "changes": [
+    "Make the cap range explicit in the error-majorant subsection.",
+    "Show the termwise weight comparison before extracting a global M factor.",
+    "Identify and retain the removable theta=0 limit.",
+    "Separate finite-sum x/y monotonicity from temporal corner bounds.",
+    "State the actual stripe bound and time-cell type-C endpoint choices.",
+    "Describe the maintained GP preparation while preserving historical exporter provenance.",
+    "Explain the conservative GP/Arb differences in AB bounds without changing certificates."
+  ],
+  "tables_and_figures_modified": false,
+  "historical_certificates_modified": false,
+  "C_error_audit_complete": false
+}

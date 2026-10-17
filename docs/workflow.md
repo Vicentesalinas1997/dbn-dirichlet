@@ -32,7 +32,9 @@ for a certificate.
   saved flags/margins, explicit file links and existing producer-source hashes.
 - Step 2: resolve producer provenance for the earlier cases; audit the d=-7
   parent and its b/c child separately, including exact X and full domains.
-- Step 3: match the frozen formulas to manuscript sections 5--7. In particular,
+- Step 3: match the frozen formulas to manuscript sections 5--7. The AB
+  derivation/correspondence step is now documented in `formula-audit-ab.md`;
+  its upstream lemmas and the other error terms remain open. In particular,
   document the C0 majorant, temporal endpoint choices, local/global derivatives,
   M changes, winding argument arithmetic, and full left edge.
 - Step 4: build portable one-case commands and pin the necessary environment.

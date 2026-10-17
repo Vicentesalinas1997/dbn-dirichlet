@@ -20,8 +20,10 @@ It is not yet a complete review package or a fully maintained numerical suite.
 
 1. **Check the error formulas against the manuscript.** Match e_A+e_B,
    e_C, the C0 majorants, derivative bounds and temporal endpoint choices.
-   Record when a program uses a valid coarser bound rather than the printed
-   pointwise expression. Do not optimize those bounds before documenting this.
+   The AB step is now documented in `formula-audit-ab.md`; its upstream
+   dependencies and the other terms remain open. Record when a program uses
+   a valid coarser bound rather than the printed pointwise expression. Do not
+   optimize those bounds before documenting this.
 2. **Expose one complete new-candidate workflow.** From one exact configuration:
    prepare GP, construct meshes, verify (a) and the full left edge, verify
    (b),(c), check coverage, and report the candidate. Use explicit completion

@@ -1,0 +1,7 @@
+Standalone reviewer-package check
+Date: 2026-10-28
+Working directory: formalization/lean/c_0/
+Command: lake build C0
+Exit code: 0
+Final output: Build completed successfully (3648 jobs).
+The full captured transcript is canonical_build.log from the matching source audit. The package's 34 active modules, C0.lean, and C0/Audit.lean were compared byte for byte with those sources; see canonical_source_comparison.txt.

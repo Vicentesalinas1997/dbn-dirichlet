@@ -1,0 +1,65 @@
+import C0.Proposition48Complete
+import C0.Lemma47Normalization
+import C0.Lemma47AnalyticExtension
+import C0.LeadingCoefficientBridge
+import C0.UniformC0Elementary
+import C0.CenteredIntervalConvolution
+import C0.UniformC0Integral
+import C0.UniformC0Contour
+import C0.UniformC0Numerical
+
+/-! A compact axiom audit for Proposition 4.8 and Remark 4.2. -/
+
+#print axioms DirichletHeat.C0.FiniteContourIdentity.shiftedContour_eq_contourJ_sub_residueSum
+#print axioms DirichletHeat.C0.FiniteContourIdentity.proposition48_numerator_identity_of_branch
+#print axioms DirichletHeat.C0.FiniteContourIdentity.proposition48_closed_formula_of_branch
+#print axioms DirichletHeat.C0.FiniteContourIdentity.proposition48_resonant_numerator_eq_zero
+#print axioms DirichletHeat.C0.ResonantContinuation.closedFormula_tendsto_at_resonance
+#print axioms DirichletHeat.C0.BranchContinuity.leadingC0_eq_resonant_derivative_quotient
+#print axioms DirichletHeat.C0.Proposition48Complete.contourJ_closedFormula_or_resonant
+#print axioms DirichletHeat.C0.Proposition48Complete.leadingC0_closedFormula_or_resonant
+#print axioms DirichletHeat.C0.Proposition48Complete.leadingC0_closedFormula_or_resonant_at_saddle
+#print axioms DirichletHeat.C0.Proposition48Complete.dirichlet_leadingC0_translation
+#print axioms DirichletHeat.C0.UnitBranchJump.leadingC0_lateral_jump_explicit
+#print axioms DirichletHeat.C0.UnitBranchJump.leadingC0_left_limit_at_branch_crossing
+#print axioms DirichletHeat.C0.UnitBranchJump.leadingC0_right_limit_at_branch_crossing
+#print axioms DirichletHeat.C0.Lemma47Normalization.manuscriptExponent_eq_regularized
+#print axioms DirichletHeat.C0.Lemma47Normalization.manuscriptG_eq_regularizedG
+#print axioms DirichletHeat.C0.Lemma47Normalization.regularizedExponent_tendsto_zero
+#print axioms DirichletHeat.C0.Lemma47Normalization.regularizedG_tendsto_one
+#print axioms DirichletHeat.C0.Lemma47Normalization.manuscriptG_tendsto_one
+#print axioms DirichletHeat.C0.Lemma47Normalization.regularizedG_at_zero
+#print axioms DirichletHeat.C0.Lemma47AnalyticExtension.log_remainder_eq_cube_mul_tail
+#print axioms DirichletHeat.C0.Lemma47AnalyticExtension.regularizedExponent_analyticAt_zero
+#print axioms DirichletHeat.C0.Lemma47AnalyticExtension.regularizedG_analyticAt_zero
+#print axioms DirichletHeat.C0.Lemma47AnalyticExtension.regularizedG_constant_coefficient_one
+#print axioms DirichletHeat.C0.Lemma47AnalyticExtension.regularizedG_hasFPowerSeriesAt_zero
+#print axioms DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0VIntegrand_eq_line
+#print axioms DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0FromV_eq_leadingC0
+#print axioms DirichletHeat.C0.LeadingCoefficientBridge.regularizedGConstantCoeff_eq_one
+#print axioms DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0FromVWithP0_eq_fromV
+#print axioms DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0_v_formula_closedFormula_or_resonant
+#print axioms DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0_normalization_from_Lemma47
+#print axioms DirichletHeat.C0.UniformC0Elementary.omega_antitone
+#print axioms DirichletHeat.C0.UniformC0Elementary.sin_ge_mul_cos_on_quarter
+#print axioms DirichletHeat.C0.UniformC0Elementary.sin_sq_ge_sq_mul_cos_sq
+#print axioms DirichletHeat.C0.UniformC0Elementary.sq_le_sinh_sq
+#print axioms DirichletHeat.C0.UniformC0Elementary.sin_norm_sq_formula
+#print axioms DirichletHeat.C0.UniformC0Elementary.cot_norm_sq_formula
+#print axioms DirichletHeat.C0.UniformC0Elementary.cot_norm_le_one_add_inv_sqrt
+#print axioms DirichletHeat.C0.UniformC0Elementary.cot_add_int_mul_pi
+#print axioms DirichletHeat.C0.UniformC0Elementary.cot_norm_le_one_add_inv_sqrt_after_period
+#print axioms DirichletHeat.C0.UniformC0Elementary.character_norm_le_one
+#print axioms DirichletHeat.C0.UniformC0Elementary.midpoint_cotangent_kernel_norm_le_omega
+#print axioms DirichletHeat.C0.UniformC0Elementary.halfInteger_kernel_bounded
+#print axioms DirichletHeat.C0.UniformC0Elementary.slope_distance_lower
+#print axioms DirichletHeat.C0.CenteredIntervalConvolution.integral_shifted_centered_interval_le
+#print axioms DirichletHeat.C0.CenteredIntervalConvolution.gaussian_interval_shift_le
+#print axioms DirichletHeat.C0.UniformC0Integral.integral_gaussian_mul_omega
+#print axioms DirichletHeat.C0.UniformC0Contour.contourJ_norm_le_uniform
+#print axioms DirichletHeat.C0.UniformC0Contour.contourJ_norm_le_uniformC0Bound
+#print axioms DirichletHeat.C0.UniformC0Contour.leadingC0_norm_le_uniformC0Bound
+#print axioms DirichletHeat.C0.UniformC0Numerical.uniformC0Bound_normalized_lt_333
+#print axioms DirichletHeat.C0.UniformC0Numerical.leadingC0_norm_lt_333_sqrt
+#print axioms DirichletHeat.C0.UniformC0Numerical.leadingC0_left_lateral_norm_lt_333_sqrt
+#print axioms DirichletHeat.C0.UniformC0Numerical.leadingC0_right_lateral_norm_lt_333_sqrt

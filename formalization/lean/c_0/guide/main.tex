@@ -35,10 +35,11 @@ requiere el objetivo \texttt{C0}, \path{lakefile.toml},
 compilación y la revisión de axiomas. Para reproducir el resultado, trabaje
 desde \path{c_0/}; no necesita copiar el resto del repositorio.
 
-El paquete \path{c_0/} es una instantánea para lectura y reproducción. Las
-fuentes de desarrollo se mantienen en \path{formalization/lean/C0/}; el
-inventario de huellas de la auditoría permite comprobar que la instantánea
-corresponde a las fuentes revisadas. Los archivos \path{C0/Check*.lean} y
+El paquete \path{c_0/} es una instantánea autocontenida para lectura y
+reproducción. La auditoría registra la comparación byte a byte de sus fuentes
+con las fuentes de desarrollo usadas para prepararlo; el archivo de huellas
+permite comprobar que los archivos incluidos no han cambiado. Los archivos
+\path{C0/Check*.lean} y
 \path{C0/Scratch*.lean} son pruebas de desarrollo y no se incluyen porque no
 son dependencias del objetivo \texttt{C0}.
 

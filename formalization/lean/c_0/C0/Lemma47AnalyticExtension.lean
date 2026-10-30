@@ -23,14 +23,14 @@ namespace DirichletHeat.C0.Lemma47AnalyticExtension
 /-- Coefficients of the Taylor series of `log (1 + w)` at zero. -/
 def logCoeff (n : ℕ) : ℂ := -(-1 : ℂ) ^ n / (n : ℂ)
 
-/-- The tail of the logarithmic Taylor series after its quadratic terms. -/
+/-- Coefficients of the logarithmic remainder after factoring out `w^3`. -/
 def tailCoeff (n : ℕ) : ℂ := logCoeff (n + 3)
 
 /-- The scalar power series for the logarithmic Taylor tail. -/
 def tailSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
   FormalMultilinearSeries.ofScalars ℂ tailCoeff
 
-/-- The analytic function represented by the tail series on its convergence disk. -/
+/-- The normalized tail `1/3 - w/4 + w^2/5 - ...`, analytic on its convergence disk. -/
 def tailFunction : ℂ → ℂ := tailSeries.sum
 
 private theorem tailCoeff_norm_le_one (n : ℕ) : ‖tailCoeff n‖ ≤ 1 := by
@@ -46,11 +46,14 @@ private theorem tailSeries_radius_ge_one : (1 : ENNReal) ≤ tailSeries.radius :
   rw [tailSeries, FormalMultilinearSeries.ofScalars_norm]
   simpa using tailCoeff_norm_le_one n
 
-private theorem tailSeries_hasFPowerSeriesAt :
-    HasFPowerSeriesAt tailFunction tailSeries 0 := by
-  refine ⟨tailSeries.radius, ?_⟩
+private theorem tailSeries_hasFPowerSeriesOnBall :
+    HasFPowerSeriesOnBall tailFunction tailSeries 0 tailSeries.radius := by
   simpa [tailFunction] using
     tailSeries.hasFPowerSeriesOnBall (lt_of_lt_of_le (by norm_num) tailSeries_radius_ge_one)
+
+private theorem tailSeries_hasFPowerSeriesAt :
+    HasFPowerSeriesAt tailFunction tailSeries 0 :=
+  ⟨tailSeries.radius, tailSeries_hasFPowerSeriesOnBall⟩
 
 /-- On the unit disk, the logarithmic remainder after degree two is `w^3`
 times the analytic tail series. -/
@@ -68,13 +71,9 @@ theorem log_remainder_eq_cube_mul_tail {w : ℂ} (hw : ‖w‖ < 1) :
       simp only [sub_zero]
       have hw' : (‖w‖₊ : ENNReal) < (1 : ENNReal) := by exact_mod_cast hw
       exact hw'.trans_le hr
-    have hseries : HasFPowerSeriesOnBall tailFunction tailSeries 0 tailSeries.radius := by
-      simpa [tailFunction] using tailSeries.hasFPowerSeriesOnBall
-        (lt_of_lt_of_le (by norm_num) tailSeries_radius_ge_one)
-    have h := hseries.hasSum hball
+    have h := tailSeries_hasFPowerSeriesOnBall.hasSum hball
     simpa [tailSeries, tailFunction, FormalMultilinearSeries.ofScalars_apply_eq,
       smul_eq_mul, add_zero, mul_comm] using h
-  have hscaled := htail.const_smul (w ^ 3)
   have htail_eq : (∑' n : ℕ, logCoeff (n + 3) * w ^ (n + 3)) =
       w ^ 3 * tailFunction w := by
     calc
@@ -177,11 +176,8 @@ theorem regularizedExponent_analyticAt_zero
     have hlim : Tendsto
         (fun τ : ℂ => DirichletHeat.C0.Lemma47Normalization.logIncrement z τ)
         (𝓝 0) (𝓝 0) := by
-      have hcont : ContinuousAt
-          (fun τ : ℂ => DirichletHeat.C0.Lemma47Normalization.logIncrement z τ) 0 := by
-        unfold DirichletHeat.C0.Lemma47Normalization.logIncrement
-        fun_prop
-      simpa [DirichletHeat.C0.Lemma47Normalization.logIncrement] using hcont.tendsto
+      simpa [DirichletHeat.C0.Lemma47Normalization.logIncrement] using
+        hlin.continuousAt.tendsto
     filter_upwards [hlim.eventually
       (Metric.ball_mem_nhds (0 : ℂ) (show (0 : ℝ) < 1 by norm_num))] with τ hτ
     simpa only [Metric.mem_ball, dist_zero_right] using hτ

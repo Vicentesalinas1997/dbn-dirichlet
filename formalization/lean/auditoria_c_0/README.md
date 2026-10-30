@@ -1,11 +1,13 @@
-# Auditoría reproducible de `c_0`
+# Verification records for the C0 supplement
 
-Empiece por [`report.md`](report.md). Allí se separan las comprobaciones ejecutadas, los registros reutilizados y los límites de lo que el suplemento Lean respalda.
+The [30 October review](review_20261030/report.md) describes the current package, its changes, successful builds, source comparison and axiom check for all 244 public declarations. The [reader package](../c_0/README.md) contains the English guide and short appendix.
 
-El paquete para revisar está en [`../c_0/`](../c_0/README.md). Para cotejar la copia con sus huellas, desde `formalization/lean/` ejecute:
+To check current distributed hashes, run from `formalization/lean/`:
 
 ```sh
-shasum -a 256 -c auditoria_c_0/source_hashes.sha256
+shasum -a 256 -c auditoria_c_0/review_20261030/source_hashes.sha256
 ```
 
-En GNU/Linux también puede usar `sha256sum -c auditoria_c_0/source_hashes.sha256`. Para compilar y mostrar los axiomas, siga los comandos de `c_0/README.md`.
+On GNU/Linux use `sha256sum` instead of `shasum -a 256`. This checks file integrity; the build and axiom commands are documented in the package and the review report.
+
+The files directly in this directory record the original 28 October package. They are preserved for traceability; their hashes refer to that earlier version.

@@ -1,0 +1,260 @@
+{
+  "tree_sha": "1db2fb4c3c311b20bff80322e56ce2170afe5da8",
+  "files": [
+    {
+      "path": "formalization/lean/auditoria_c_0/README.md",
+      "remote_blob_sha": "198d30739370eaffe279efe4150ab74b6197f9a1",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/axioms.log",
+      "remote_blob_sha": "c328fcbf67338a22cb8f3bfa7abfc5b84a1d9edb",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/canonical_build.log",
+      "remote_blob_sha": "28d5f91b20e759aab838b0412bc8768df527fddb",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/canonical_source_comparison.txt",
+      "remote_blob_sha": "a3046b6f248d9087b0a72d8a2d363f22215f0faa",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/environment.txt",
+      "remote_blob_sha": "7b69e07395f318acffff9dd33044e94fcfabb264",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/package_build_summary.txt",
+      "remote_blob_sha": "7315b4cfb791eb8707543f86b21a1d4fd0fedbc1",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/report.md",
+      "remote_blob_sha": "5a8efe0be8113d3a335a7c080a0ef2fe26de3bc1",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/source_hashes.sha256",
+      "remote_blob_sha": "fce441bccb154c09683e5790676533c3d9dd2cfc",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/auditoria_c_0/source_scan.log",
+      "remote_blob_sha": "e67f80785fc3bcb470b81f5931a2e17ac7313bad",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0.lean",
+      "remote_blob_sha": "89e9093b20176208c186219464036ff0244d00ae",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/Audit.lean",
+      "remote_blob_sha": "461822adac328cf284bddf4caae46660ab2a8b4e",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/BranchContinuity.lean",
+      "remote_blob_sha": "c518a39fb36299e8cda4a72044b47ae2a16fe6f5",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/CenteredIntervalConvolution.lean",
+      "remote_blob_sha": "0155a179ec543e428981e5db1ae7819516b6003b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ContourGeometry.lean",
+      "remote_blob_sha": "1c9069ee3dd3ce3fd8cc901ef017c71c336db34b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ContourShiftAlgebra.lean",
+      "remote_blob_sha": "b7fe807eb072404479d817a17c82efdcbf54272b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ContourTail.lean",
+      "remote_blob_sha": "71215280f76c23c1691305819daae32dd822ff84",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/CotangentKernelShift.lean",
+      "remote_blob_sha": "9cec85efbc347dcd0587fe25c13b1fab9a0f7ab4",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/CotangentResidue.lean",
+      "remote_blob_sha": "f178fe5b79d1bd25a69a56447f0e7a44b9683543",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/FiniteContourIdentity.lean",
+      "remote_blob_sha": "d982a1fbfa6478c936af19e9dd32855f483e8e4d",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/FiniteFourier.lean",
+      "remote_blob_sha": "e539d2baba8416766fb15a907c373973cef204d0",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/FiniteResidueBoundary.lean",
+      "remote_blob_sha": "839d33b2a6678871e5f706ecbd280cfa9d396a69",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/FiniteResidueShift.lean",
+      "remote_blob_sha": "db6b419038c59cf8c35bb5d4e9854c9a774f38d8",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/FixedBranchContour.lean",
+      "remote_blob_sha": "9a31e0370dcee1502b788ab34af33e30a4009f4c",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/GaussianFourierSum.lean",
+      "remote_blob_sha": "fa41ade05953325c73f31620e3b7be50f701215b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/GaussianLogMoment.lean",
+      "remote_blob_sha": "ffc96da1c732ce243d6e17a14450571f283cfa85",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/LeadingCoefficientBridge.lean",
+      "remote_blob_sha": "3c26a34ee9dc8a09d70e5ad0bbd7e2e5d88e0d4b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/Lemma47AnalyticExtension.lean",
+      "remote_blob_sha": "9875527424a74aab47886cb97e003d196feae0c8",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/Lemma47Normalization.lean",
+      "remote_blob_sha": "00b6637d2f1bb2a7855ca8db420fb5ddef5d180b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ParallelogramCauchy.lean",
+      "remote_blob_sha": "cb9c98872555a8052d661407b326e0cb2351111c",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ParallelogramGreen.lean",
+      "remote_blob_sha": "788b0b60022961b15bae8ff5df00df54cb5382ea",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/Prop48Remark42.lean",
+      "remote_blob_sha": "c7a69c8972c06b1a1fefb0544e74dd5e617dd817",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/Proposition48Complete.lean",
+      "remote_blob_sha": "75673aecdf1f9b7ffd1f1f201658968a965d84cb",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/RegularizedCotangent.lean",
+      "remote_blob_sha": "6545dde58476e89e4edf70acafe2b98245d47638",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ResidueContour.lean",
+      "remote_blob_sha": "0b1c7c0054ab91dd1d4fd8130311483cf0298c16",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/ResonantContinuation.lean",
+      "remote_blob_sha": "b1959369c8686b607a76ef3406a7d41f77d75882",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/Step01TaylorCancellation.lean",
+      "remote_blob_sha": "92810f2a1ea17a559d3e3718fccdcb0afa6d37cf",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UniformC0Contour.lean",
+      "remote_blob_sha": "5c6eca61a6e6a1b4c40c3da1afb54db154c3353b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UniformC0Elementary.lean",
+      "remote_blob_sha": "2e700414b8a0d8b8d8bab59d4187cb01a81059e9",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UniformC0Integral.lean",
+      "remote_blob_sha": "e97168fbb0173f263e8ba748550d7c2c2f324e9b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UniformC0LogBound.lean",
+      "remote_blob_sha": "e73cb82e3c5331700eb1f2ae6ca19083f5f6e3c2",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UniformC0Numerical.lean",
+      "remote_blob_sha": "f0054097ef3d9d8f8344bc886a4c1e5684f47200",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UniformC0Shift.lean",
+      "remote_blob_sha": "3f41945077c02a93b6c323a9b0e9b50adb3da5e4",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/UnitBranchJump.lean",
+      "remote_blob_sha": "3502b6ff7aeeef037f3c35bbed969b8b793e1a83",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/VariableWidthCauchy.lean",
+      "remote_blob_sha": "195addeff2214e5932b6b73ce0c7ea2d8adbdd7b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/C0/WeightedGaussianShift.lean",
+      "remote_blob_sha": "1f112ee19b82406603791a4def774e26f62be4ff",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/README.md",
+      "remote_blob_sha": "1f3e1c8844074397820a14d32d488624420ad725",
+      "status": "different"
+    },
+    {
+      "path": "formalization/lean/c_0/guide/main.tex",
+      "remote_blob_sha": "95d9fc9b864a5145a8a3290b50f8bb63b732145a",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/lake-manifest.json",
+      "remote_blob_sha": "6d827c8d18b4ecca673ce69bdc5c455d95055203",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/lakefile.toml",
+      "remote_blob_sha": "28afdc7fc0d167e3b6dd792cc5e61040de46db9b",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/c_0/lean-toolchain",
+      "remote_blob_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "status": "identical"
+    },
+    {
+      "path": "formalization/lean/docs/C0_external_reader_guide/main.tex",
+      "remote_blob_sha": "95d9fc9b864a5145a8a3290b50f8bb63b732145a",
+      "status": "identical"
+    }
+  ]
+}

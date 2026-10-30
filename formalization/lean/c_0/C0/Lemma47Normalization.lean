@@ -47,19 +47,6 @@ singularity by exponentiating the unregularized expression. -/
 def manuscriptG (m : ℕ) (σ τ z : ℂ) : ℂ :=
   Complex.exp (manuscriptExponent m σ τ z)
 
-private theorem logIncrement_tendsto (z : ℂ) :
-    Tendsto (fun τ : ℂ => logIncrement z τ) (𝓝 0) (𝓝 0) := by
-  have h : Tendsto (fun τ : ℂ => (2 * Complex.I * z) * τ)
-      (𝓝 0) (𝓝 0) := by
-    simpa using
-      ((tendsto_const_nhds : Tendsto (fun _ : ℂ => 2 * Complex.I * z)
-        (𝓝 0) (𝓝 (2 * Complex.I * z))).mul
-        (tendsto_id : Tendsto (fun τ : ℂ => τ) (𝓝 0) (𝓝 0)))
-  convert h using 1
-  funext τ
-  simp [logIncrement]
-  ring
-
 private theorem logIncrement_isBigO (z : ℂ) :
     (fun τ : ℂ => logIncrement z τ) =O[𝓝 0] fun τ => τ := by
   have h := (isBigO_refl (fun τ : ℂ => τ) (𝓝 (0 : ℂ))).const_mul_left
@@ -68,6 +55,10 @@ private theorem logIncrement_isBigO (z : ℂ) :
   funext τ
   simp [logIncrement]
   ring
+
+private theorem logIncrement_tendsto (z : ℂ) :
+    Tendsto (fun τ : ℂ => logIncrement z τ) (𝓝 0) (𝓝 0) := by
+  exact (logIncrement_isBigO z).trans_tendsto tendsto_id
 
 private theorem log_one_add_isBigO_self :
     (fun w : ℂ => Complex.log (1 + w)) =O[𝓝 0] fun w => w := by

@@ -7,13 +7,29 @@ hasta la tabla de conductores `m <= 400`.
 
 ## Alcance actual
 
-El [plan concreto de cierre hasta 400](guide/closure-m400.md), actualizado
-el 2 de noviembre, distingue 242 bases D=1 y 14 variantes de parámetros:
-256 grupos en total, con 26 ya reevaluados en el piloto y 230 pendientes.
+El [plan concreto de cierre hasta 400](guide/closure-m400.md) distingue 242
+bases D=1 y 14 variantes de parámetros: 256 grupos en total. Tras completar
+el rango 41--100, hay 68 reevaluaciones intervalares frescas (65 bases y 3
+variantes) y 188 grupos pendientes. El [informe del lote 41--100](validation/m400_batch_41_100_20261102.md)
+y el [estado de campaña](validation/m400_campaign_status_20261102_after_41_100.json)
+registran qué se ejecutó y sus límites. El piloto de ocho casos se resume en
+[`validation/pilot_m400_closure_20261102.md`](validation/pilot_m400_closure_20261102.md).
+Los resultados por caso, con intervalos, tiempos y hashes de certificados,
+están en [`validation/pilot_m400_results_20261102.json`](validation/pilot_m400_results_20261102.json).
+El paquete completo de entradas y salidas se conserva localmente y se
+preparará para distribución al cerrar la campaña.
 Las 13 mejoras adicionales sobre la franja no equivalen a 13 variantes:
 `d=-111` añade una decimocuarta que mejora una cota ya inferior a `9/32`.
 El [inventario actual](manifests/m400_inventory_20261102/summary.json)
 es aritmética exacta y presencia de archivos, no una nueva corrida Arb.
+El [worklist inicial](manifests/m400_reproduction_worklist_20261102.csv) y
+las cuatro listas originales de pendientes se conservan como la instantánea
+anterior al lote. El [worklist actualizado](manifests/m400_reproduction_worklist_20261102_after_41_100.csv)
+marca el estado actual por grupo. Las tres listas en
+[`manifests/m400_pending_batches_after_41_100_20261102/`](manifests/m400_pending_batches_after_41_100_20261102/)
+contienen los 188 grupos restantes. El preflight original de 222 grupos solo
+comprobó que las entradas estuvieran presentes; no ejecutó Arb. Se vuelve a
+ejecutar el preflight sobre cada lote antes de procesarlo.
 
 El artículo reporta resultados para 242 caracteres reales primitivos, con
 484 filas de comparación entre `D = 3/4` y `D = 1`, y 222 conductores. El
@@ -64,6 +80,8 @@ intervalar fresca y no indica que los resultados históricos sean incorrectos.
    por qué las filas de los dos caps no equivalen a dos corridas por carácter.
 9. [`validation/pilot_m040_progress_20261028.md`](validation/pilot_m040_progress_20261028.md):
    resume la reevaluación intervalar fresca y sus límites.
+10. [`validation/pilot_m400_closure_20261102.md`](validation/pilot_m400_closure_20261102.md):
+    contiene los ocho casos representativos, tiempos, bloques y alcance.
 
 Para comprobar los artefactos guardados sin repetir los cálculos, ejecuta desde
 la raíz del repositorio:
@@ -75,6 +93,33 @@ la raíz del repositorio:
 El control coteja estados, parámetros exactos, huellas y los 78 pares de
 intervalos Arb. Es una auditoría de los registros; no vuelve a evaluar las
 funciones ni sustituye la verificación intervalar de cada corrida.
+
+Para repetir el piloto de ocho grupos desde sus entradas:
+
+```sh
+.venv/bin/python scripts/run_m400_reproduction.py \
+  --worklist numerical/manifests/m400_pilot_8_20261102.csv \
+  --run-tag reviewer_pilot8 --all-selected
+.venv/bin/python scripts/check_m400_reproduction.py \
+  runs/m400_closure_reviewer_pilot8
+```
+
+Para revisar primero una lista pendiente sin crear resultados ni ejecutar
+Arb, añade `--preflight-only` al ejecutor general. Una corrida requiere un
+`--run-tag` nuevo; los lotes de más de ocho filas requieren `--all-selected`:
+
+```sh
+.venv/bin/python scripts/run_m400_reproduction.py \
+  --worklist numerical/manifests/m400_pending_batches_20261102/pending_41_100.csv \
+  --preflight-only
+.venv/bin/python scripts/run_m400_reproduction.py \
+  --worklist numerical/manifests/m400_pending_batches_20261102/pending_41_100.csv \
+  --run-tag review_41_100_01 --all-selected
+```
+
+El ejecutor registra estados y tiempos por etapa y muestrea la memoria RSS del
+proceso cada medio segundo. El primer piloto de ocho grupos precede a ese
+muestreo; sus salidas no incluyen datos de memoria.
 
 ## Principio de organización
 

@@ -9,6 +9,25 @@ El caso `d=-111` explica por qué hay 14 variantes aunque el manuscrito hable
 correctamente de 13 mejoras adicionales sobre la franja. El plan de cierre
 está en [closure-m400.md](../guide/closure-m400.md).
 
+El [worklist inicial de 256 grupos](m400_reproduction_worklist_20261102.csv)
+se conserva como instantánea anterior al primer piloto generalizado. El
+[worklist actualizado tras 41--100](m400_reproduction_worklist_20261102_after_41_100.csv)
+registra el estado actual, con 68 grupos reevaluados y 188 pendientes. Sus
+tres CSV están en
+[m400_pending_batches_after_41_100_20261102/](m400_pending_batches_after_41_100_20261102/).
+Las cuatro listas originales en `m400_pending_batches_20261102/` y el
+preflight en `numerical/validation/m400_preflight_20261102/summary.json` se
+conservan como registros de la etapa inicial; el preflight solo comprobó la
+presencia de entradas y no ejecutó verificadores intervalares. El informe del
+lote y el resumen actual son
+[`../validation/m400_batch_41_100_20261102.md`](../validation/m400_batch_41_100_20261102.md)
+y [`../validation/m400_campaign_status_20261102_after_41_100.json`](../validation/m400_campaign_status_20261102_after_41_100.json).
+El resumen de resultados del piloto
+de ocho grupos está en
+[`../validation/pilot_m400_results_20261102.json`](../validation/pilot_m400_results_20261102.json)
+y la descripción de alcance en
+[`../validation/pilot_m400_closure_20261102.md`](../validation/pilot_m400_closure_20261102.md).
+
 `pilot_m040.csv` es una extracción por conductor del índice
 [`audit/cases.csv`](../../audit/cases.csv). Conserva sus columnas, valores,
 orden y estados, y selecciona las filas con `m <= 40`. No es una fuente

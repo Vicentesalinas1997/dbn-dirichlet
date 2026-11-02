@@ -2,6 +2,8 @@
 
 The [30 October review](review_20261030/report.md) describes the current package, its changes, successful builds, source comparison and axiom check for all 244 public declarations. The [reader package](../c_0/README.md) contains the English guide and short appendix.
 
+The [2 November documentation refresh](guide_refresh_20261102/report.md) adds a detailed Spanish study guide and corrects the integral-bridge references in both guides. The same 39 proof/configuration hashes were checked again; the build and all 244 public-declaration axiom checks passed. No Lean proof source changed. This refresh does not reproduce the numerical tables.
+
 To check current distributed hashes, run from `formalization/lean/`:
 
 ```sh

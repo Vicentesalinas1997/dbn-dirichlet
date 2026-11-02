@@ -1,0 +1,933 @@
+ℹ [3479/3648] Replayed C0.Step01TaylorCancellation
+info: C0/Step01TaylorCancellation.lean:68:0: 'DirichletHeat.C0.Step01.logTaylor2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Step01TaylorCancellation.lean:69:0: 'DirichletHeat.C0.Step01.truncatedExponent_eq_reducedExponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Step01TaylorCancellation.lean:70:0: 'DirichletHeat.C0.Step01.reducedExponent_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Step01TaylorCancellation.lean:71:0: 'DirichletHeat.C0.Step01.exp_reducedExponent_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3480/3648] Replayed C0.Lemma47Normalization
+info: C0/Lemma47Normalization.lean:172:0: 'DirichletHeat.C0.Lemma47Normalization.manuscriptExponent_eq_regularized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47Normalization.lean:173:0: 'DirichletHeat.C0.Lemma47Normalization.manuscriptG_eq_regularizedG' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47Normalization.lean:174:0: 'DirichletHeat.C0.Lemma47Normalization.regularizedExponent_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47Normalization.lean:175:0: 'DirichletHeat.C0.Lemma47Normalization.regularizedG_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47Normalization.lean:176:0: 'DirichletHeat.C0.Lemma47Normalization.manuscriptG_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47Normalization.lean:177:0: 'DirichletHeat.C0.Lemma47Normalization.regularizedG_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3566/3648] Replayed C0.FiniteFourier
+info: C0/FiniteFourier.lean:335:0: '_private.C0.FiniteFourier.0.DirichletHeat.C0.FiniteFourier.beta_eq_on_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:336:0: '_private.C0.FiniteFourier.0.DirichletHeat.C0.FiniteFourier.weightedPolynomial_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:337:0: 'DirichletHeat.C0.FiniteFourier.weightedPolynomial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/FiniteFourier.lean:338:0: 'DirichletHeat.C0.FiniteFourier.saddleExponential_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/FiniteFourier.lean:339:0: 'DirichletHeat.C0.FiniteFourier.cotangent_eq_exponential_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:340:0: 'DirichletHeat.C0.FiniteFourier.cotangentKernel_eq_exponential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:341:0: 'DirichletHeat.C0.FiniteFourier.gaussCoefficient_eq_phase_mul_gaussSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:342:0: 'DirichletHeat.C0.FiniteFourier.weightedPolynomial_sum_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/FiniteFourier.lean:343:0: 'DirichletHeat.C0.FiniteFourier.exponentialKernel_weightedPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:344:0: 'DirichletHeat.C0.FiniteFourier.weightedGaussFourier_eq_polynomial_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:345:0: 'DirichletHeat.C0.FiniteFourier.weightedGaussFourier_eq_gaussSums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteFourier.lean:346:0: 'DirichletHeat.C0.FiniteFourier.exponentialKernel_fourier_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3585/3648] Replayed C0.Prop48Remark42
+info: C0/Prop48Remark42.lean:279:0: 'DirichletHeat.C0.Prop48Remark42.contourJ_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:280:0: 'DirichletHeat.C0.Prop48Remark42.contourJ_shift_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:281:0: 'DirichletHeat.C0.Prop48Remark42.leadingC0_shift_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:282:0: 'DirichletHeat.C0.Prop48Remark42.closedFormula_from_contour_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Prop48Remark42.lean:283:0: 'DirichletHeat.C0.Prop48Remark42.leadingC0_closedFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:284:0: 'DirichletHeat.C0.Prop48Remark42.lineDirection_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:285:0: 'DirichletHeat.C0.Prop48Remark42.lineGaussian_eq_real_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Prop48Remark42.lean:286:0: 'DirichletHeat.C0.Prop48Remark42.lineGaussian_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:287:0: 'DirichletHeat.C0.Prop48Remark42.orientedGaussianIntegral_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Prop48Remark42.lean:288:0: 'DirichletHeat.C0.Prop48Remark42.lineGaussianMode_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/Prop48Remark42.lean:289:0: 'DirichletHeat.C0.Prop48Remark42.orientedGaussianModeIntegral_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3586/3648] Replayed C0.GaussianFourierSum
+info: C0/GaussianFourierSum.lean:340:0: 'DirichletHeat.C0.GaussianFourierSum.lineGaussianMode_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:341:0: 'DirichletHeat.C0.GaussianFourierSum.gaussianFourierModeSum_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:342:0: 'DirichletHeat.C0.GaussianFourierSum.orientedGaussianFourierModeSum_eq_negK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:343:0: 'DirichletHeat.C0.GaussianFourierSum.cotangentKernelLineIntegrand_eq_scaled_modeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:344:0: 'DirichletHeat.C0.GaussianFourierSum.saddleLine_noPole_of_not_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:345:0: 'DirichletHeat.C0.GaussianFourierSum.real_not_integer_of_between_consecutive_ints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:346:0: 'DirichletHeat.C0.GaussianFourierSum.orientedCotangentKernelIntegral_eq_negK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/GaussianFourierSum.lean:347:0: 'DirichletHeat.C0.GaussianFourierSum.orientedCotangentKernelIntegral_eq_negK_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3587/3648] Replayed C0.CotangentKernelShift
+info: C0/CotangentKernelShift.lean:207:0: 'DirichletHeat.C0.CotangentKernelShift.cot_add_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/CotangentKernelShift.lean:208:0: 'DirichletHeat.C0.CotangentKernelShift.cot_sub_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/CotangentKernelShift.lean:209:0: 'DirichletHeat.C0.CotangentKernelShift.sum_Icc_one_two_mul_eq_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentKernelShift.lean:210:0: 'DirichletHeat.C0.CotangentKernelShift.quadraticPhase_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/CotangentKernelShift.lean:211:0: 'DirichletHeat.C0.CotangentKernelShift.cotangentKernel_pair_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentKernelShift.lean:212:0: 'DirichletHeat.C0.CotangentKernelShift.cotangentKernel_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/CotangentKernelShift.lean:213:0: 'DirichletHeat.C0.CotangentKernelShift.cotangentKernel_has_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3588/3648] Replayed C0.ContourShiftAlgebra
+info: C0/ContourShiftAlgebra.lean:746:0: 'DirichletHeat.C0.ContourShiftAlgebra.gaussian_at_conductor_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:747:0: 'DirichletHeat.C0.ContourShiftAlgebra.exp_cotangent_ratio_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:748:0: 'DirichletHeat.C0.ContourShiftAlgebra.exp_cotangent_ratio_boundedOn_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:749:0: 'DirichletHeat.C0.ContourShiftAlgebra.lineGaussian_mul_bounded_kernel_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:750:0: 'DirichletHeat.C0.ContourShiftAlgebra.fixedGaussianShiftIntegrand_at_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:751:0: 'DirichletHeat.C0.ContourShiftAlgebra.fixedGaussianShiftContour_at_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:752:0: 'DirichletHeat.C0.ContourShiftAlgebra.contourBranchPhase_eq_p_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:753:0: 'DirichletHeat.C0.ContourShiftAlgebra.phaseLineContour_sub_contourJ_eq_weightedIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:754:0: 'DirichletHeat.C0.ContourShiftAlgebra.phaseLineContour_sub_contourJ_eq_negK_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:755:0: 'DirichletHeat.C0.ContourShiftAlgebra.fixedGaussianShiftContour_eq_phase_mul_J_sub_K_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourShiftAlgebra.lean:756:0: 'DirichletHeat.C0.ContourShiftAlgebra.closedFormula_identity_of_contour_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3590/3648] Replayed C0.CotangentResidue
+info: C0/CotangentResidue.lean:585:0: 'DirichletHeat.C0.CotangentResidue.tendsto_sub_mul_cot_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:586:0: 'DirichletHeat.C0.CotangentResidue.tendsto_sub_mul_scaled_cot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:587:0: 'DirichletHeat.C0.CotangentResidue.cotangentKernelTerm_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:588:0: 'DirichletHeat.C0.CotangentResidue.cotangentKernel_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/CotangentResidue.lean:589:0: 'DirichletHeat.C0.CotangentResidue.cotangentKernel_residue_all_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:590:0: 'DirichletHeat.C0.CotangentResidue.dirichletCharacter_nat_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:591:0: 'DirichletHeat.C0.CotangentResidue.dirichletCotangentKernel_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:592:0: 'DirichletHeat.C0.CotangentResidue.dirichletCotangentKernel_has_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:593:0: 'DirichletHeat.C0.CotangentResidue.dirichletLeadingC0_shift_multiple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:594:0: 'DirichletHeat.C0.CotangentResidue.dirichletKernel_residue_all_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:595:0: 'DirichletHeat.C0.CotangentResidue.saddleGaussian_mul_quadraticPhase_at_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:596:0: 'DirichletHeat.C0.CotangentResidue.dirichletGaussianKernel_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/CotangentResidue.lean:597:0: 'DirichletHeat.C0.CotangentResidue.incompleteResidueSum_eq_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3591/3648] Replayed C0.RegularizedCotangent
+info: C0/RegularizedCotangent.lean:225:0: 'DirichletHeat.C0.RegularizedCotangent.cotangentKernel_differentiableAt_of_not_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/RegularizedCotangent.lean:226:0: 'DirichletHeat.C0.RegularizedCotangent.weightedKernel_product_analyticAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/RegularizedCotangent.lean:227:0: 'DirichletHeat.C0.RegularizedCotangent.weightedKernel_sub_residue_analyticAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/RegularizedCotangent.lean:228:0: 'DirichletHeat.C0.RegularizedCotangent.weightedKernel_sub_residue_eq_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3592/3648] Replayed C0.ParallelogramGreen
+info: C0/ParallelogramGreen.lean:73:0: 'DirichletHeat.C0.ParallelogramGreen.rectangle_boundary_integral_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3593/3648] Replayed C0.ContourGeometry
+info: C0/ContourGeometry.lean:155:0: 'DirichletHeat.C0.ContourGeometry.integer_point_in_saddleParallelogram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourGeometry.lean:156:0: 'DirichletHeat.C0.ContourGeometry.int_point_in_saddleParallelogram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourGeometry.lean:157:0: 'DirichletHeat.C0.ContourGeometry.no_int_on_saddleParallelogram_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3594/3648] Replayed C0.ContourTail
+info: C0/ContourTail.lean:606:0: 'DirichletHeat.C0.ContourTail.stripExponential_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ContourTail.lean:607:0: 'DirichletHeat.C0.ContourTail.stripExponential_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ContourTail.lean:608:0: 'DirichletHeat.C0.ContourTail.stripExponential_ratio_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ContourTail.lean:609:0: 'DirichletHeat.C0.ContourTail.cotangentKernel_strip_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ContourTail.lean:610:0: 'DirichletHeat.C0.ContourTail.saddleGaussian_strip_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ContourTail.lean:611:0: 'DirichletHeat.C0.ContourTail.saddleGaussian_strip_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ContourTail.lean:612:0: 'DirichletHeat.C0.ContourTail.saddleGaussian_mul_cotangentKernel_strip_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourTail.lean:613:0: 'DirichletHeat.C0.ContourTail.parallelogramSideIntegral_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourTail.lean:614:0: 'DirichletHeat.C0.ContourTail.closingSide_gaussian_tendsto_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourTail.lean:615:0: 'DirichletHeat.C0.ContourTail.parallelogramSideIntegral_tendsto_zero_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ContourTail.lean:616:0: 'DirichletHeat.C0.ContourTail.parallelogramSideIntegral_tendsto_zero_atBot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3595/3648] Replayed C0.ParallelogramCauchy
+warning: C0/ParallelogramCauchy.lean:47:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:48:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:49:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:65:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:76:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:87:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:98:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:125:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:126:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/ParallelogramCauchy.lean:127:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: C0/ParallelogramCauchy.lean:198:0: 'DirichletHeat.C0.ParallelogramCauchy.entireParallelogramBoundary_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/ParallelogramCauchy.lean:199:0: 'DirichletHeat.C0.ParallelogramCauchy.localParallelogramBoundary_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3596/3648] Replayed C0.FiniteResidueShift
+info: C0/FiniteResidueShift.lean:470:0: 'DirichletHeat.C0.FiniteResidueShift.patchedRemainder_parallelogramBoundary_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteResidueShift.lean:471:0: 'DirichletHeat.C0.FiniteResidueShift.patchedRemainder_boundary_eq_unpatched' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteResidueShift.lean:473:0: 'DirichletHeat.C0.FiniteResidueShift.localRemainder_analyticAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteResidueShift.lean:474:0: 'DirichletHeat.C0.FiniteResidueShift.localRemainder_eq_unpatched_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3597/3648] Replayed C0.ResidueContour
+warning: C0/ResidueContour.lean:281:10: This simp argument is unused:
+  Complex.add_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lineDirection_mul_real_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:281:26: This simp argument is unused:
+  lineDirection_mul_real_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:284:10: This simp argument is unused:
+  Complex.sub_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lineDirection_mul_real_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:284:26: This simp argument is unused:
+  lineDirection_mul_real_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.sub_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:287:10: This simp argument is unused:
+  Complex.add_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lineDirection_mul_real_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:287:26: This simp argument is unused:
+  lineDirection_mul_real_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:290:10: This simp argument is unused:
+  Complex.sub_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lineDirection_mul_real_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/ResidueContour.lean:290:26: This simp argument is unused:
+  lineDirection_mul_real_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.sub_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: C0/ResidueContour.lean:320:0: 'DirichletHeat.C0.ResidueContour.affineLog_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/ResidueContour.lean:321:0: 'DirichletHeat.C0.ResidueContour.unitPoleBoundary_eq_neg_two_pi_I' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3598/3648] Replayed C0.FiniteResidueBoundary
+warning: C0/FiniteResidueBoundary.lean:119:4: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:149:4: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:159:5: Variable name `hδ₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/FiniteResidueBoundary.lean:159:25: Variable name `hδ₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/FiniteResidueBoundary.lean:160:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/FiniteResidueBoundary.lean:177:4: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:192:5: Variable name `hδ₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/FiniteResidueBoundary.lean:192:25: Variable name `hδ₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/FiniteResidueBoundary.lean:193:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/FiniteResidueBoundary.lean:210:4: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:317:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:322:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:327:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FiniteResidueBoundary.lean:332:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: C0/FiniteResidueBoundary.lean:439:0: 'DirichletHeat.C0.FiniteResidueBoundary.principalPartBoundary_eq_residueSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3599/3648] Replayed C0.FiniteContourIdentity
+info: C0/FiniteContourIdentity.lean:737:0: 'DirichletHeat.C0.FiniteContourIdentity.weightedKernelBoundary_eq_residueSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:738:0: 'DirichletHeat.C0.FiniteContourIdentity.shiftedContour_eq_contourJ_sub_residueSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:739:0: 'DirichletHeat.C0.FiniteContourIdentity.proposition48_numerator_identity_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:740:0: 'DirichletHeat.C0.FiniteContourIdentity.proposition48_closed_formula_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:741:0: 'DirichletHeat.C0.FiniteContourIdentity.proposition48_closed_formula_in_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:742:0: 'DirichletHeat.C0.FiniteContourIdentity.leadingC0_closed_formula_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:743:0: 'DirichletHeat.C0.FiniteContourIdentity.dirichlet_leadingC0_shift_multiple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:744:0: 'DirichletHeat.C0.FiniteContourIdentity.proposition48_resonant_numerator_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/FiniteContourIdentity.lean:745:0: 'DirichletHeat.C0.FiniteContourIdentity.proposition48_resonant_residueSum_eq_gaussianFourierK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3601/3648] Replayed C0.BranchContinuity
+info: C0/BranchContinuity.lean:459:0: 'DirichletHeat.C0.BranchContinuity.contourJ_continuousAt_on_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/BranchContinuity.lean:460:0: 'DirichletHeat.C0.BranchContinuity.contourJ_eq_resonant_derivative_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/BranchContinuity.lean:461:0: 'DirichletHeat.C0.BranchContinuity.leadingC0_eq_resonant_derivative_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3602/3648] Replayed C0.VariableWidthCauchy
+warning: C0/VariableWidthCauchy.lean:53:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:54:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:55:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:67:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:78:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:89:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:100:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/VariableWidthCauchy.lean:238:26: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: C0/VariableWidthCauchy.lean:318:36: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: C0/VariableWidthCauchy.lean:314:26: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3603/3648] Replayed C0.FixedBranchContour
+warning: C0/FixedBranchContour.lean:301:21: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/FixedBranchContour.lean:388:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: C0/FixedBranchContour.lean:499:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/FixedBranchContour.lean:506:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/FixedBranchContour.lean:536:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/FixedBranchContour.lean:537:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/FixedBranchContour.lean:451:8: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/FixedBranchContour.lean:580:32: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: C0/FixedBranchContour.lean:618:36: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3604/3648] Replayed C0.UnitBranchJump
+warning: C0/UnitBranchJump.lean:170:13: Variable name `R` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _R
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/UnitBranchJump.lean:247:37: This simp argument is unused:
+  hqM
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, hu, hθ, vMap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UnitBranchJump.lean:246:20: Unused tactic linter: `change vMap 1 ((M : ℝ) - 1 / 2) (u, θ) = (q : ℂ)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: C0/UnitBranchJump.lean:373:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: C0/UnitBranchJump.lean:340:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UnitBranchJump.lean:348:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UnitBranchJump.lean:356:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UnitBranchJump.lean:364:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: C0/UnitBranchJump.lean:511:28: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: C0/UnitBranchJump.lean:511:28: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: C0/UnitBranchJump.lean:649:8: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: C0/UnitBranchJump.lean:1007:0: 'DirichletHeat.C0.UnitBranchJump.fixedGaussianShiftContour_jump_at_integer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UnitBranchJump.lean:1008:0: 'DirichletHeat.C0.UnitBranchJump.leadingC0_lateral_jump_at_integer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UnitBranchJump.lean:1009:0: 'DirichletHeat.C0.UnitBranchJump.leadingC0_lateral_jump_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UnitBranchJump.lean:1010:0: 'DirichletHeat.C0.UnitBranchJump.leadingC0_left_limit_at_branch_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UnitBranchJump.lean:1011:0: 'DirichletHeat.C0.UnitBranchJump.leadingC0_right_limit_at_branch_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3605/3648] Replayed C0.Proposition48Complete
+info: C0/Proposition48Complete.lean:119:0: 'DirichletHeat.C0.Proposition48Complete.contourJ_closedFormula_or_resonant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Proposition48Complete.lean:120:0: 'DirichletHeat.C0.Proposition48Complete.leadingC0_closedFormula_or_resonant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Proposition48Complete.lean:121:0: 'DirichletHeat.C0.Proposition48Complete.leadingC0_closedFormula_or_resonant_at_saddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Proposition48Complete.lean:122:0: 'DirichletHeat.C0.Proposition48Complete.dirichlet_leadingC0_translation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3607/3648] Replayed C0.Lemma47AnalyticExtension
+info: C0/Lemma47AnalyticExtension.lean:242:0: 'DirichletHeat.C0.Lemma47AnalyticExtension.log_remainder_eq_cube_mul_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47AnalyticExtension.lean:243:0: 'DirichletHeat.C0.Lemma47AnalyticExtension.regularizedExponent_analyticAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47AnalyticExtension.lean:244:0: 'DirichletHeat.C0.Lemma47AnalyticExtension.regularizedG_analyticAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47AnalyticExtension.lean:245:0: 'DirichletHeat.C0.Lemma47AnalyticExtension.regularizedG_constant_coefficient_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/Lemma47AnalyticExtension.lean:246:0: 'DirichletHeat.C0.Lemma47AnalyticExtension.regularizedG_hasFPowerSeriesAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3608/3648] Replayed C0.LeadingCoefficientBridge
+info: C0/LeadingCoefficientBridge.lean:256:0: 'DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0VIntegrand_eq_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/LeadingCoefficientBridge.lean:257:0: 'DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0FromV_eq_leadingC0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/LeadingCoefficientBridge.lean:258:0: 'DirichletHeat.C0.LeadingCoefficientBridge.regularizedGConstantCoeff_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/LeadingCoefficientBridge.lean:259:0: 'DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0FromVWithP0_eq_fromV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/LeadingCoefficientBridge.lean:260:0: 'DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0_v_formula_closedFormula_or_resonant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/LeadingCoefficientBridge.lean:261:0: 'DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0_normalization_from_Lemma47' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3613/3648] Replayed C0.UniformC0Elementary
+warning: C0/UniformC0Elementary.lean:395:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: C0/UniformC0Elementary.lean:477:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: C0/UniformC0Elementary.lean:587:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0Elementary.lean:602:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: C0/UniformC0Elementary.lean:764:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0Elementary.lean:764:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0Elementary.lean:764:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0Elementary.lean:789:10: This simp argument is unused:
+  Complex.add_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_im, Complex.mul_re, Complex.mul_im,
+    DirichletHeat.C0.ContourShiftAlgebra.lineDirection_re_eq_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UniformC0Elementary.lean:789:26: This simp argument is unused:
+  Complex.add_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.add_re, Complex.mul_re, Complex.mul_im,
+    DirichletHeat.C0.ContourShiftAlgebra.lineDirection_re_eq_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UniformC0Elementary.lean:925:52: This simp argument is unused:
+  abs_of_pos hmR
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, abs_of_pos Real.pi_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: C0/UniformC0Elementary.lean:1058:0: 'DirichletHeat.C0.UniformC0Elementary.sin_ge_mul_cos_on_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1059:0: 'DirichletHeat.C0.UniformC0Elementary.sin_sq_ge_sq_mul_cos_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1060:0: 'DirichletHeat.C0.UniformC0Elementary.sq_le_sinh_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/UniformC0Elementary.lean:1061:0: 'DirichletHeat.C0.UniformC0Elementary.sin_norm_sq_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/UniformC0Elementary.lean:1062:0: 'DirichletHeat.C0.UniformC0Elementary.cot_norm_sq_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/UniformC0Elementary.lean:1063:0: 'DirichletHeat.C0.UniformC0Elementary.cot_norm_le_one_add_inv_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1064:0: 'DirichletHeat.C0.UniformC0Elementary.cot_add_int_mul_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/UniformC0Elementary.lean:1065:0: 'DirichletHeat.C0.UniformC0Elementary.cot_norm_le_one_add_inv_sqrt_after_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1066:0: 'DirichletHeat.C0.UniformC0Elementary.character_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/UniformC0Elementary.lean:1067:0: 'DirichletHeat.C0.UniformC0Elementary.midpoint_cotangent_kernel_norm_le_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1068:0: 'DirichletHeat.C0.UniformC0Elementary.halfInteger_kernel_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1069:0: 'DirichletHeat.C0.UniformC0Elementary.slope_distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C0/UniformC0Elementary.lean:1071:0: '_private.C0.UniformC0Elementary.0.DirichletHeat.C0.UniformC0Elementary.omegaTerm_antitone_in_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: C0/UniformC0Elementary.lean:1072:0: 'DirichletHeat.C0.UniformC0Elementary.omega_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3615/3648] Replayed C0.UniformC0Integral
+warning: C0/UniformC0Integral.lean:311:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0Integral.lean:319:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0Integral.lean:322:6: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0Integral.lean:311:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0Integral.lean:319:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0Integral.lean:322:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3623/3648] Replayed C0.WeightedGaussianShift
+warning: C0/WeightedGaussianShift.lean:73:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: C0/WeightedGaussianShift.lean:243:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: C0/WeightedGaussianShift.lean:256:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [3624/3648] Replayed C0.UniformC0Shift
+warning: C0/UniformC0Shift.lean:86:27: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/UniformC0Shift.lean:90:29: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/UniformC0Shift.lean:108:47: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/UniformC0Shift.lean:154:49: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: C0/UniformC0Shift.lean:461:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: C0/UniformC0Shift.lean:423:52: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: C0/UniformC0Shift.lean:505:47: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: C0/UniformC0Shift.lean:604:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [3637/3648] Replayed C0.GaussianLogMoment
+warning: C0/GaussianLogMoment.lean:75:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/GaussianLogMoment.lean:171:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/GaussianLogMoment.lean:317:6: Unused tactic linter: `change Real.log (v / b) * Real.exp (-v ^ 2) = _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3643/3648] Replayed C0.UniformC0LogBound
+warning: C0/UniformC0LogBound.lean:218:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:248:22: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UniformC0LogBound.lean:250:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:453:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:647:10: This simp argument is unused:
+  ha0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UniformC0LogBound.lean:633:27: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0LogBound.lean:633:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0LogBound.lean:805:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: C0/UniformC0LogBound.lean:860:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:946:60: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0LogBound.lean:946:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0LogBound.lean:909:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:946:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:976:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: C0/UniformC0LogBound.lean:1007:31: This simp argument is unused:
+  gaussianTailWeight
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Set.indicator, hx, hmx, hxm']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UniformC0LogBound.lean:1007:51: This simp argument is unused:
+  hmx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Set.indicator, hx, gaussianTailWeight, hxm']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: C0/UniformC0LogBound.lean:1031:6: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0LogBound.lean:1031:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0LogBound.lean:1063:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: C0/UniformC0LogBound.lean:1066:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: C0/UniformC0LogBound.lean:1067:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: C0/UniformC0LogBound.lean:1161:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0LogBound.lean:1161:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0LogBound.lean:1157:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0LogBound.lean:1215:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [3644/3648] Replayed C0.UniformC0Contour
+warning: C0/UniformC0Contour.lean:395:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0Contour.lean:418:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0Contour.lean:427:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0Contour.lean:446:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: C0/UniformC0Contour.lean:469:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: C0/UniformC0Contour.lean:418:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0Contour.lean:427:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: C0/UniformC0Contour.lean:446:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3646/3648] Replayed C0.UniformC0Numerical
+warning: C0/UniformC0Numerical.lean:66:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: C0/UniformC0Numerical.lean:105:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Build completed successfully (3648 jobs).

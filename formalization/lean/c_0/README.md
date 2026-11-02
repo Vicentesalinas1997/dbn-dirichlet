@@ -2,6 +2,8 @@
 
 This self-contained source package contains the 34 proof modules for the coefficient results described in the [English reading guide (PDF)](guide/reader-guide.pdf). The [short appendix (PDF)](supplement/appendix.pdf) is accompanied by a [LaTeX fragment](supplement/appendix.tex) suitable for inclusion in the article; [supplement/main.tex](supplement/main.tex) is its standalone wrapper.
 
+For a module-by-module study route in Spanish, use the [updated study guide (PDF)](guide/study-es/main.pdf) and its [TeX source](guide/study-es/main.tex). It keeps the original 34-module order, explains the proof simplifications of 30 October, and distinguishes the actual coefficient-integral bridge from the shorter normalization theorem. The Lean proof sources and pinned dependencies have not changed in this documentation update.
+
 ## Build and read
 
 Install Elan and, optionally, VS Code with the Lean extension. Open this directory, which contains `lakefile.toml`, and run:

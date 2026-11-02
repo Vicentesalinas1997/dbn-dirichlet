@@ -3,11 +3,13 @@
 \usepackage[margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,longtable,array,xurl,hyperref,enumitem}
 \setlist{nosep,leftmargin=*}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
 \hypersetup{hidelinks}
 \newcommand{\module}[1]{\path{C0/#1.lean}}
 \title{A Lean supplement for the leading coefficient $C_0^{(m)}$}
-\author{}\date{30 October 2026}
-\begin{document}\maketitle
+\author{}\date{2 November 2026}
+\begin{document}\maketitle\vspace{-1em}
 \section{Scope and conventions}
 This supplement gives a reading order for the Lean proofs concerning the
 leading coefficient in the Riemann--Siegel approximation. The main results
@@ -139,43 +141,48 @@ the \texttt{import} lines show where each preceding result enters.
 \toprule No. & Module & Mathematical role\\\midrule\endfirsthead
 \toprule No. & Module & Mathematical role (continued)\\\midrule\endhead
 \bottomrule\endfoot
-1 & \module{Step01TaylorCancellation} & Exact cancellation in the quadratic logarithm model.\\[1pt]
-2 & \module{Lemma47Normalization} & The original and regularized factors agree off zero; their limit is one.\\[1pt]
-3 & \module{Lemma47AnalyticExtension} & Analytic extension at zero and the Taylor coefficient $P_0=1$.\\[1pt]
-4 & \module{FiniteFourier} & Endpoint weights, Gauss-type sums and the finite Fourier identity for the kernel.\\[1pt]
-5 & \module{Prop48Remark42} & Oriented Gaussian integrals, contour normalization and abstract translation.\\[1pt]
-6 & \module{GaussianFourierSum} & Integrating the finite Fourier sum gives $-\mathcal K_m$.\\[1pt]
-7 & \module{CotangentKernelShift} & Translation of the concrete kernel by $m$ and by $2m$.\\[1pt]
-8 & \module{ContourShiftAlgebra} & Translation of the saddle contour and the phase $\rho$.\\[1pt]
-9 & \module{CotangentResidue} & Residues of the cotangent summands and of the complete kernel.\\[1pt]
-10 & \module{RegularizedCotangent} & Holomorphic regularization after subtracting the principal parts.\\[1pt]
-11 & \module{ParallelogramGreen} & Cancellation of the boundary integral in real coordinates.\\[1pt]
-12 & \module{ContourGeometry} & Location of the crossed integers and exclusion of boundary poles.\\[1pt]
-13 & \module{ContourTail} & Decay of the closing sides as their endpoints tend to infinity.\\[1pt]
-14 & \module{ParallelogramCauchy} & Cauchy identity on the finite saddle parallelogram.\\[1pt]
-15 & \module{FiniteResidueShift} & Zero boundary integral for the regularized integrand.\\[1pt]
-16 & \module{ResidueContour} & Boundary integral of a simple pole, with its orientation.\\[1pt]
-17 & \module{FiniteResidueBoundary} & Sum of the contributions from the crossed poles.\\[1pt]
-18 & \module{FiniteContourIdentity} & Contour displacement, numerator identity and nonresonant quotient.\\[1pt]
-19 & \module{ResonantContinuation} & Limit of the quotient at a simple zero of its denominator.\\[1pt]
-20 & \module{BranchContinuity} & Continuity on a fixed branch and the resonant derivative formula.\\[1pt]
-21 & \module{VariableWidthCauchy} & Contour displacement through an arbitrary real width.\\[1pt]
-22 & \module{FixedBranchContour} & Representation on a fixed interior contour of a branch.\\[1pt]
-23 & \module{UnitBranchJump} & One-sided limits at an integer and the explicit jump between branches.\\[1pt]
-24 & \module{Proposition48Complete} & The quotient and resonant cases together, and the translation law.\\[1pt]
-25 & \module{LeadingCoefficientBridge} & Change of variable from the manuscript integral and insertion of $P_0=1$.\\[1pt]
-26 & \module{UniformC0Elementary} & The decreasing kernel majorant $\Omega_m$ on a midpoint line.\\[1pt]
-27 & \module{CenteredIntervalConvolution} & A centered interval maximizes the captured Gaussian mass.\\[1pt]
-28 & \module{UniformC0Integral} & Integral of the Gaussian kernel majorant.\\[1pt]
-29 & \module{WeightedGaussianShift} & The centered comparison with a reciprocal weight.\\[1pt]
-30 & \module{UniformC0Shift} & Control of the shifted Gaussian convolution.\\[1pt]
-31 & \module{GaussianLogMoment} & The logarithmic Gaussian moment used in the explicit bound.\\[1pt]
-32 & \module{UniformC0LogBound} & Convexity and the midpoint sum bound.\\[1pt]
-33 & \module{UniformC0Contour} & The fixed-contour estimate, the majorant and its logarithmic upper bound.\\[1pt]
-34 & \module{UniformC0Numerical} & The rational bound $333/100$ for $3\le m\le400000$, including lateral values.\\[1pt]
+1 & \module{Step01TaylorCancellation} & Exact cancellation in the quadratic logarithm model.\\
+2 & \module{Lemma47Normalization} & The original and regularized factors agree off zero; their limit is one.\\
+3 & \module{Lemma47AnalyticExtension} & Analytic extension at zero and the Taylor coefficient $P_0=1$.\\
+4 & \module{FiniteFourier} & Endpoint weights, Gauss-type sums and the finite Fourier identity for the kernel.\\
+5 & \module{Prop48Remark42} & Oriented Gaussian integrals, contour normalization and abstract translation.\\
+6 & \module{GaussianFourierSum} & Integrating the finite Fourier sum gives $-\mathcal K_m$.\\
+7 & \module{CotangentKernelShift} & Translation of the concrete kernel by $m$ and by $2m$.\\
+8 & \module{ContourShiftAlgebra} & Translation of the saddle contour and the phase $\rho$.\\
+9 & \module{CotangentResidue} & Residues of the cotangent summands and of the complete kernel.\\
+10 & \module{RegularizedCotangent} & Holomorphic regularization after subtracting the principal parts.\\
+11 & \module{ParallelogramGreen} & Cancellation of the boundary integral in real coordinates.\\
+12 & \module{ContourGeometry} & Location of the crossed integers and exclusion of boundary poles.\\
+13 & \module{ContourTail} & Decay of the closing sides as their endpoints tend to infinity.\\
+14 & \module{ParallelogramCauchy} & Cauchy identity on the finite saddle parallelogram.\\
+15 & \module{FiniteResidueShift} & Zero boundary integral for the regularized integrand.\\
+16 & \module{ResidueContour} & Boundary integral of a simple pole, with its orientation.\\
+17 & \module{FiniteResidueBoundary} & Sum of the contributions from the crossed poles.\\
+18 & \module{FiniteContourIdentity} & Contour displacement, numerator identity and nonresonant quotient.\\
+19 & \module{ResonantContinuation} & Limit of the quotient at a simple zero of its denominator.\\
+20 & \module{BranchContinuity} & Continuity on a fixed branch and the resonant derivative formula.\\
+21 & \module{VariableWidthCauchy} & Contour displacement through an arbitrary real width.\\
+22 & \module{FixedBranchContour} & Representation on a fixed interior contour of a branch.\\
+23 & \module{UnitBranchJump} & One-sided limits at an integer and the explicit jump between branches.\\
+24 & \module{Proposition48Complete} & The quotient and resonant cases together, and the translation law.\\
+25 & \module{LeadingCoefficientBridge} & Change of variable from the manuscript integral and insertion of $P_0=1$.\\
+26 & \module{UniformC0Elementary} & The decreasing kernel majorant $\Omega_m$ on a midpoint line.\\
+27 & \module{CenteredIntervalConvolution} & A centered interval maximizes the captured Gaussian mass.\\
+28 & \module{UniformC0Integral} & Integral of the Gaussian kernel majorant.\\
+29 & \module{WeightedGaussianShift} & The centered comparison with a reciprocal weight.\\
+30 & \module{UniformC0Shift} & Control of the shifted Gaussian convolution.\\
+31 & \module{GaussianLogMoment} & The logarithmic Gaussian moment used in the explicit bound.\\
+32 & \module{UniformC0LogBound} & Convexity and the midpoint sum bound.\\
+33 & \module{UniformC0Contour} & The fixed-contour estimate, the majorant and its logarithmic upper bound.\\
+34 & \module{UniformC0Numerical} & The rational bound $333/100$ for $3\le m\le400000$, including lateral values.\\
 \end{longtable}\normalsize
 \section{Main declarations}
-All names below have the prefix \path{DirichletHeat.C0.}.
+The full name of each declaration below is
+\path{DirichletHeat.C0.<namespace>.<name>}, where the namespace is the
+module name without its file extension. For example,
+\path{DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0FromV_eq_leadingC0}.
+These six entry modules depend on the other modules in the reading table;
+all 34 proof modules are needed to build the supplement.
 \begin{itemize}
 \item \module{Lemma47AnalyticExtension}: \path{regularizedG_hasFPowerSeriesAt_zero}
   proves existence of the local expansion and $P_0=1$.
@@ -185,8 +192,13 @@ All names below have the prefix \path{DirichletHeat.C0.}.
 \item \module{UnitBranchJump}: \path{leadingC0_lateral_jump_explicit} and the
   two \path{leadingC0_*_limit_at_branch_crossing} declarations identify the
   jump and the actual one-sided limits.
-\item \module{LeadingCoefficientBridge}: \path{manuscriptC0_normalization_from_Lemma47}
-  connects the original coefficient integral to \texttt{leadingC0}.
+\item \module{LeadingCoefficientBridge}:
+  \path{manuscriptC0FromVWithP0_eq_fromV} inserts $P_0=1$, and
+  \path{manuscriptC0FromV_eq_leadingC0} proves the change of variables
+  to \texttt{leadingC0}. The combined coefficient formula is
+  \path{manuscriptC0_v_formula_closedFormula_or_resonant}.
+  The shorter name \path{manuscriptC0_normalization_from_Lemma47}
+  states only the existence of the local series with constant coefficient one.
 \item \module{UniformC0Contour}: \path{leadingC0_norm_le_uniformC0Bound}
   and \path{uniformC0Bound_normalized_log} give the integral and logarithmic bounds.
 \item \module{UniformC0Numerical}: \path{uniformC0Bound_normalized_lt_333},
@@ -203,6 +215,4 @@ proofs are added. This supplement concerns the leading coefficient.
 The heat-flow zero-free criterion and the Arb computations for the numerical
 tables are separate parts of the article.
 
-The short text in \path{supplement/appendix.tex} can be included in the
-article with \verb|\input|. This guide provides the longer reading route.
 \end{document}

@@ -1,0 +1,497 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.08}
+
+\title{Guía de lectura externa\\
+Formalización Lean de la subsección de \(C_0^{(m)}\)}
+\author{}
+\date{2 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Propósito y alcance}
+
+Esta guía permite recorrer y comprobar, módulo por módulo, la formalización
+Lean de la subsección sobre el coeficiente \(C_0^{(m)}\). La ruta sigue las
+definiciones, la fórmula de Proposition~4.8, el comportamiento en los cambios
+de rama, Remark~4.2 y la cota uniforme.
+
+El paquete preparado para el revisor externo está en
+\path{formalization/lean/c_0/}. Contiene esta guía, las fuentes Lean que
+requiere el objetivo \texttt{C0}, \path{lakefile.toml},
+\path{lake-manifest.json} y \path{lean-toolchain}. La carpeta
+\path{formalization/lean/auditoria_c_0/} conserva los registros de
+compilación y la revisión de axiomas. Para reproducir el resultado, trabaje
+desde \path{c_0/}; no necesita copiar el resto del repositorio.
+
+La referencia de esta guía es el paquete publicado en el commit
+\href{https://github.com/Vicentesalinas1997/dbn-dirichlet-private/commit/86a32d4730a21f2af64d293a1b7285dfc191531a}{\texttt{86a32d4}}
+(30 de octubre). Su \path{source-manifest.json} identifica las fuentes y la
+configuración fijada. Los 34 módulos conservan el orden de la guía anterior.
+
+El paquete \path{c_0/} es una instantánea autocontenida para lectura y
+reproducción. La auditoría registra la comparación byte a byte de sus fuentes
+con las fuentes de desarrollo usadas para prepararlo; el archivo de huellas
+permite comprobar que los archivos incluidos no han cambiado. Los archivos
+\path{C0/Check*.lean} y
+\path{C0/Scratch*.lean} son pruebas de desarrollo y no se incluyen porque no
+son dependencias del objetivo \texttt{C0}.
+
+El resultado de compilar es una prueba de que Lean acepta las declaraciones y
+demostraciones escritas en esos archivos. La lectura matemática debe revisar
+también que las definiciones y los enunciados Lean expresen los objetos y las
+afirmaciones del artículo. Esta guía señala las correspondencias que hay que
+comparar.
+
+El alcance es esta subsección de \(C_0^{(m)}\). La compilación no formaliza el
+resto del artículo ni reproduce las verificaciones intervalares de Arb de las
+tablas numéricas.
+
+\section{Preparar el proyecto}
+
+Se necesita Lean 4.34.1, Mathlib y Lake. El archivo
+\path{lean-toolchain} fija Lean 4.34.1. El archivo
+\path{lakefile.toml} fija la revisión de Mathlib
+\texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}, y
+\path{lake-manifest.json} conserva el manifiesto de dependencias.
+
+Se puede instalar Lean con Elan y abrir el proyecto en VS Code con la
+extensión oficial de Lean. Elan lee \path{lean-toolchain} y selecciona la
+versión del proyecto. Descargue el repositorio o el paquete con las fuentes
+Lean y abra la carpeta que contiene \path{lakefile.toml}.
+
+Desde la raíz del repositorio, entre al paquete y ejecute:
+
+\begin{verbatim}
+cd formalization/lean/c_0
+lake exe cache get
+lake build
+lake env lean C0/Audit.lean
+\end{verbatim}
+
+Después de entrar a \path{c_0/}, \texttt{lake exe cache get} descarga las
+dependencias compiladas de la revisión fijada; normalmente basta hacerlo una
+vez. Cambiar una prueba local no exige volver a descargar Mathlib.
+\texttt{lake build} tiene \texttt{C0} como objetivo predeterminado;
+\texttt{lake build C0} es equivalente. El segundo comando de Lake compila
+el objetivo \texttt{C0} y sus dependencias locales. El tercero imprime las
+dependencias axiomáticas de las declaraciones principales enumeradas en
+\path{C0/Audit.lean}. No hace falta compilar los 34 archivos manualmente.
+Los resultados y las salidas de estas comprobaciones se describen en
+\path{formalization/lean/auditoria_c_0/README.md}. En VS Code, abra la carpeta
+\path{c_0/}, revise los archivos de la tabla y use el panel Lean Infoview
+para inspeccionar tipos, enunciados y pruebas.
+
+La comprobación aislada de un módulo es opcional; sirve para detenerse en un
+archivo concreto, pero no reemplaza la compilación del objetivo completo:
+
+\begin{verbatim}
+lake env lean C0/FiniteContourIdentity.lean
+\end{verbatim}
+
+Cambie el nombre del archivo para revisar otro módulo. No ejecute
+\texttt{lake update}: cambiaría las versiones fijadas por el proyecto.
+
+\section{Qué cambia respecto de la guía anterior}
+
+Los enunciados públicos y sus hipótesis no cambiaron en la revisión del
+30 de octubre. En \path{Lemma47Normalization.lean}, el límite del incremento
+se obtiene ahora de la cota $O(\tau)$ ya probada:
+\begin{verbatim}
+exact (logIncrement_isBigO z).trans_tendsto tendsto_id
+\end{verbatim}
+Es el mismo argumento matemático: una función $O(\tau)$ tiende a cero
+cuando $\tau\to0$. En \path{Lemma47AnalyticExtension.lean} se comparte
+el lema privado \texttt{tailSeries\_hasFPowerSeriesOnBall}, se elimina
+\texttt{hscaled}, que no se usaba, y se obtiene la continuidad desde la
+analiticidad ya probada. Si una explicación antigua muestra esos pasos con
+más líneas, el resultado que debe entender sigue siendo el mismo.
+
+\section{Mapa matemático y límites del alcance}
+
+Con $w=2i\tau z$, los módulos 1--3 demuestran
+\[
+ \log(1+w)-w+\frac{w^2}{2}=w^3T(w),\qquad
+ T(w)=\sum_{n\ge0}\frac{(-1)^n w^n}{n+3},\quad |w|<1.
+\]
+El factor $\tau^{-2}w^3=(2iz)^3\tau$ elimina la singularidad aparente
+del exponente. La exponencial tiene una extensión analítica en $\tau=0$
+con valor $1$; por tanto su coeficiente constante es $P_0=1$.
+El módulo 1 solo verifica la cancelación polinómica; el límite del
+módulo 2 no sustituye la analiticidad probada en el módulo 3.
+
+Los módulos 4--24 prueban la identidad
+\[
+ (1-\rho)\mathcal J_m
+   =\mathcal R_{m,M}-\rho\mathcal K_m,\qquad
+ C_0^{(m)}=e^{-i\pi/8}\mathcal J_m.
+\]
+En una rama fija $M<\delta<M+1$,
+$\rho=(-1)^m e^{-4\pi i\delta}$. Si $\rho\ne1$, se divide por
+$1-\rho$. En una resonancia interior, con
+$\mathcal N=\mathcal R_{m,M}-\rho\mathcal K_m$, el valor es
+$\mathcal J_m(\delta_0)=\mathcal N'(\delta_0)/(4\pi i)$:
+la derivada formal es respecto de $\delta$, no de $p$.
+Al usar $\delta=N+(m-p)/2$, se tiene $d\delta/dp=-1/2$.
+Continuar en una rama fija y comparar dos ramas vecinas son pasos distintos.
+
+El módulo 25 prueba el cambio de variable entre la integral original en $v$
+y la integral de contorno, con su jacobiano y orientación. Los módulos
+26--34 prueban la cota integral, su estimación logarítmica y
+\[
+ |C_0^{(m)}|\le\mathcal B_m^\star,\qquad
+ \mathcal B_m^\star/\sqrt m<333/100\quad(3\le m\le400000),
+\]
+incluidos los dos valores laterales.
+
+En Lean, $m,M,N$ son naturales y $p,\delta$ son reales. La fórmula interior
+requiere $m>0$ y $M<\delta<M+1$; la traslación usa $N=mk$, $k\in\mathbb N$.
+El salto explícito usa un cruce entero positivo; las cotas laterales
+incluyen el cruce inicial en cero. Los resultados del núcleo se prueban para
+caracteres de Dirichlet complejos, lo que incluye el caso real primitivo.
+
+La cota usa la integral definitoria de $g_m$: su expresión alternativa con
+$\operatorname{erf}/E_1$ no está formalizada. El argumento de convolución
+cubre la mayorante concreta $\Omega_m$, sin enunciar el lema para cualquier
+mayorante decreciente. Tampoco se formalizan aquí el criterio completo de
+regiones libres de ceros ni las tablas calculadas con Arb.
+
+\section{Cómo leer cada módulo}
+
+Siga el orden de la tabla. En cada archivo:
+
+\begin{enumerate}
+\item Lea las líneas \texttt{import}: muestran las dependencias directas.
+La columna correspondiente permite anticipar qué resultados conviene conocer.
+\item Identifique las definiciones y compárelas con la notación del artículo.
+En particular, revise la normalización de la integral, el núcleo cotangente,
+la orientación del contorno y la parametrización de cada rama.
+\item Localice los teoremas indicados en la última columna. Lea primero el
+enunciado completo y anote todas sus hipótesis.
+\item Recorra la prueba y compruebe cómo cada lema anterior se aplica al paso
+actual. Use Lean Infoview para ver el objetivo que queda en cada punto.
+\item Antes de pasar al siguiente módulo, escriba en una frase qué resultado
+acaba de obtener y a qué fórmula o paso de la subsección corresponde.
+\end{enumerate}
+
+La tabla está en un orden de lectura compatible con las dependencias. Algunas
+ramas analíticas son independientes y podrían leerse en otro orden, pero los
+módulos consumidores aparecen después de sus requisitos.
+
+\section{Ruta módulo por módulo}
+Los nombres de la tabla corresponden a \path{C0/<nombre>.lean}.
+
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{
+>{\raggedright\arraybackslash}p{0.045\textwidth}
+>{\raggedright\arraybackslash}p{0.24\textwidth}
+>{\raggedright\arraybackslash}p{0.235\textwidth}
+>{\raggedright\arraybackslash}p{0.43\textwidth}}
+\caption{Orden de lectura, dependencias locales y correspondencia matemática.}
+\label{tab:c0-lean-reading-map}\\
+\toprule
+N.º & Módulo & Imports locales & Qué establece y qué revisar\\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{Tabla \thetable\ (continuación)}\\
+\toprule
+N.º & Módulo & Imports locales & Qué establece y qué revisar\\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continúa en la página siguiente}\\
+\endfoot
+\bottomrule
+\endlastfoot
+
+1 & \path{Step01TaylorCancellation} & Ninguno &
+Comprueba la cancelación algebraica en el modelo de Taylor cuadrático del
+exponente de \(g(\tau,z)\). Es un primer cálculo; la extensión analítica
+completa se establece más adelante.\\
+
+2 & \path{Lemma47Normalization} &
+\path{Step01TaylorCancellation} &
+Identifica el factor \(g\) del manuscrito con su versión regularizada y
+prueba que su valor límite en \(\tau=0\) es \(1\). Compare la normalización
+con Lemma~4.7.\\
+
+3 & \path{Lemma47AnalyticExtension} &
+\path{Lemma47Normalization} &
+Construye la extensión analítica y la serie local, incluido el coeficiente
+constante \(P_0=1\). Revise que este valor se demuestra y no se añade como
+hipótesis.\\
+
+4 & \path{FiniteFourier} & Ninguno &
+Define las sumas de Gauss y los coeficientes de Fourier finitos; prueba la
+identidad finita para el núcleo cotangente. Compare los pesos de los extremos
+y la normalización de la suma.\\
+
+5 & \path{Prop48Remark42} & Ninguno &
+Fija las definiciones base de la integral de contorno y de \(C_0\), y prueba
+las integrales gaussianas orientadas. Revise el signo producido por la
+orientación de la recta y la ley abstracta de traslación.\\
+
+6 & \path{GaussianFourierSum} &
+\path{FiniteFourier}, \path{Prop48Remark42} &
+Integra término a término la suma finita de Fourier y la identifica con
+\(-\mathcal K_m\). Compruebe el signo y la fase de cada modo gaussiano.\\
+
+7 & \path{CotangentKernelShift} &
+\path{FiniteFourier}, \path{Prop48Remark42} &
+Demuestra la ley de traslación por el conductor del núcleo cotangente
+concreto. Compare la periodicidad con la usada en Remark~4.2.\\
+
+8 & \path{ContourShiftAlgebra} &
+\path{GaussianFourierSum}, \path{CotangentKernelShift} &
+Relaciona la recta de silla original con la trasladada y obtiene la fase
+\(\rho(p)\). Revise con cuidado las parametrizaciones y los factores de
+orientación.\\
+
+9 & \path{CotangentResidue} &
+\path{FiniteFourier}, \path{CotangentKernelShift} &
+Calcula los residuos de los términos cotangentes y del núcleo completo en
+los enteros. Compare el residuo con el sumando de \(\mathcal R_{m,M}\).\\
+
+10 & \path{RegularizedCotangent} &
+\path{CotangentResidue} &
+Construye la regularización analítica del integrando en los polos
+atravesados. Revise que los polos se eliminan restando las partes principales
+correctas.\\
+
+11 & \path{ParallelogramGreen} & Ninguno &
+Prueba la cancelación de la integral de borde en un rectángulo de parámetros
+reales. Es la identidad de Green que alimenta la deformación finita.\\
+
+12 & \path{ContourGeometry} &
+\path{ContourShiftAlgebra} &
+Describe el paralelogramo entre las rectas de silla y localiza los enteros
+que se cruzan. Compruebe que no haya polos en el borde.\\
+
+13 & \path{ContourTail} &
+\path{ContourShiftAlgebra}, \path{CotangentResidue} &
+Acota las integrales de los lados de cierre y demuestra que tienden a cero.
+Este paso permite pasar del contorno finito a las rectas infinitas.\\
+
+14 & \path{ParallelogramCauchy} &
+\path{ParallelogramGreen}, \path{ContourShiftAlgebra} &
+Aplica la identidad de borde a funciones holomorfas sobre el
+paralelogramo de silla. Revise qué hipótesis de regularidad se requieren.\\
+
+15 & \path{FiniteResidueShift} &
+\path{ParallelogramCauchy}, \path{ContourGeometry},
+\path{RegularizedCotangent}, \path{CotangentResidue} &
+Resta las partes principales de los polos cruzados y demuestra que el
+resto regularizado tiene integral de borde nula.\\
+
+16 & \path{ResidueContour} &
+\path{FiniteResidueShift} &
+Evalúa la integral de borde de un polo simple mediante primitivas
+logarítmicas. Revise la orientación y el signo del término de residuo.\\
+
+17 & \path{FiniteResidueBoundary} &
+\path{ResidueContour} &
+Suma las contribuciones de los polos cruzados en los cuatro lados. El
+resultado es la suma finita de residuos que aparece al trasladar el contorno.\\
+
+18 & \path{FiniteContourIdentity} &
+\path{FiniteResidueBoundary}, \path{ContourTail} &
+Combina el resto regularizado, los lados de cierre y los residuos para probar
+la identidad del numerador y la fórmula cerrada cuando \(\rho\ne1\).
+Inspeccione \path{proposition48_numerator_identity_of_branch} y
+\path{proposition48_closed_formula_of_branch}.\\
+
+19 & \path{ResonantContinuation} &
+\path{FiniteContourIdentity} &
+Prueba el paso de cálculo para un cociente cuyo numerador y denominador se
+anulan en resonancia. Compruebe por qué el cero del denominador es simple.\\
+
+20 & \path{BranchContinuity} &
+\path{FiniteContourIdentity}, \path{ResonantContinuation} &
+Prueba continuidad de la integral dentro de una rama fija e identifica el
+valor del cociente en el punto resonante. La continuación se realiza con
+\(M\) fijo.\\
+
+21 & \path{VariableWidthCauchy} &
+\path{ParallelogramGreen}, \path{Prop48Remark42}, \path{ContourTail} &
+Extiende la deformación entre rectas de silla a una separación real
+arbitraria. Es una herramienta para escoger un contorno interior de una
+rama.\\
+
+22 & \path{FixedBranchContour} &
+\path{VariableWidthCauchy}, \path{RegularizedCotangent},
+\path{ContourShiftAlgebra}, \path{GaussianFourierSum} &
+Mueve el contorno de silla al contorno medio de una rama y prueba la
+continuidad y los límites en sus extremos. Revise que la deformación no
+cruce polos.\\
+
+23 & \path{UnitBranchJump} &
+\path{FixedBranchContour}, \path{ContourGeometry}, \path{ResidueContour},
+\path{FiniteResidueShift}, \path{RegularizedCotangent} &
+Calcula el salto al cambiar de rama en un entero y obtiene los límites
+laterales. Compare ambos valores con la convención de truncación del
+manuscrito.\\
+
+24 & \path{Proposition48Complete} &
+\path{BranchContinuity}, \path{UnitBranchJump} &
+Reúne la fórmula no resonante, su continuación resonante, la traslación y
+los casos de borde. Busque
+\path{leadingC0_closedFormula_or_resonant_at_saddle} y
+\path{dirichlet_leadingC0_translation}.\\
+
+25 & \path{LeadingCoefficientBridge} &
+\path{Proposition48Complete}, \path{Lemma47AnalyticExtension} &
+Conecta la parametrización original \(v\) del manuscrito con la integral
+de contorno y usa \(P_0=1\). Busque
+\path{manuscriptC0FromV_eq_leadingC0} y
+\path{manuscriptC0FromVWithP0_eq_fromV}; compruebe el cambio de variable,
+el jacobiano, la orientación y la inserción de $P_0$.\\
+
+26 & \path{UniformC0Elementary} &
+\path{ContourShiftAlgebra} &
+Define la mayorante finita \(\Omega_m\), prueba su monotonía y acota el
+núcleo cotangente en la línea media de una rama.\\
+
+27 & \path{CenteredIntervalConvolution} & Ninguno &
+Demuestra que, para la gaussiana considerada, el intervalo centrado captura
+al menos tanta masa como un intervalo trasladado de la misma longitud.\\
+
+28 & \path{UniformC0Integral} &
+\path{UniformC0Elementary} &
+Integra \(\Omega_m\) contra la gaussiana y obtiene la expresión integral
+que alimenta la constante explícita.\\
+
+29 & \path{WeightedGaussianShift} &
+\path{CenteredIntervalConvolution} &
+Extiende la comparación de intervalos a un peso recíproco. Revise cómo se
+usa la monotonía para controlar el desplazamiento.\\
+
+30 & \path{UniformC0Shift} &
+\path{WeightedGaussianShift}, \path{UniformC0Integral} &
+Combina la comparación ponderada con la mayorante \(\Omega_m\) para
+controlar la convolución gaussiana desplazada.\\
+
+31 & \path{GaussianLogMoment} & Ninguno &
+Demuestra la integral logarítmica gaussiana necesaria para hacer explícita
+la cota. Compruebe la convergencia y el cambio de escala.\\
+
+32 & \path{UniformC0LogBound} &
+\path{UniformC0Integral}, \path{GaussianLogMoment} &
+Prueba convexidad y la cota de suma de puntos medios para transformar la
+integral en una expresión logarítmica explícita.\\
+
+33 & \path{UniformC0Contour} &
+\path{FixedBranchContour}, \path{FiniteFourier}, \path{UniformC0Shift},
+\path{UniformC0Integral}, \path{UniformC0Elementary},
+\path{UniformC0LogBound} &
+Lleva la mayorante del núcleo al contorno medio y deriva la cota integral
+para \(C_0^{(m)}\). Revise el factor exponencial de la traslación del
+contorno.\\
+
+34 & \path{UniformC0Numerical} &
+\path{UniformC0Contour}, \path{UnitBranchJump} &
+Cierra las desigualdades elementales y obtiene
+\(\mathcal B_m^\star/\sqrt m<3.33\) para \(3\le m\le400000\), además
+de la cota para el coeficiente y sus dos valores laterales. Busque
+\path{uniformC0Bound_normalized_lt_333},
+\path{leadingC0_norm_lt_333_sqrt},
+\path{leadingC0_left_lateral_norm_lt_333_sqrt} y
+\path{leadingC0_right_lateral_norm_lt_333_sqrt}.\\
+
+\end{longtable}
+\normalsize
+
+\section{Localizar los resultados finales}
+
+Los nombres completos tienen la forma
+\path{DirichletHeat.C0.<namespace>.<teorema>}. En los módulos de esta tabla,
+el \texttt{namespace} coincide con el nombre del archivo sin la extensión.
+Los seis módulos de entrada siguientes dependen de los otros módulos:
+para compilar el suplemento se necesitan los 34, no solo estos seis.
+
+\begin{itemize}
+\item \path{Lemma47AnalyticExtension.lean}:
+\path{regularizedG_hasFPowerSeriesAt_zero} prueba que existe una serie local
+y que su coeficiente constante es uno.
+\item \path{Proposition48Complete.lean}:
+\path{leadingC0_closedFormula_or_resonant_at_saddle} reúne las fórmulas
+resonante y no resonante;
+\path{dirichlet_leadingC0_translation} prueba la traslación.
+\item \path{UnitBranchJump.lean}:
+\path{leadingC0_lateral_jump_explicit} calcula el salto;
+\path{leadingC0_left_limit_at_branch_crossing} y
+\path{leadingC0_right_limit_at_branch_crossing} identifican los límites.
+\item \path{LeadingCoefficientBridge.lean}:
+\path{manuscriptC0FromVWithP0_eq_fromV} inserta $P_0=1$;
+\path{manuscriptC0FromV_eq_leadingC0} prueba la igualdad de las integrales;
+\path{manuscriptC0_v_formula_closedFormula_or_resonant} reúne el resultado
+para el coeficiente original. El nombre
+\path{manuscriptC0_normalization_from_Lemma47} solo devuelve la existencia
+de la serie con $P_0=1$: por sí solo no enuncia el cambio de variable.
+\item \path{UniformC0Contour.lean}:
+\path{leadingC0_norm_le_uniformC0Bound} y
+\path{uniformC0Bound_normalized_log} prueban las cotas integral y logarítmica.
+\item \path{UniformC0Numerical.lean}:
+\path{uniformC0Bound_normalized_lt_333},
+\path{leadingC0_norm_lt_333_sqrt},
+\path{leadingC0_left_lateral_norm_lt_333_sqrt} y
+\path{leadingC0_right_lateral_norm_lt_333_sqrt} dan la constante final.
+\end{itemize}
+
+Por ejemplo, desde un archivo de comprobación dentro del paquete:
+\begin{verbatim}
+import C0.LeadingCoefficientBridge
+#check DirichletHeat.C0.LeadingCoefficientBridge.manuscriptC0FromV_eq_leadingC0
+\end{verbatim}
+En VS Code también puede buscar ese nombre y usar \textit{Go to Definition}
+para saltar a la prueba.
+
+Al cotejar estos enunciados con el artículo, revise el núcleo $W^L$, la
+fase $\rho(p)$, el factor $e^{-i\pi/8}$, la orientación de la recta,
+los rangos de parámetros y el sentido de los límites en $p$.
+La numeración Lemma~4.7, Proposition~4.8, Remark~4.2 y Theorem~4.9 se
+conserva como referencia histórica; si cambia el artículo, identifique
+cada resultado por su contenido.
+
+\section{Compilación y revisión matemática}
+
+El comando \texttt{lake env lean C0/Audit.lean} examina los resultados
+principales seleccionados, no todas las declaraciones públicas.
+Para repetir el examen de las 244 declaraciones del registro del día 30,
+desde \path{formalization/lean/c_0/} ejecute:
+\begin{verbatim}
+lake env lean ../auditoria_c_0/review_20261030/AllDeclarations.lean
+\end{verbatim}
+Los registros históricos de esa revisión están en
+\path{formalization/lean/auditoria_c_0/review_20261030/}.
+Las comprobaciones de esta actualización se guardan aparte, en
+\path{formalization/lean/auditoria_c_0/guide_refresh_20261102/}.
+No necesita leer esos registros para seguir la demostración módulo por
+módulo; sirven para documentar qué se ejecutó.
+
+La compilación verifica las declaraciones con las definiciones e hipótesis
+que están escritas en Lean. El cotejo con el manuscrito sigue requiriendo
+lectura matemática. Las dependencias axiomáticas del registro revisado son
+\texttt{propext}, \texttt{Classical.choice} y \texttt{Quot.sound}.
+\texttt{noncomputable} permite definiciones clásicas; no omite pruebas
+ni cambia la comprobación del núcleo.
+
+La guía inglesa breve sigue en \path{guide/main.tex} y
+\path{guide/reader-guide.pdf}; el fragmento para el artículo está en
+\path{supplement/appendix.tex}. Esta guía española, en
+\path{guide/study-es/}, conserva la ruta detallada de estudio.
+
+\end{document}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-02",
+  "proof_configuration_manifest_entries": 39,
+  "proof_configuration_mismatches": [],
+  "guide_proof_modules": 34,
+  "build_exit_code": 0,
+  "selected_axioms_exit_code": 0,
+  "all_declarations_exit_code": 0,
+  "public_declarations_checked": 244,
+  "missing_declarations": [],
+  "unexpected_axioms": {},
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "build_used_existing_cache": true,
+  "numeric_reruns": false,
+  "remote_publication": false,
+  "pdf_pages": {
+    "spanish": 6,
+    "english": 3
+  }
+}

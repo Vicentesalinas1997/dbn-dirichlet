@@ -1,0 +1,61 @@
+{
+  "scope": "Exact arithmetic and local file-presence inventory, not a numerical rerun",
+  "counts": {
+    "reference_characters": 242,
+    "distinct_conductors": 222,
+    "appendix_comparison_rows": 484,
+    "D1_pilot_records": 26,
+    "D1_remaining": 216,
+    "reference_pairs_below_9_32": 136,
+    "D34_same_reference_parameters": 135,
+    "D34_distinct_parameter_groups": 14,
+    "D34_new_improvements_over_strip": 13,
+    "D34_strip_only": 93,
+    "distinct_parameter_groups": 256,
+    "remaining_parameter_groups": 230
+  },
+  "D1_conductor_bands": {
+    "3-40": 26,
+    "41-100": 35,
+    "101-200": 61,
+    "201-300": 62,
+    "301-400": 58
+  },
+  "extra_variant_without_new_strip_improvement": [
+    "-111"
+  ],
+  "special_composition_cases": [
+    "-7"
+  ],
+  "sources": [
+    {
+      "path": "tables/retained_pairs_D1_D34.csv",
+      "sha256": "1da6e0d1ea3c072c0ef069b4d3791e98ac899e8b6ad3c7492cec47be43dc928e"
+    },
+    {
+      "path": "audit/cases.csv",
+      "sha256": "f9fb10793261fc9d9168ba8f549f31ccf37cb8aac07d9a42c556c0acb0fa5e10"
+    },
+    {
+      "path": "numerical/manifests/cap_plan_m040.csv",
+      "sha256": "7826f370e31c0d3c1f404e4eefdc6d1dfb24c0a4dcc53a0322352a67ebeef119"
+    },
+    {
+      "path": "numerical/validation/comparison_m040_20261028.csv",
+      "sha256": "c89e06c0b8088b613e445e3ac302769e29f76c5089fec26b0380be44fe707717"
+    },
+    {
+      "path": "audit/submitted_version_20261022/source.txt",
+      "sha256": "6e7f3d80e8629e5a12f33ca3df3bb49691e14683f8e3f272ada97b65f84228ed"
+    }
+  ],
+  "pilot_record_check": "Run scripts/check_m040_numeric_pilot.py for the saved-evidence checks",
+  "limits": [
+    "No Arb/Acb verifier was executed by this inventory.",
+    "File presence is not historical producer provenance or interval validity.",
+    "Reusing a D=1 result requires the full domain-inclusion check, not only q<9/16.",
+    "D34 results retain the manuscript's global initial-strip hypothesis.",
+    "The m7 composition has separate parent inputs; absence beside its target config is not data loss.",
+    "The d=-111 variant is recorded under cap 5/6 and needs a checked restriction to 3/4."
+  ]
+}

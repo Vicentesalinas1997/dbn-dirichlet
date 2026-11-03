@@ -39,6 +39,18 @@ The search commands and the inputs and outputs of each stage are described
 in \path{numerics/WORKFLOW.md}. A new search may select different parameters;
 it is not claimed to reconstruct the original search history or a global optimum.
 
+The implementation uses Python 3.12.14, python-flint 0.9.0,
+NumPy 2.2.6 and PARI/GP 2.17.2. The interval reevaluations were run
+sequentially at 256-bit precision on a MacBook Air with an Apple M4
+processor and 16 GB of memory, running macOS 15.3. The accumulated
+running time for the 256 parameter groups was approximately 9.6 hours,
+with a median of 124 seconds per group. This excludes parameter search
+and reuses the stored subdivision meshes. In a separate run for $m=4$,
+generating a new mesh took 290 seconds; the subsequent interval checks
+and domain composition took 146 seconds. That run used the retained
+parameters and excluded the search. Its record is in
+\path{numerics/results/new_mesh_m4.json}.
+
 The reported campaign comprises 242 reference choices and 14 distinct variants
 used for $D=3/4$, re-evaluated with Arb at 256-bit precision on stored meshes.
 The 484 appendix rows compare reference pairs under two initial strips and
@@ -52,8 +64,7 @@ To check the saved records, run:
 \end{verbatim}
 This checks stored data and hashes without repeating the evaluations. To
 repeat the interval calculations on the original subdivisions, use
-\path{replay_frozen_m400.py}. Generating new subdivisions and replaying old
-ones are separate routes; the command above is neither of those calculations.
+\path{replay_frozen_m400.py}. 
 
 The analytic error estimates and Platt's finite-height GRH verification remain
 mathematical inputs. The $D=3/4$ conclusions retain the global initial-strip

@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "9b45c86f50cb198fe40e292998b5f25c91cfc3eb79caa9ba8d73cb268c4667c8",
-      "bytes": 2181
+      "sha256": "277c0cfa1c18e33db1bf7742698a8ec1d2b59e9bea5c52bdd52cffcfedb4737c",
+      "bytes": 2244
     },
     {
       "path": "lean/C0/Audit.lean",
@@ -590,18 +590,18 @@
     },
     {
       "path": "supplements/lean.tex",
-      "sha256": "d1d92fc88b586c270ff972704deafa0c39d10e94c7f9560d66e023e0069875f0",
-      "bytes": 3069
+      "sha256": "935c6e2bd58f16e3b5e84a2f4cde924d48218e03dc4c91909aa4fe6ecbe42c55",
+      "bytes": 3068
     },
     {
       "path": "supplements/main.pdf",
-      "sha256": "6f627b2f73d850d45c02cbee405a8a81f157e6adeee3ebe98963b759a63eb46a",
-      "bytes": 227877
+      "sha256": "144a478f6dc14705a53f06d9357860fae6a02bacb66ed584202620c45e9b8b5d",
+      "bytes": 230010
     },
     {
       "path": "supplements/main.tex",
-      "sha256": "5c7bea52e9bef2dcb7e24e337360fc9f9164708f12c118df82fb467a3c4cc213",
-      "bytes": 264
+      "sha256": "184effa93392b125e07d548097328041ce394c6a27a20475b6e3f3a814255b7a",
+      "bytes": 440
     },
     {
       "path": "supplements/manuscript-reference.json",
@@ -610,8 +610,8 @@
     },
     {
       "path": "supplements/numerical.tex",
-      "sha256": "c99452ffe8e2b06eb9933fb73adbf1d8d223d5034d81334aeca01cc07787b815",
-      "bytes": 3476
+      "sha256": "ca3da2d60cf404072a76f2617317686ca851ce3db43fbfb70427199a45766f11",
+      "bytes": 4064
     }
   ],
   "data_archive": {

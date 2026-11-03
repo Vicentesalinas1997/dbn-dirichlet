@@ -16,8 +16,8 @@ self-contained.
 All 34 Lean proof modules are needed; six are the main mathematical entry
 points. Numerical data contain 256 selected successful parameter groups,
 not all exploratory attempts. The large data archive is distributed separately
-with its checksum; a source-only clone cannot run the numerical cases without
-it. The complete data archive is currently obtained from the authors.
+with its checksum; replaying the original subdivisions requires that archive. Generating new
+subdivisions from the retained parameters does not. The complete data archive is currently obtained from the authors.
 
 The coefficient formalization does not verify the entire heat-flow criterion
 or the numerical tables. The numerical computations depend on the analytic

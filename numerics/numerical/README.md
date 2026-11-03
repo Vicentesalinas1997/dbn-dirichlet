@@ -1,51 +1,75 @@
-# Numerical reproduction
+# Numerical calculations and reproduction
 
-Read Appendix B of [the supplement](../../supplements/main.pdf). The source
-files are mapped in [CODE_MAP.md](CODE_MAP.md). The final worklist contains
-242 reference choices and 14 distinct variants, with exact parameters,
-selected certificate paths and SHA-256 hashes.
+Run commands from the parent **`numerics/` directory**. Read
+[the workflow](../WORKFLOW.md) for the order from search to the final numerical
+bound; [CODE_MAP.md](CODE_MAP.md) identifies the programs.
 
-1. Obtain `m400_reviewer_bundle_20261103.tar.zst` and its `.sha256` sidecar
-   from the authors. It is approximately 342 MiB. Verify and extract it inside the `numerics/` directory:
-
-   ```sh
-   shasum -a 256 -c m400_reviewer_bundle_20261103.tar.zst.sha256
-   zstd -dc m400_reviewer_bundle_20261103.tar.zst | tar -xf -
-   ```
-
-2. Prepare the pinned environment:
-
-   ```sh
-   python3.12 -m venv .venv
-   .venv/bin/pip install -r environment/requirements.txt
-   ```
-
-3. Check all selected saved records:
-
-   ```sh
-   .venv/bin/python scripts/check_paper_numerics.py
-   ```
-
-That command does not re-evaluate L-functions and does not change the saved
-runs. `reference-comparisons/` contains only comparison summaries extracted from successful reference
-records for the 26 small-pilot comparisons, with original-record hashes. The numerical values are retained; old filesystem paths are omitted.
-
-For a fresh evaluation from the frozen sources and subdivisions:
+## Installation
 
 ```sh
-.venv/bin/python scripts/replay_frozen_m400.py --case-id D1_m4_d-4 --output runs/reviewer_m4_01
+python3.12 -m venv .venv
+.venv/bin/pip install -r environment/requirements.txt
 ```
 
-The output directory must be new. Select `D1_m7_d-7` for parent composition,
-or `D34_m111_d-111` for cap restriction. Replace the case selection with
-`--all` for a sequential evaluation of all 256 groups. A preflight check is
-optional: `--all --preflight-only` checks available inputs without executing
-verifiers. No historical working directory or new PARI/GP mesh search is needed.
-The archive preserves each successful computation's frozen sources and inputs;
-those snapshots are evidence of the original computations, not alternative
-entry points that the reader needs to choose between.
+For new meshes, also install PARI/GP and put `gp` on PATH, or use the runner's
+`--gp /path/to/gp` option. The pinned Python environment uses python-flint and
+NumPy. The local new-mesh integration test used PARI/GP 2.17.2.
 
-The original campaign covered all 256 groups at 256-bit Arb precision.
-Subsequent saved-record checks cover all 256; three selected fresh portability
-runs (m4, m7 and the d=-111 variant) also passed on the author's machine.
-The latter are not independent-machine replication of the whole campaign.
+## A. Calculate from exact parameters and generate new meshes
+
+No numerical data archive is needed. The exact retained configurations are
+included in `inputs/paper_parameters.json`:
+
+```sh
+.venv/bin/python scripts/run_from_parameters.py --case-id D1_m4_d-4 --output runs/m4_new_mesh
+```
+
+The output directory must be new. This prepares the GP input, generates new
+subdivisions, evaluates region (a) and the full left edge with Arb, verifies
+regions (b),(c), and composes the results. Logs, frozen sources and the final
+certificate remain in the new directory. A failed stage is not a bound.
+Check its saved output with
+`python scripts/check_experiment.py runs/m4_new_mesh` using the same virtual environment.
+
+To discover new inputs first, follow [search/README.md](../search/README.md).
+Then supply the exported JSON using `--config` instead of `--case-id`.
+The discovery tools use floating point and a finite search menu. They need
+not recover the paper's parameters or a globally optimal pair.
+
+## B. Repeat calculations on the stored meshes
+
+Obtain `m400_reviewer_bundle_20261103.tar.zst` and its `.sha256` sidecar from
+the authors. The archive is approximately 342 MiB. Verify and extract it
+**inside `numerics/`**:
+
+```sh
+shasum -a 256 -c m400_reviewer_bundle_20261103.tar.zst.sha256
+zstd -dc m400_reviewer_bundle_20261103.tar.zst | tar -xf -
+.venv/bin/python scripts/replay_frozen_m400.py --case-id D1_m4_d-4 --output runs/m4_stored_mesh
+```
+
+This route uses the frozen sources and subdivisions from the selected run,
+but computes new interval values. Select `D1_m7_d-7` for parent composition
+or `D34_m111_d-111` for cap restriction. Use `--all` instead of `--case-id`
+to repeat all 256 groups sequentially. No PARI/GP execution is needed here.
+
+## C. Check saved results without repeating the calculations
+
+After extracting the archive:
+
+```sh
+.venv/bin/python scripts/check_paper_numerics.py
+```
+
+The checker verifies selected records, component and input hashes, exact
+parameters and stored coverage/margins. It does not evaluate L-functions or
+modify saved runs. The small reference comparisons are compact extracts of
+successful records; their numerical values and original-record hashes are
+retained, without old filesystem paths.
+
+The [results table](../results/README.md) is readable without the archive.
+It reports 242 reference groups and 14 variants, not 484 separate numerical
+experiments. The reported archive campaign used 256-bit Arb arithmetic.
+The whole 256-case search and mesh generation have not been repeated for
+this update. The analytic approximation, Platt's verification and the
+D=3/4 global strip remain mathematical inputs.

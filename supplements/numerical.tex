@@ -1,59 +1,60 @@
 \section{Numerical reproduction through conductor 400}
 \label{app:numerical-reproduction}
 The numerical material accompanies the manuscript.
-The selected campaign consists of 242 reference parameter choices for
-$D=1$ and 14 distinct variants used for $D=3/4$. Each was re-evaluated with
-Arb at 256-bit precision, using stored PARI/GP meshes as subdivisions.
-The 484 appendix rows compare the reference pairs under two initial strips;
-they do not represent 484 separate computations.
-
-The exact parameters, selected certificates and checksums are listed in
-\path{numerics/numerical/manifests/m400_reproduction_worklist_20261103_complete.csv}.
-The source repository contains the scripts and documentation. The numerical
-data archive, approximately 342 MiB compressed, is distributed separately
-with its SHA-256 checksum. Extract it inside \path{numerics/}, as described in
-\path{numerics/numerical/guide/reviewer-bundle-m400.md}.
+The numerical workflow has three parts: candidate selection, construction
+of subdivisions, and interval verification. The Python search programs rank
+barrier locations and screen parameter pairs. PARI/GP then evaluates the
+finite sums and constructs spatial polygons and time meshes for the moving
+barrier, called region (a) in the numerical section. Python/Arb re-evaluates
+these quantities with error bounds, checks regions (b),(c), and composes the
+verified domains. Positive GP diagnostics alone do not establish the bound.
 
 \begin{center}\small
-\begin{tabular}{@{}p{0.31\textwidth}p{0.61\textwidth}@{}}
-\toprule Role & Source location\\\midrule
-Reader instructions & \path{numerics/numerical/README.md}\\
-Code map & \path{numerics/numerical/CODE_MAP.md}\\
-Saved-record validation & \path{numerics/scripts/check_paper_numerics.py}\\
-Fresh interval replay & \path{numerics/scripts/replay_frozen_m400.py}\\
+\begin{tabular}{@{}p{0.30\textwidth}p{0.62\textwidth}@{}}
+\toprule Stage & Source location\\\midrule
+Candidate search and export & \path{numerics/search/}\\
+New PARI/GP subdivisions & \path{numerics/mesh_generation/}\\
+Run from exact parameters & \path{numerics/scripts/run_from_parameters.py}\\
 Region (a) and error estimates & \path{numerics/src/verification/}\\
 Regions (b), (c) & \path{numerics/src/reference_snapshot/05_certify_regions_bc.py}\\
-Exact composition & \path{numerics/src/verification/composition.py}\\
+Domain composition & \path{numerics/src/verification/composition.py}\\
+Replay saved subdivisions & \path{numerics/scripts/replay_frozen_m400.py}\\
+Check saved evidence & \path{numerics/scripts/check_paper_numerics.py}\\
 \bottomrule
 \end{tabular}\end{center}
 
-From \path{numerics/}, prepare the pinned Python environment:
+From \path{numerics/}, install the pinned Python requirements in
+\path{environment/requirements.txt} and install PARI/GP with \texttt{gp}
+on the command path. To regenerate subdivisions and run the interval checks
+for a retained parameter choice, use a new output directory:
 \begin{verbatim}
-python3.12 -m venv .venv
-.venv/bin/pip install -r environment/requirements.txt
+.venv/bin/python scripts/run_from_parameters.py \
+  --case-id D1_m4_d-4 --output runs/m4_new_mesh
 \end{verbatim}
-To check the selected saved records, run:
+The exact retained configurations are in
+\path{numerics/inputs/paper_parameters.json}. This route generates a new mesh
+and does not need the results archive. For a newly discovered candidate,
+replace \texttt{--case-id} by \texttt{--config} and its exported JSON path.
+The search commands and the inputs and outputs of each stage are described
+in \path{numerics/WORKFLOW.md}. A new search may select different parameters;
+it is not claimed to reconstruct the original search history or a global optimum.
+
+The reported campaign comprises 242 reference choices and 14 distinct variants
+used for $D=3/4$, re-evaluated with Arb at 256-bit precision on stored meshes.
+The 484 appendix rows compare reference pairs under two initial strips and
+are not 484 separate computations. The selected worklist and checksums are in
+\path{numerics/numerical/manifests/}. Full frozen inputs and records are supplied
+in a separate archive of approximately 342 MiB. Extract it inside
+\path{numerics/} as described in \path{numerics/numerical/README.md}.
+To check the saved records, run:
 \begin{verbatim}
 .venv/bin/python scripts/check_paper_numerics.py
 \end{verbatim}
-This checks exact parameters, stored interval margins and coverage fields,
-and the hashes of certificate components and frozen inputs. It does not
-re-evaluate the functions and does not modify the run directories.
+This checks stored data and hashes without repeating the evaluations. To
+repeat the interval calculations on the original subdivisions, use
+\path{replay_frozen_m400.py}. Generating new subdivisions and replaying old
+ones are separate routes; the command above is neither of those calculations.
 
-For a fresh interval evaluation from the archived inputs and sources:
-\begin{verbatim}
-.venv/bin/python scripts/replay_frozen_m400.py \
-  --case-id D1_m4_d-4 --output runs/reviewer_m4_01
-\end{verbatim}
-The output directory must be new. Replace the case selection with
-\texttt{--all} to repeat all 256 groups sequentially. The replay requires
-neither the author's historical working directories nor a new mesh search.
-It executes the frozen verifiers and composes new certificates. The cases
-$m=4$, $m=7$ and the $d=-111$ variant were tested in a separate local tree
-without the historical directories; this does not claim an independent-machine
-replication of the full campaign.
-
-The computations use the analytic estimates and the finite-height GRH
-verification cited in the paper. They do not reprove those inputs or the
-global initial-strip hypothesis required for $D=3/4$. The Lean coefficient
-formalization and the interval computations are separate supplements.
+The analytic error estimates and Platt's finite-height GRH verification remain
+mathematical inputs. The $D=3/4$ conclusions retain the global initial-strip
+hypothesis. The Lean coefficient formalization is a separate supplement.

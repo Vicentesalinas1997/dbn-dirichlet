@@ -10,7 +10,7 @@ self-contained.
 | Read this part | Go to | What to do |
 | --- | --- | --- |
 | Leading coefficient C₀ | [Lean package](lean/README.md) | Build once, then inspect the six entry modules and their imports |
-| Numerical table through m = 400 | [Numerical instructions](numerics/README.md) | Obtain the selected data, check saved records or run fresh Arb evaluations |
+| Numerical table through m = 400 | [Numerical instructions](numerics/README.md) | Follow candidate search, GP mesh generation and Arb checks; or replay the archived cases |
 | Which code does what | [Code map](numerics/numerical/CODE_MAP.md) | Match each stage to its program |
 
 All 34 Lean proof modules are needed; six are the main mathematical entry

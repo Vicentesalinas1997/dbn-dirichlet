@@ -2,9 +2,13 @@
 
 | Task | Entry point | Inputs and outputs |
 | --- | --- | --- |
+| Discover/refine candidates | search/ | Floating-point parameter search; see search/README.md |
+| Generate new subdivisions | mesh_generation/ | PARI/GP source and portable preparation |
+| Run from exact parameters | scripts/run_from_parameters.py | New mesh, then Arb evaluation and composition |
 | Validate the selected saved records | scripts/check_paper_numerics.py | Final worklist and archived runs; checks hashes, exact parameters, stored coverage and margins |
 | Inspect a general-run subset | scripts/check_m400_reproduction.py | One run directory; read-only validation |
 | Compare the small pilot | scripts/check_m040_numeric_pilot.py | 26 selected results and successful reference comparisons; called by the main checker |
+| Check a new generated-mesh experiment | scripts/check_experiment.py | Saved input, mesh and component integrity; no new evaluation |
 | New Arb evaluation | scripts/replay_frozen_m400.py | Frozen sources/configurations/meshes; new certificates and logs under a new directory |
 | Shared runner utilities | scripts/reproduction_support.py | Hashing and sequential process execution; no mathematics |
 | Region (a), Taylor evaluation, derivatives, errors, geometry | src/verification/ | Maintained Python/Arb kernels; see module names |

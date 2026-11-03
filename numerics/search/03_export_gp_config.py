@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Export one selected (m,d,t0,y0,X) row for the generic PARI/GP program."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from fractions import Fraction
+import json
+import math
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def find_row(path: Path, m: int, d: int, D: str | None = None) -> dict[str, str]:
+    with path.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            row_D = row.get("D", "")
+            d_matches = (D is None or (Fraction(row_D) == Fraction(D) if row_D else D == "1"))
+            if row.get("b_c_screen_pass") == "False":
+                continue
+            if int(row["m"]) == m and int(row["d"]) == d and d_matches:
+                return row
+    raise SystemExit(f"No row for (m,d,D)=({m},{d},{D}) in {path}")
+
+
+def gp_num(value: str) -> str:
+    # PARI accepts decimal literals; use the stored decimal strings verbatim.
+    return value.strip()
+
+
+def primes_up_to(limit: int) -> list[int]:
+    """Small prime list for the finite Euler product used in region (b)."""
+    out: list[int] = []
+    for n in range(2, limit + 1):
+        if all(n % p for p in range(2, math.isqrt(n) + 1)):
+            out.append(n)
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--m", type=int, required=True)
+    parser.add_argument("--d", type=int, required=True)
+    parser.add_argument("--D", choices=("3/4", "5/6", "1"), default="1",
+                        help="ordinate cutoff used in the zero-free-region criterion")
+    parser.add_argument("--geometry", choices=("moving_strip", "fixed_box"), default="moving_strip")
+    parser.add_argument("--x-csv", type=Path, default=HERE / "output" / "X_candidates_all.csv")
+    parser.add_argument("--parameters-csv", type=Path,
+                        default=HERE / "output" / "best_pairs_by_m_and_D_candidates.csv")
+    parser.add_argument("--gp-output", type=Path,
+                        default=HERE / "output" / "selected_candidate.gp")
+    parser.add_argument("--json-output", type=Path,
+                        default=HERE / "output" / "selected_candidate.json")
+    args = parser.parse_args()
+    xrow = find_row(args.x_csv, args.m, args.d)
+    prow = find_row(args.parameters_csv, args.m, args.d, args.D)
+    if not prow.get("t0") or not prow.get("y0"):
+        raise SystemExit("This (m,d) has no surviving (t0,y0) screening candidate.")
+
+    # Preserve candidate precision from the CSV, rather than round-tripping
+    # through binary floating point.
+    x_text = xrow.get("X_star_candidate") or xrow.get("X")
+    if not x_text:
+        parser.error("The X row needs X_star_candidate or X.")
+    x_num = float(x_text)
+    t_exact, y_exact = Fraction(prow["t0"]), Fraction(prow["y0"])
+    D_exact = Fraction(args.D)
+    lambda_raw = prow.get("lambda") or prow.get("lambda_L", "")
+    lambda_exact = t_exact + y_exact**2 / 2
+    if not (0 < t_exact < D_exact**2 / 2 and 0 < y_exact < D_exact
+            and lambda_exact < D_exact**2 / 2
+            and y_exact**2 + 2*t_exact < D_exact**2):
+        raise SystemExit("Selected pair does not satisfy the strict D-dependent parameter conditions.")
+    t_num, y_num = float(t_exact), float(y_exact)
+    D_value = float(D_exact)
+    region_width = D_value if args.geometry == "fixed_box" else math.sqrt(max(0.0, D_value**2 - y_num**2))
+    delta_min = math.sqrt(args.m * x_num / (4 * math.pi))
+    delta_max = math.sqrt(args.m * (x_num + region_width + math.pi * t_num / 4) / (4 * math.pi))
+    m_min, m_max = math.floor(delta_min), math.floor(delta_max)
+    config = {
+        "m": str(args.m), "d": str(args.d),
+        "geometry_mode": args.geometry,
+        "D": args.D, "D_cap": args.D,
+        "X": x_text, "y0": prow["y0"], "t0": prow["t0"],
+        "M1": prow.get("tail_M1", prow.get("c_tail_M1_candidate", prow.get("screen_tail_M1", ""))),
+        "lambda_screen": prow.get("lambda") or prow.get("lambda_L", ""),
+        "parameter_screen_status": (prow.get("overall_status")
+                                    or prow.get("candidate_status")
+                                    or prow.get("status")
+                                    or "candidate row from the selected screening CSV"),
+        "X_search_status": xrow.get("status", "robust floating-point candidate search"),
+        "M_min_region_a_diagnostic": m_min,
+        "M_max_region_a_diagnostic": m_max,
+        "region_a_fixed_M_diagnostic": m_min == m_max,
+        "region_a_width": format(region_width, ".15g"),
+        "Euler_primes": [p for p in primes_up_to(int(prow.get("P") or 5))
+                         if args.m % p != 0],
+        "Euler_prime_cutoff": int(prow.get("P") or 5),
+    }
+    args.gp_output.parent.mkdir(parents=True, exist_ok=True)
+    args.gp_output.write_text(
+        "/* Generated by 03_export_gp_config.py; candidate screens are not proofs. */\n"
+        f"/* Diagnostic fixed-M range on region (a): {m_min}..{m_max}. */\n"
+        f"m = {config['m']};\n"
+        f"REGION_A_MOVING = {int(args.geometry == 'moving_strip')};\n"
+        f"D_CAP = {args.D.replace('/', '/')};\n"
+        f"d = {config['d']};\n"
+        f"X = {gp_num(config['X'])};\n"
+        f"y0 = {gp_num(config['y0'])};\n"
+        f"t0 = {gp_num(config['t0'])};\n",
+        encoding="utf-8",
+    )
+    args.json_output.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"gp_config": str(args.gp_output), **config}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -18,3 +18,8 @@ For complete certificates, source snapshots, configurations, subdivision
 meshes and logs, obtain the separate archive described in
 [the instructions](../numerical/README.md). Its SHA-256 is
 `b9366aa8de76df96acf5ec112378f336fa4a986ef6e300d21d3326732b88ded3`.
+
+The [new-mesh m4 integration record](new_mesh_m4.json) documents regeneration
+with PARI/GP followed by Arb at 256 bits. It gives the same bound 13/50, using
+381 newly generated time intervals. It does not replace the original campaign
+records or claim that every mesh has been regenerated.

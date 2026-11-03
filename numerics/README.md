@@ -2,9 +2,10 @@
 
 Run numerical commands from **this directory (`numerics/`)**.
 
-1. Read [Appendix B of the supplement](../supplements/main.pdf).
-2. Follow [installation and execution instructions](numerical/README.md).
-3. Consult the [program map](numerical/CODE_MAP.md) while reading the sources.
+1. Read [the full computational workflow](WORKFLOW.md).
+2. Read [Appendix B of the supplement](../supplements/main.pdf).
+3. Follow [installation and execution instructions](numerical/README.md).
+4. Consult the [program map](numerical/CODE_MAP.md) while reading the sources.
 
 `scripts/` contains reader entry points; `src/` contains evaluation and
 verification modules; `numerical/manifests/` identifies the selected cases;
@@ -18,3 +19,7 @@ commands. Start with m4, then m7 (composition), then the d=-111 variant
 
 The [results table](results/README.md) can be read without downloading the
 full archive. It includes all 256 selected parameter groups and margins.
+
+For a fresh calculation without archived meshes, use
+`scripts/run_from_parameters.py`; [WORKFLOW.md](WORKFLOW.md) gives the order
+from search to GP mesh generation, Arb evaluation and final record checking.

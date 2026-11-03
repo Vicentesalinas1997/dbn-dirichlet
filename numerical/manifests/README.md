@@ -18,9 +18,9 @@ actuales.
 
 Las reevaluaciones usaron las mallas PARI/GP existentes solo como datos de
 subdivisión. No repitieron la búsqueda de parámetros ni regeneraron mallas.
-Los certificados y entradas completos permanecen en el checkout local y no se
-incluyen en este índice publicado; preparar un paquete autocontenido para
-revisores sigue pendiente.
+Los registros seleccionados se distribuyen en el paquete curado descrito en
+la guía para revisores; los árboles completos de ejecución permanecen en el
+checkout del autor.
 
 `pilot_m040.csv` es una extracción por conductor del índice
 [`audit/cases.csv`](../../audit/cases.csv). Conserva sus columnas, valores,
@@ -76,3 +76,9 @@ En particular:
 La fuente completa sigue siendo `audit/cases.csv`. Si cambia, regenerar el
 piloto con el mismo filtro y revisar el diff antes de actualizarlo. No editar
 manualmente las filas del manifiesto para hacer coincidir una reejecución.
+
+Para distribuir los registros de las 256 reevaluaciones frescas se usa
+[`scripts/package_m400_review_bundle.py`](../../scripts/package_m400_review_bundle.py).
+El archivo se mantiene fuera de Git por su tamaño; su contenido, checksum y
+comandos de revisión están descritos en
+[`numerical/guide/reviewer-bundle-m400.md`](../guide/reviewer-bundle-m400.md).

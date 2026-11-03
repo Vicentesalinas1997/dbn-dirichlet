@@ -25,9 +25,11 @@ El checker de los registros finales se ejecuta desde la raíz con:
 Ese control pasó 58/58 en el lote final. Lee certificados guardados y valida
 parámetros, caps, márgenes, cobertura de bloques, hashes y precisión; no vuelve
 a correr Arb. La comprobación exacta de la tabla confirmó las 484 filas y los
-conteos 136, 149, 135, 14 y 93. Los certificados completos y las entradas
-congeladas siguen en el checkout del autor; el paquete limpio para revisores
-queda como paso de distribución, no como cálculo pendiente.
+conteos 136, 149, 135, 14 y 93. Los certificados frescos y las entradas
+congeladas están en el [paquete de revisión](guide/reviewer-bundle-m400.md),
+distribuido aparte del historial Git. El archivo comprimido pesa unos 342 MiB;
+el repositorio contiene los checkers, las instrucciones y los datos de
+comparación necesarios para revisar los registros guardados.
 
 El artículo reporta resultados para 242 caracteres reales primitivos, con
 484 filas de comparación entre D=3/4 y D=1, y 222 conductores. El índice de
@@ -78,6 +80,8 @@ intervalar fresca y no indica que los resultados históricos sean incorrectos.
    resume la reevaluación intervalar fresca y sus límites.
 10. [`validation/pilot_m400_closure_20261102.md`](validation/pilot_m400_closure_20261102.md):
     contiene los ocho casos representativos, tiempos, bloques y alcance.
+11. [`guide/reviewer-bundle-m400.md`](guide/reviewer-bundle-m400.md): cómo
+    obtener, extraer y comprobar los registros de los 256 grupos.
 
 Para comprobar los artefactos guardados sin repetir los cálculos, ejecuta desde
 la raíz del repositorio:
@@ -88,7 +92,8 @@ la raíz del repositorio:
 
 El control coteja estados, parámetros exactos, huellas y los 78 pares de
 intervalos Arb. Es una auditoría de los registros; no vuelve a evaluar las
-funciones ni sustituye la verificación intervalar de cada corrida.
+funciones ni sustituye la verificación intervalar de cada corrida. Para el
+control de registros de los 256 grupos, sigue la guía del paquete de revisión.
 
 Para repetir el piloto de ocho grupos desde sus entradas:
 
@@ -122,10 +127,9 @@ muestreo; sus salidas no incluyen datos de memoria.
 Los scripts, módulos, ejecuciones y auditorías conservan sus ubicaciones
 actuales. Esta guía los enlaza sin duplicar ni borrar el archivo histórico.
 Las nuevas ejecuciones deben guardarse en una carpeta nueva de `runs/`, con
-entradas y fuentes congeladas. La publicación de un paquete curado en GitHub
-será una etapa posterior, después de resolver la trazabilidad y revisar qué
-archivos son necesarios para que otra persona reproduzca los resultados.
+entradas y fuentes congeladas. El paquete curado se genera fuera del árbol Git
+para no añadir un binario de unos 342 MiB al historial del repositorio.
 
-Por ahora, esta carpeta es un índice de revisión, no un paquete autónomo: el
-código y la evidencia que enlaza todavía viven en las carpetas actuales del
-repositorio. La etapa 4 del plan define cómo preparar la versión autocontenida.
+Esta carpeta es un índice de revisión. La guía del paquete de revisión explica
+cómo obtener la selección autocontenida de certificados y entradas congeladas,
+y cómo comprobar sus registros sin ejecutar Arb nuevamente.

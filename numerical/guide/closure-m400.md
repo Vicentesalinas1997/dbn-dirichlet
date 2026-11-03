@@ -186,33 +186,34 @@ comprobaron. Esto cierra el cómputo numérico descrito en las tablas.
 
 La campaña no vuelve a verificar Platt ni demuestra la hipótesis global de
 franja D=3/4, y la reevaluación no regenera las mallas ni la búsqueda de
-parámetros. Para dejar un paquete reproducible a disposición del revisor falta
-preparar una copia autocontenida, identificar el entorno y ejecutar los
-comandos documentados desde un checkout limpio.
+parámetros. El bundle curado permite revisar los registros guardados; eso no
+equivale a volver a ejecutar Arb.
 
 ## Paquete final para el revisor
 
-Preparar un directorio de distribución con un README de comandos, mapa de
-código, entorno fijado, casos exactos y subdivisiones, fuentes necesarias,
-certificados elegidos, resumen de cobertura y registro de las comprobaciones.
-Los programas de búsqueda y las figuras ilustrativas deben figurar aparte
-como opcionales. Un revisor que solo quiera verificar las cotas no debe
-necesitar reproducir la búsqueda ni leer los intentos superados.
+El archivo `m400_reviewer_bundle_20261103.tar.zst` contiene los 256 grupos,
+las entradas y fuentes congeladas, los certificados seleccionados y los
+manifiestos de corrida. Comprimido pesa unos 342 MiB; por ello se distribuye
+fuera del historial Git. La guía
+[`reviewer-bundle-m400.md`](reviewer-bundle-m400.md) documenta el checksum,
+la extracción y los siete controles de solo lectura. El constructor deja
+intactos los directorios originales.
 
-La estructura de distribución se fijará al preparar el ejecutor, manteniendo
-el código de desarrollo y el archivo histórico en sus rutas actuales. Medir
-el tamaño antes de decidir entre archivos del repositorio y un archivo de
-release. Publicar una versión identificable y comprobarla desde un checkout
-limpio; no borrar resultados ni reescribir el historial para conseguir una
-presentación ordenada.
+El archivo se generó y se verificó al extraerlo en un directorio temporal.
+Los checkers leen los registros guardados, no vuelven a ejecutar Arb. El
+paquete se entrega aparte con su sidecar SHA-256; no se presenta como un
+Release de GitHub mientras el binario no esté alojado allí.
 
 El manuscrito no cambia por organizar o reevaluar. Solo una discrepancia real
 en parámetros, cobertura, desigualdades o afirmaciones justificaría corregir
 su texto o tablas. Una nota de disponibilidad de código podrá apuntar al
 paquete que finalmente se compruebe.
 
-## Próximo paso recomendado
+## Estado de distribución
 
-Preparar el paquete autocontenido de certificados, entradas y código congelado
-y comprobarlo desde un checkout limpio. El lote numérico 301--400 ya no está
-pendiente y sus corridas no deben repetirse para cerrar la campaña.
+La reevaluación tabulada y los controles de registros están cerrados. Para
+entregar el bundle a un revisor, compartir el archivo comprimido y su checksum
+junto con la guía. Si se quiere alojar el binario en GitHub, hace falta subirlo
+como Release asset o usar otro almacenamiento; no conviene incorporarlo como
+archivo regular al repositorio por su tamaño. No hace falta repetir las
+corridas numéricas para completar esta entrega.

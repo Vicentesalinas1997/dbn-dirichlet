@@ -1,0 +1,169 @@
+{
+  "status": "passed",
+  "arithmetic": "python-flint Arb/Acb ball arithmetic, 256-bit precision",
+  "m": 15,
+  "d": -15,
+  "X": "13332970.013225067406893",
+  "y0": "3/20",
+  "t0": "49/200",
+  "M": 3989,
+  "Taylor_terms": 50,
+  "global_E50_remainder_upper": "[1.495433375264412758604517245318645342136582209063195114916794714023895907753e-10 +/- 3.46e-86]",
+  "eta_num": "[1.0000000000000000e-8 +/- 4.21e-25]",
+  "E50_remainder_below_eta_num": true,
+  "E50_remainder_hypotheses": {
+    "log_n0_below_8": true,
+    "delta0_over_n0_above_3_over_2": true,
+    "delta0_over_n0_below_11_over_5": true,
+    "centered_shift_below_1": true,
+    "lambda_below_8": true,
+    "mu_below_8": true,
+    "real_alpha_gap_positive": true,
+    "global_gamma_bound_below_2": true,
+    "M_between_10_and_5000": true,
+    "log_n0_upper": "[7.598399329323963831110384745479746611047555902972257180644692611458545845743 +/- 5.61e-76]",
+    "delta0_over_n0": "[1.999683433452059639549183280705645319262261676444787212034784953068524291014 +/- 1.70e-76]",
+    "centered_shift_upper": "[0.8449192811865475244008443621048490392848359376884740365883398689953662392310 +/- 6.58e-77]",
+    "lambda_upper": "[3.536309932532090380491531899472577668806156865656302089008775242248415288751 +/- 6.20e-76]",
+    "mu_upper": "[6.420034099500748320546213289524088994599781762923444929937530324918905062651 +/- 7.18e-76]",
+    "real_alpha_gap_lower": "[0.4054649581040544181510891764434920407538133911343897094869787723869952143727 +/- 6.81e-77]",
+    "global_gamma_upper": "[1.002716327339705239384861096246007707980528186404030225872275964706899514609 +/- 2.75e-76]"
+  },
+  "M_varies_on_region_a": false,
+  "direct_finite_sum_cross_check": {
+    "max_direct_arb_discrepancy_upper": "[5.536781168722625860354938069417349133525803698290743708542074447073932783998e-34 +/- 1.64e-110]"
+  },
+  "scope": "Regions (a), (b), and (c) were checked for the selected m=15, d=-15 candidate. The exploratory grid search for X is not a global-max interval proof.",
+  "region_a": {
+    "geometry_mode": "moving_strip",
+    "active_M_stripes": [
+      3989
+    ],
+    "number_of_active_M_stripes": 1,
+    "total_time_nodes": 272,
+    "cells": [
+      {
+        "M": 3989,
+        "active_time_start": "0",
+        "active_time_end": "[0.2450000000000000000000000000000000000000000000000000000000000000000000000000 +/- 2.77e-78]",
+        "nodes": 272,
+        "Nseg": 1104,
+        "E50_remainder_upper": "[1.495433375264412758604517245318645342136582209063195114916794714023895907753e-10 +/- 3.46e-86]",
+        "E50_hypotheses": {
+          "log_n0_below_8": true,
+          "delta0_over_n0_above_3_over_2": true,
+          "delta0_over_n0_below_11_over_5": true,
+          "centered_shift_below_1": true,
+          "lambda_below_8": true,
+          "mu_below_8": true,
+          "real_alpha_gap_positive": true,
+          "global_gamma_bound_below_2": true,
+          "M_between_10_and_5000": true,
+          "log_n0_upper": "[7.598399329323963831110384745479746611047555902972257180644692611458545845743 +/- 5.61e-76]",
+          "delta0_over_n0": "[1.999683433452059639549183280705645319262261676444787212034784953068524291014 +/- 1.70e-76]",
+          "centered_shift_upper": "[0.8449192811865475244008443621048490392848359376884740365883398689953662392310 +/- 6.58e-77]",
+          "lambda_upper": "[3.536309932532090380491531899472577668806156865656302089008775242248415288751 +/- 6.20e-76]",
+          "mu_upper": "[6.420034099500748320546213289524088994599781762923444929937530324918905062651 +/- 7.18e-76]",
+          "real_alpha_gap_lower": "[0.4054649581040544181510891764434920407538133911343897094869787723869952143727 +/- 6.81e-77]",
+          "global_gamma_upper": "[1.002716327339705239384861096246007707980528186404030225872275964706899514609 +/- 2.75e-76]"
+        },
+        "direct_finite_sum_cross_check": {
+          "max_direct_arb_discrepancy_upper": "[5.536781168722625860354938069417349133525803698290743708542074447073932783998e-34 +/- 1.64e-110]"
+        },
+        "Dz_upper_recomputed_with_Arb": "[772.1101088424667938691997964068865806812518477405051471566089904687483043 +/- 5.94e-71]",
+        "eAB_upper": "[1.669239274605673428208595127474600677365956760128134813484476859935024e-5 +/- 5.09e-75]",
+        "minimum_endpoint_margin_lower": "[0.8098436255900400790217 +/- 9.75e-23]",
+        "minimum_moving_time_interval_margin_lower": "[0.1289853064514628974861 +/- 7.23e-23]"
+      }
+    ],
+    "minimum_endpoint_margin_lower": "[0.8098436255900400790217 +/- 9.75e-23]",
+    "minimum_moving_time_interval_margin_lower": "[0.1289853064514628974861 +/- 7.23e-23]",
+    "maximum_winding_interval_abs_upper": "1.781398969447067770488501992076635360717773437500000000000000000000000000000e-7",
+    "maximum_argument_increment_upper": "[0.003 +/- 3.24e-4]",
+    "all_polygon_windings_isolate_zero": true,
+    "all_endpoint_and_moving_time_margins_positive": true,
+    "moving_boundary_speed_bound": "pi/4 + max(1/y_lower(t_right),1/y_upper(t_right)); endpoint bound included as Dt + speed*Dz",
+    "csv_certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_97_full_certificates/m15_d-15/arb_certification_m15_d-15/region_a_arb_certificate.csv"
+  },
+  "left_edge": {
+    "domain": "full left edge for region (b)",
+    "y_lower_exact": "3/20",
+    "y_upper_exact": "1",
+    "full_height_certified": true,
+    "points": 4001,
+    "Nseg": 4000,
+    "Dz_edge_upper_recomputed_with_Arb": "[22.35326151238852544778601757781206792373364116698820077522378255038095886 +/- 2.31e-72]",
+    "Dz_edge_reported_by_GP": "not used",
+    "independent_Arb_Dz_edge_upper": "[22.35326151238852544778601757781206792373364116698820077522378255038095886 +/- 2.31e-72]",
+    "mesh_source": "independent uniform Arb mesh",
+    "GP_interpolation_radius_verified_conservative": "not applicable",
+    "Taylor_remainder_upper": "[1.495433375264412758604517245318645342136582209063195114916794714023895907753e-10 +/- 3.46e-86]",
+    "interpolation_radius_upper": "[0.002375034185234618355268540228094256748761233587650717238687038387657448281 +/- 2.44e-76]",
+    "L_a_lower_bound": "[1.407834305969317731505030957966987359387664859007907095765773355008384185 +/- 1.43e-73]",
+    "psi_a_upper_bound_radians": "0.2087550894357264041900634765625000000000000000000000000000000000000000000000",
+    "eAB_uniform_upper": "[2.748821948689579761198862005575955285627495232764740200829362428698355e-5 +/- 4.44e-75]",
+    "eC_uniform_upper": "[0.00159868926848552172652290548202059198342477885999890222999616568493664832951 +/- 5.89e-78]",
+    "left_edge_minimum_margin_lower": "[1.406208128481345313980896063864911007851383805195580546133768895699160553 +/- 1.29e-73]",
+    "csv_certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_97_full_certificates/m15_d-15/arb_certification_m15_d-15/left_edge_full_arb_certificate.csv",
+    "zero_free_inequality_certified": true
+  },
+  "region_b_c": {
+    "status": "passed",
+    "region_b": {
+      "left_edge_certificate": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_97_full_certificates/m15_d-15/arb_certification_m15_d-15/certificate_m15_d-15.json",
+      "left_edge_domain": {
+        "x": "13332970.013225067406893",
+        "t": "49/200",
+        "y_min": "3/20",
+        "y_max": "1"
+      },
+      "L_a_lower_bound": "[1.4078343059693177315050309579669873594 +/- 1.24e-38]",
+      "psi_a_upper_bound_radians": "0.20875508943572640419006347656250000000",
+      "M_range": [
+        3989,
+        530969
+      ],
+      "maximum_block_ratio": 1.08,
+      "adaptive_block_splits": 36,
+      "blocks_certified": 71,
+      "left_edge_clearance_lower": "[0.86891907251765196027044839821783612 +/- 3.26e-36]",
+      "right_edge_clearance_lower": "[0.0552611834210729889889575925361298 +/- 2.18e-35]",
+      "minimum_top_edge_clearance_lower": "[0.306889869461035956464743 +/- 5.20e-25]",
+      "minimum_bottom_edge_clearance_lower": "[6.51187736306395305817619081e-6 +/- 3.56e-33]",
+      "maximum_finite_block_eAB_upper": "[1.046548052068196317e-6 +/- 5.95e-25]",
+      "maximum_finite_block_eC_upper": "[0.0032596652101637850952752000858174080 +/- 4.98e-38]",
+      "bottom_edge_certificate_reused": null,
+      "bottom_edge_certificate_method": "Recomputed blockwise with Arb.",
+      "all_four_edges_certified": true,
+      "block_csv": "/Users/vicentesalinas/Desktop/Polymath/codigosfinales2/output/m3_97_full_certificates/m15_d-15/arb_certification_m15_d-15/region_b_blocks_arb_m15_d-15.csv"
+    },
+    "region_c": {
+      "M1": 530969,
+      "K": 3989,
+      "X1": "[236187515121.02377697982363210014626343 +/- 3.95e-27]",
+      "rho1": "[4.990052579838367146906847764137272395e-14 +/- 3.29e-51]",
+      "kappa1": "[5.186556958282390164883374006080634337e-13 +/- 3.63e-50]",
+      "sigma_prime": "[2.1898512174678812670621675230304607304 +/- 5.29e-38]",
+      "sigma_double_prime": "[2.0398512174673626113663392840139723930 +/- 9.01e-38]",
+      "monotonicity_condition_1": true,
+      "monotonicity_condition_2": true,
+      "A_plus_B_upper": "[1.9109422794016362844818976869105350 +/- 6.42e-35]",
+      "Q_c_upper": "[0.9109422794016362844818976869105350 +/- 6.42e-35]",
+      "eAB_c_upper": "[3.16264560362449189903308873e-11 +/- 3.37e-38]",
+      "eC_c_upper": "[3.14082878747217021576845034674457676e-7 +/- 5.20e-43]",
+      "E_c_upper": "[3.141145052032532664958353655617e-7 +/- 4.66e-38]",
+      "claim_c_clearance_lower": "[0.0890574064838585122648358172540995 +/- 5.14e-35]",
+      "right_edge_sector_clearance_lower": "[0.0552611834210729889889575925361298 +/- 2.18e-35]"
+    },
+    "Euler_product_bounds": {
+      "Euler_prime_set": [
+        2,
+        7
+      ],
+      "Euler_sigma_b_lower": "[1.5906950562250207228620731552961254423 +/- 5.35e-38]",
+      "Euler_L_lower": "[0.6205147473558756858024070624017284626 +/- 5.26e-38]",
+      "Euler_U_upper": "[1.4185149156026267851272938100228437131 +/- 4.79e-38]",
+      "Euler_angle_upper_radians": "[0.4060708444678378992152405560903664405 +/- 5.90e-38]"
+    }
+  }
+}

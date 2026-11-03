@@ -99,15 +99,21 @@ La reevaluación usó mallas PARI/GP ya conservadas como subdivisiones, y no
 regeneró mallas ni repitió la búsqueda de parámetros. Tampoco verifica de nuevo
 Platt, las estimaciones analíticas ni la hipótesis global de franja inicial.
 
-## Etapa 4. Paquete de revisión para GitHub — pendiente
+## Etapa 4. Paquete de revisión — preparado; archivo binario distribuido aparte
 
-La campaña publicó el worklist, las guías y los informes, pero los certificados
-completos y las entradas congeladas siguen en el checkout del autor. El paso
-pendiente es preparar un paquete autocontenido que incluya el código necesario,
-el entorno fijado, los manifiestos, los certificados y las instrucciones; luego
-probarlo desde un checkout limpio. Los resultados de ejecución y el historial
-se conservan. No se limpiará el remoto ni se borrarán archivos históricos para
-armar ese paquete.
+El paquete curado para los 256 grupos se construye fuera del árbol Git con
+[`scripts/package_m400_review_bundle.py`](../../scripts/package_m400_review_bundle.py).
+Incluye certificados, entradas y fuentes congeladas, manifiestos de corrida y
+un manifiesto interno con tamaño y SHA-256 por archivo. La
+[guía del paquete](reviewer-bundle-m400.md) indica cómo obtenerlo, extraerlo y
+ejecutar un checker del piloto más seis checkers por lote. El archivo se
+entrega separado del repositorio para no añadir cientos de MiB al historial.
+
+El checker `m <= 40` y sus certificados históricos de comparación se incluyen
+en el repositorio. Los controles del paquete leen registros guardados; no
+vuelven a ejecutar Arb. La generación de mallas y la búsqueda de parámetros
+tampoco forman parte de esos controles. No se eliminan ni reescriben resultados
+históricos para preparar la distribución.
 
 ## Extensión posterior
 

@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 20191)
-Total output lines: 1256
-
 # Estado de investigación — actualizado el 3 de noviembre de 2026
 
 ## Cierre de la reevaluación numérica hasta m = 400 — 3 de noviembre
@@ -350,7 +347,510 @@ contribuciones distinguidas, comparación de convergencia absoluta con un
 mayorante inverso cuadrático, reagrupación sumable por una biyección y
 velocidad estricta bajo la descomposición de la dinámica. Se enlazó esta
 velocidad con los resultados de contacto simple. La guía es
-[PART_03.md](formalization/lean/PART_03.…8191 tokens truncated…$, la parametrización
+[PART_03.md](formalization/lean/PART_03.md).
+
+La biblioteca nueva compiló sin advertencias. La auditoría acumulada se
+registra en `formalization/lean/verification/part03a_contributions_20261023/`.
+La ejecución terminó en `passed`: 47 teoremas auditados, sin pruebas
+pendientes ni axiomas locales o dependencias fuera del conjunto estándar.
+Las huellas de las fuentes coinciden con el informe de esta ejecución.
+El bloque 3 permanece abierto: falta demostrar la convergencia para los ceros
+de H_t^L, construir la partición con multiplicidades e identificar la suma
+real reagrupada con la ecuación de movimiento del manuscrito. No se ha
+supuesto libremente reordenable la serie compleja agrupada de Hadamard.
+La eliminación del término del origen también requiere la positividad del
+eje imaginario usada por el manuscrito; esa dependencia sigue pendiente.
+El criterio completo sigue pendiente.
+
+## Actualización 23 de octubre: contacto simple en Lean
+
+Se añadió [SimpleContact.lean](formalization/lean/DirichletHeat/SimpleContact.lean),
+con ocho teoremas auxiliares y aplicaciones. Demuestra que igualdad en el
+contacto y menor derivada fuerzan estar por encima en tiempos anteriores;
+lo aplica a Y y R_D y contradice una cota local previa. La parte anterior
+aporta las derivadas de ambas fronteras. La explicación está en
+[PART_02.md](formalization/lean/PART_02.md).
+
+La biblioteca nueva compiló sin advertencias. La auditoría de 29 teoremas,
+con versiones fijadas y examen individual de axiomas, se registra en
+`formalization/lean/verification/part02_contact_20261023/report.json`.
+La auditoría terminó en `passed`: sin pruebas pendientes, axiomas locales ni
+dependencias fuera de `propext`, `Classical.choice` y `Quot.sound`.
+Esta etapa no construye las ramas de ceros, la desigualdad de velocidad ni
+el primer tiempo de contacto; son dependencias explícitas de los bloques
+pendientes. El criterio completo sigue sin estar formalizado.
+
+## Actualización: versión identificada por el autor
+
+Después de la auditoría inicial, el autor proporcionó el adjunto que identifica
+como la versión actual enviada a arXiv esta semana, con posibles ajustes
+posteriores de formato bibliográfico. Se conservó sin cambios en
+[audit/submitted_version_20261022/source.txt](audit/submitted_version_20261022/source.txt),
+con SHA-256 `6e7f3d80e8629e5a12f33ca3df3bb49691e14683f8e3f272ada97b65f84228ed`.
+[manuscript/submission.json](manuscript/submission.json) es su nuevo índice de
+referencia. No se ha comprobado la identidad byte a byte con el archivo remoto.
+
+La [comparación registrada](audit/submitted_version_20261022/comparison.json)
+con el adjunto revisado el 19-10 confirma igualdad de los 92 bloques de
+enunciados/demostraciones, las nueve tablas y el apéndice, ignorando comentarios
+y espacios. El cuerpo activo restante solo cambia la afiliación de Cristian,
+la desactivación de refcheck y cuatro posiciones de rótulos TikZ. La bibliografía
+usa el formato elegido por el autor e incorpora la corrección de Siegel.
+Por tanto, no se reabren las pruebas por esos cambios editoriales; se conserva
+el alcance y los pendientes de la revisión anterior. Comparar fuentes no
+equivale a comprobar de nuevo sus demostraciones.
+
+La identificación de la versión de referencia queda resuelta según la
+declaración del autor. El TeX local anterior y sus manifiestos siguen intactos:
+sus discrepancias históricas se describen abajo y no se atribuyen al adjunto
+nuevo. La siguiente prioridad es enlazar esta versión con la matriz de evidencia
+y continuar la revisión matemática y la reproducción pendientes.
+
+## Actualización: primer lema comprobado en Lean
+
+Actualización posterior del mismo día: el autor eligió avanzar hacia la
+formalización de `lemmabox` por bloques. Se añadió la geometría de las
+fronteras en [BarrierGeometry.lean](formalization/lean/DirichletHeat/BarrierGeometry.lean),
+con veinte resultados auxiliares y la conexión con el par conjugado.
+La guía de revisión es [PART_01.md](formalization/lean/PART_01.md) y el plan
+completo está en [LEMMABOX_PLAN.md](formalization/lean/LEMMABOX_PLAN.md).
+El informe nuevo se guarda en
+`formalization/lean/verification/part01_geometry_20261022/report.json`.
+La ejecución terminó en `passed`: 21 teoremas auditados, compilación sin
+advertencias y únicamente los axiomas estándar `propext`, `Classical.choice`
+y `Quot.sound`. Se conservó el informe anterior del primer lema.
+El criterio completo y sus dependencias analíticas siguen pendientes.
+Los párrafos siguientes conservan el registro de la primera etapa.
+
+## Actualización 27 de octubre: subsección de $C_0^{(m)}$ en Lean
+
+Por indicación del autor, el trabajo Lean se enfoca ahora en la Proposición
+4.8 y el Remark 4.2 de la subsección del coeficiente principal. En
+[Prop48Remark42.lean](formalization/lean/C0/Prop48Remark42.lean) se
+parameteriza la integral de contorno con la orientación del manuscrito y,
+bajo la ley de traslación del núcleo, se prueba
+$\mathcal J_m(\delta+m)=(-1)^m\mathcal J_m(\delta)$. Con la representación
+de Lemma 4.7 usada como definición de $C_0^{(m)}$, se obtiene la consecuencia
+para $N=mk$, $k\ge0$. También se verifica la división algebraica que da el
+cociente de Proposition 4.8 y su combinación con esa normalización.
+
+La compilación directa `lake env lean C0/Prop48Remark42.lean` terminó sin
+errores ni advertencias. `#print axioms` reporta solo
+`propext`, `Classical.choice` y `Quot.sound`. La explicación con código,
+correspondencia y límites está en
+[C0_paso02_prop48_remark42.tex](formalization/lean/docs/C0_paso02_prop48_remark42.tex),
+compilada con el editor integrado. El plan general actualizado está en
+[C0_subsection_plan.tex](formalization/lean/docs/C0_subsection_plan.tex).
+El comando, salida, versión y huella de la fuente están en el
+[informe de compilación](formalization/lean/verification/c0_prop48_remark42_20261027/report.md).
+
+Esto todavía no es una formalización completa de Proposition 4.8: la
+identidad $(1-\rho)\mathcal J=\mathcal R-\rho\mathcal K$ entra como hipótesis.
+En ese momento faltaban la deformación de contorno y sus residuos, la
+identidad finita de Fourier para $W^L$, y la integral gaussiana orientada;
+las últimas etapas se formalizaron después, como se registra abajo. La
+deformación de contorno, sus residuos y la continuación analítica en los
+puntos resonantes siguen pendientes. La combinación del kernel con la suma
+finita se probó luego bajo una hipótesis de no polo explícita. La
+integrabilidad del núcleo cotangente en `contourJ` tampoco se ha demostrado:
+allí el núcleo sigue siendo una función abstracta.
+No se modificó el manuscrito ni se ejecutó el verificador general, que no
+incluye este módulo separado.
+
+## Continuación 27 de octubre: identidad polinómica para la expansión de Fourier
+
+En [FiniteFourier.lean](formalization/lean/C0/FiniteFourier.lean) se probó
+para todo $n>0$ la identidad
+$(z^n-1)(z+1)=2(z-1)\sum_{r=0}^n\beta_{n,r}z^r$, con pesos $1/2$ en los
+extremos y $1$ en el interior. El caso $n=4m$ es el paso polinómico usado
+antes de obtener la expansión finita de $W^L$. La compilación directa
+`lake env lean C0/FiniteFourier.lean` terminó sin errores ni advertencias;
+los tres informes `#print axioms` reportan solo axiomas estándar. No hay
+`sorry`, `admit` ni declaraciones de axiomas locales. La explicación fue
+compilada en
+[C0_paso03_identidad_polinomica.tex](formalization/lean/docs/C0_paso03_identidad_polinomica.tex).
+El comando, las versiones y la huella están en el
+[informe de compilación](formalization/lean/verification/c0_finite_fourier_20261027/report.md).
+
+Esta etapa aún no define $\mathcal G_m,\mathcal T_m,\mathcal K_m$ ni prueba
+la identidad de Fourier para el núcleo cotangente: faltan la fórmula de
+$\cot$ en términos exponenciales, el manejo de sus polos y la reordenación
+de las sumas finitas. Por tanto, el avance añade un lema algebraico auxiliar,
+no cierra la Proposición 4.8.
+
+Se creó [formalization/lean/](formalization/lean/README.md) con Lean 4.34.1 y
+mathlib fijado a `d13f23b723b8a846827a245b89c10fc7d3f11612`; las nueve
+dependencias quedaron registradas en `lake-manifest.json`. El inventario
+inicial sin archivos Lean que aparece en `observations.json` describe el
+estado anterior a esta tarea adicional del mismo día.
+
+Se documentaron [ocho candidatos](formalization/lean/CANDIDATES.md) y se
+terminó únicamente el primero: la contribución no negativa de un par
+conjugado en la prueba de `lemmabox`, líneas 985–1003 de la nueva referencia.
+El teorema es `DirichletHeat.conjugatePairContribution_nonneg`, con Y>0,
+x distinto de xk y yk²<(x-xk)²+Y² como hipótesis explícitas.
+
+El [informe final](formalization/lean/verification/final/report.json) registra
+compilación aprobada, fuentes de dependencias sin modificaciones, ausencia
+de pruebas pendientes o axiomas locales y la salida de `#print axioms`:
+`propext`, `Classical.choice`, `Quot.sound`. La biblioteca final compila sin
+advertencias. No se formalizaron el criterio entero, la dinámica, la suma
+infinita ni las verificaciones numéricas. No se avanzó al segundo candidato.
+
+## Objetivo y alcance de esta auditoría
+
+El objetivo principal es obtener cotas superiores explícitas para la constante
+generalizada de de Bruijn–Newman de funciones L asociadas a caracteres reales
+primitivos. El trabajo existente combina una aproximación efectiva del flujo
+de calor, un criterio de regiones libres de ceros y verificaciones finitas con
+aritmética de intervalos. La prioridad es cerrar la correspondencia entre esa
+demostración, la versión del artículo y los cálculos que respaldan sus tablas.
+
+Fuente de referencia: [versión identificada por el autor](audit/submitted_version_20261022/source.txt).
+La auditoría inicial usó el [manuscrito local](manuscript/Main_derivatives_interpolation.tex),
+etiquetas `MT`, `lemmabox`, `EffectiveRSa`, `Distributionzero`;
+[tabla retenida](tables/retained_pairs_D1_D34.csv);
+[mapa de programas](docs/program-map.md).
+
+Esta es una auditoría del estado del proyecto, con lectura de pruebas y de
+informes anteriores, controles exactos y comprobaciones ligeras nuevas. No es
+una nueva validación completa de todas las demostraciones ni una repetición
+intervalar de los 242 caracteres. Las auditorías anteriores conservan su fecha,
+fuente y alcance; sus conclusiones no se transfieren automáticamente a otra
+versión del manuscrito.
+
+## Versiones y mapa de archivos
+
+| Archivo o directorio | Papel y limitación |
+| --- | --- |
+| `manuscript/submission.json` | Índice nuevo del adjunto identificado por el autor como la versión enviada, con posibles cambios de formato bibliográfico. |
+| `audit/submitted_version_20261022/source.txt` | Copia exacta del nuevo adjunto; referencia para las tareas posteriores. No sustituye un manuscrito anterior. |
+| `manuscript/Main_derivatives_interpolation.tex` | TeX señalado por `current.json`, 7790 líneas. No se ha identificado aquí como la copia exacta enviada a arXiv. |
+| `manuscript/Main.tex` | Instantánea original del inventario. Conservarla. |
+| `manuscript/setup.tex`, `manuscript/img/` | Dependencias del manuscrito. Las diez figuras referenciadas existen. |
+| `src/verification/` | Implementación mantenida de errores AB/C, derivadas, geometría, Taylor, región (a) y composición. |
+| `src/reference_snapshot/` | Programas conservados. Las regiones (b),(c) del flujo integrado todavía ejecutan una copia preservada. |
+| `historical/workspace/`, `manifests/`, `audit/cases.json` | Evidencia histórica, huellas e índice por caso; no modificar sus registros para resolver discrepancias. |
+| `runs/` | Reejecuciones independientes, con sus entradas y fuentes congeladas. |
+| `tables/retained_pairs_D1_D34.csv` | Selección de resultados por carácter y cap, incluidos pares específicos de D. |
+| `tables/certified_pairs_m400_historical.csv` | Tabla histórica de 726 filas y tres caps; no es la tabla actual de dos caps. |
+| `docs/audit-status.md` | Historial de once etapas. Los pendientes de una etapa pueden haber sido resueltos después. |
+| `audit/research_status_20261022/` | Comandos, registros y observaciones de esta auditoría. |
+| `formalization/lean/` | Suplemento con un lema auxiliar verificado, versiones fijadas y registro de axiomas. |
+
+El espacio de trabajo superior conserva otras versiones y experimentos. En
+particular, `../codigosfinales2/` contiene búsquedas y productores históricos;
+`../revision_*/` contiene revisiones fechadas, y
+`../experimentos_C0_crecimiento/` contiene una línea exploratoria separada.
+La palabra «final» en un nombre no determina cuál es la fuente aprobada.
+
+### Discrepancia de versión que sigue abierta
+
+- SHA-256 actual del TeX señalado:
+  `b562a8c9987727880d3b5c956ec8aa8277239fd76897e3d551f6c48903e38ee9`.
+- SHA-256 guardado en `manuscript/current.json`:
+  `38e5d91d731875bc182cbee97c9e70a9df73691ec3b64642d2e2a3bce52549d0`.
+- La revisión pre-arXiv del 19 de octubre examinó un adjunto distinto, de hash
+  `a51bb4a549024f5f317110539b4e3ba7550cc846863b0633c73e23180cbd3274`;
+  véase su [informe](audit/prearxiv_d7a033e6_20261019/report.md).
+
+Dos manifiestos complementarios también esperan otra huella del TeX.
+Cambiar una huella sin comparar las versiones no resuelve la correspondencia
+matemática. No se actualizaron estos registros en esta auditoría.
+
+## Qué resultados existen y con qué respaldo
+
+### Resultados analíticos con demostración en el manuscrito
+
+| Resultado | Fuente exacta | Estado de revisión |
+| --- | --- | --- |
+| Identidad entre H_0 y la función completada, simetrías y ecuación del calor | `H_tz`, `Phi_L`, `eq:theta_transform_L`, `eq:Phi_decay_L`, sección 2 | Hay demostración escrita. La revisión del 19-10 describe su lectura en el adjunto indicado; no es una formalización. |
+| Dinámica de ceros simples y expansión local mediante Hermite | Proposición `Dynz`, ecuación `bifurcacion` | Hay demostración escrita con crecimiento y producto de Hadamard. Es una dependencia del criterio central. |
+| Criterio de regiones libres de ceros e implicación Lambda <= t0+y0²/2 | Lema `lemmabox`, corolario `cor:upperbound` | Prueba analítica escrita; requiere franja inicial y positividad del eje imaginario en el rango declarado. Conviene una revisión final independiente de esta cadena. |
+| Fórmula por ramas de C0, continuación en resonancias y cota uniforme | `eq:C0_J_direct`, `eq:C0_uniform_best`, `eq:C0_uniform_log`, `eq:C0_400k_universal` | La cota 3.33 sqrt(m) para 3<=m<=400000 procede de una prueba analítica, no de maximizar muestras. Revisión local: `docs/formula-audit-integral-remainder.md`. |
+| Aproximación efectiva de Riemann–Siegel y control de errores | `EffectiveRSa`, `thm:Cjk_bound`, `thm:RSJk_bound`, `prop:RtN_rigorous`; notas AB/C, Stirling y resto integral | Hay pruebas y auditorías locales documentadas. Las cotas auxiliares publicadas de Arias de Reyna son entradas bibliográficas; los puntos de control no prueban por sí solos las desigualdades uniformes. |
+| Localización, simplicidad a gran altura y fórmula de conteo para t>0 | `Distributionzero`, `PreAsymp`, `lem:Mtbehavior`, sección 8 | La versión local contiene una prueba completa en el sentido de que no deja una subsección vacía. C y c son cualitativos, no umbrales numéricos calculados. Requiere revisión de la uniformidad y del argumento de conteo. |
+
+No se encontró en esta auditoría una nueva contradicción matemática que refute
+estos enunciados. Eso no equivale a afirmar que toda la cadena haya quedado
+comprobada independientemente. Las antiguas observaciones de «sección 8
+inacabada» pertenecen a versiones anteriores: por ejemplo,
+`../revision_m400_20261014/README.md`. Las correcciones posteriores están
+explicadas en `../revision_distribucion_20261015/Notas_cierre_Distributionzero.md`
+y en la prueba local actual.
+
+La prueba de `finitezeros` ya distingue 0<t<=1/2 de t>1/2 y restringe el
+conductor a 3<=m<=400000. No debe reabrirse el diagnóstico antiguo de una
+transferencia informal desde zeta sin leer esa versión.
+
+### Resultados asistidos por verificación numérica
+
+El manuscrito afirma la cota incondicional uniforme
+
+> Lambda_L <= 953/3200 = 0.2978125 para los 242 caracteres reales primitivos
+> de conductor entre 3 y 400, con cotas individuales más fuertes.
+
+Es un resultado presentado con demostración asistida por intervalos. Su
+validación requiere tanto las entradas analíticas como la corrección y
+cobertura de los verificadores; no basta con leer los valores de una tabla.
+
+La comprobación exacta nueva de [observations.json](audit/research_status_20261022/observations.json)
+confirma:
+
+- 484 filas, 242 caracteres y 222 conductores; la enumeración independiente
+  de discriminantes fundamentales coincide.
+- 242 filas D=1 con verificaciones declaradas y 149 filas mejorantes D=3/4;
+  las otras 93 conservan la cota de franja.
+- Los pares D=1 tienen mínimo 1139/5000 y máximo 953/3200.
+- Las 484 filas del apéndice usan los pares de referencia D=1 y tienen los
+  redondeos indicados. Estos pares dan 136 mejoras sobre 9/32.
+  Las 149 mejoras usan también elecciones específicas de D; son comparaciones
+  diferentes, no un desacuerdo entre tablas.
+
+La evidencia intervalar reejecutada que está mejor documentada corresponde
+a dos caracteres:
+
+| Carácter | Cota del par | Evidencia de la reejecución del 19-10 |
+| --- | --- | --- |
+| (m,d)=(4,-4) | 13/50 = 0.26 | `runs/m004_prearxiv_d7a033e6_20261019/combined_certificate.json`, 66 bloques finitos, 256 bits efectivos. |
+| (m,d)=(7,-7) | 28097/100000 = 0.28097 | `runs/m007_prearxiv_d7a033e6_20261019/combined_certificate.json`, 53 bloques finitos, 256 bits efectivos; región (a) heredada por inclusión de una caja padre. |
+
+En ambos casos se recalcularon valores, errores, contornos, celdas temporales,
+lado izquierdo completo, bloques y cola; se reutilizaron las mallas GP, no sus
+valores de función. Estas son ejecuciones anteriores: no se repitieron hoy.
+En esta auditoría se comprobaron las huellas de componentes y entradas de
+los seis resultados integrados guardados, sin desacuerdos. Esos seis registros
+siguen correspondiendo solamente a m=4 y m=7.
+
+### Hipótesis y entradas externas
+
+- D=1 usa la franja crítica clásica. Todo resultado con D<1 asume la franja
+  global correspondiente de H_0; los cálculos no la demuestran. Las referencias
+  recientes citadas para D=3/4 no se validaron independientemente aquí.
+- Platt es una entrada externa de verificación hasta altura finita para H_0,
+  no una prueba global de GRH ni una verificación directa de H_t para t>0.
+- La altura del Platt publicado distingue paridad del **módulo**. La paridad
+  del carácter sigue entrando por separado en Gamma. Fuente local del cotejo:
+  `../revision_paso08b_Platt_publicado/LEEME.txt` y su `audit.json`.
+- Las afirmaciones bibliográficas conservan sus fuentes en
+  `audit/formulas/integral_remainder/review.json` y en el informe pre-arXiv.
+  Falta localizar la página/ecuación exacta en el texto original de Siegel de
+  1943; la normalización fue contrastada antes con otra fuente primaria.
+
+### Heurísticas, conjeturas y experimentos
+
+| Línea | Evidencia existente | Qué no se ha demostrado |
+| --- | --- | --- |
+| Escala t0 ~ C/log X y ejemplo de aumentar la altura | Remark posterior a `Distributionzero` | No da una altura necesaria o suficiente ni un valor efectivo universal de C. |
+| Crecimiento del máximo de abs(C0) con m | `../experimentos_C0_crecimiento/LEEME.md`, `casos_dirigidos/LEEME.md`, scripts WL y JSON | La escala m^(1/4) y la posible cota O_epsilon(m^(1/4+epsilon)) son exploratorias. No se puede sustituir con ellas la mayorante demostrada. |
+| Búsqueda amplia de parámetros hasta conductor 400000 | `../codigosfinales2/README.md`, `02_screen_parameters_all.py`, salidas de cribado | Un cribado flotante no da una cota de Lambda. El propio README registra que el candidato m=399768 falla una desigualdad posterior del lado izquierdo. |
+| Ceros no reales y retroceso hacia colisiones | Copias recuperadas de `/tmp` en `audit/research_status_20261022/exploratory_snapshot/` | No hay un registro persistente del resultado del barrido anterior. Sus fuentes se conservaron, sin reejecutarlas; no hay cota inferior positiva de Lambda ni una búsqueda exhaustiva. |
+
+Para un par muy aislado, d²≈8(t-t_c) puede servir como estimador de colisión;
+los demás ceros aportan términos que no se pueden omitir en un teorema global.
+Un candidato exigiría comprobar H=0 y derivada_x H=0 con error controlado.
+Esta línea queda después de terminar la reproducción del artículo actual.
+
+## Bloqueos y trabajo pendiente
+
+1. **Correspondencia de versiones.** El autor ya identificó una referencia y
+   quedó congelada en el nuevo índice. Falta enlazarla con el conjunto de
+   evidencia y decidir explícitamente cómo mantener el TeX de trabajo anterior.
+   Sus controles de huella históricos no se actualizaron silenciosamente.
+2. **Procedencia histórica parcial.** El índice original conserva filas
+   aprobadas sin manifiesto productor enlazado. Las reevaluaciones frescas de
+   los 256 grupos aportan entradas y fuentes congeladas para la evidencia nueva,
+   pero no reconstruyen qué productor histórico generó cada malla original.
+   Esa distinción sigue limitando cualquier afirmación de reproducción exacta
+   del productor histórico; véanse `audit/cases.json` y `docs/audit-status.md`.
+3. **Paquete portable pendiente.** El ejecutor general reevaluó los 256 grupos
+   hasta `m <= 400`, pero los certificados y entradas completas siguen en el
+   checkout del autor. Falta preparar una distribución autocontenida y probarla
+   desde un entorno limpio. El verificador integrado de referencia continúa
+   cubriendo m4 y m7; las corridas generales usan
+   `scripts/run_m400_reproduction.py`.
+4. **Código de búsqueda general.** La selección antigua de alturas en
+   `src/reference_snapshot/01_select_all_X.py` y `05_plot_diagnostics.py`
+   usa paridad del carácter. Es inocua para las alturas tabuladas con m<=400,
+   pero debe corregirse en una implementación mantenida y comprobarse antes
+   de ampliar el rango. Conservar las fuentes históricas.
+5. **Revisión analítica final.** Cerrar el cotejo de la fuente elegida con los
+   informes de fórmulas, revisar el criterio de primer cruce y su lista de
+   dependencias, y revisar la uniformidad del conteo de sección 8. Esto es una
+   tarea de validación matemática, no una laguna demostrada por los hashes.
+6. **Bibliografía del TeX local anterior.** La entrada `Siegel` de ese TeX
+   conserva fascículo 1 y DOI `10.2307/1969077`. El informe del 19-10 registra
+   la corrección a fascículo 2 y DOI `10.2307/1968761`. Revisar esa corrección
+   al sincronizar una futura copia de trabajo. El adjunto nuevo ya contiene
+   esa corrección; no se modificaron los manuscritos anteriores.
+7. **Git y almacenamiento.** El Git local conserva muchos archivos
+   preparados y sin seguimiento, y carece de un commit HEAD; el índice local no
+   se modificó durante la campaña. Se comprobó que el repositorio remoto privado
+   mantiene la rama `main`; allí se publicaron guías, manifiestos e informes,
+   pero no los directorios completos de corrida ni los certificados. Las notas
+   de `docs/storage-status.md` no sustituyen una prueba de clon limpio que
+   recupere toda la evidencia necesaria.
+
+La verificación real de una función L con M variable sigue pendiente de prueba
+completa. Los controles geométricos ya existen y todos los 255 conjuntos de
+parámetros enlazados por el inventario tienen M constante en sus cajas
+(253 con 3989 y dos con 3988). Por ello, el caso variable es necesario para
+validar esa capacidad general del programa, no una condición adicional que
+deba imponerse retroactivamente a cada fila fija del artículo.
+
+## Comprobaciones ejecutadas el 22-10-2026
+
+Los comandos y códigos de salida están en
+[commands.json](audit/research_status_20261022/commands.json).
+
+| Comprobación | Resultado y alcance |
+| --- | --- |
+| `scripts/check_archive.py` | El inventario principal comprobó 2513 archivos y 484 filas sin errores. El comando completo terminó con código 1 por la huella complementaria del TeX. |
+| `scripts/audit_region_a_integration.py --output <ruta-nueva>` | Pasaron 30 controles de geometría, cobertura y rechazo de un contorno con un cero interior. No ejecuta nuevas regiones de funciones L. |
+| `scripts/audit_stirling_rtn.py --output <ruta-nueva>` | Código 1 en `current_manuscript_unchanged`. No se presenta como auditoría aprobada. |
+| `scripts/audit_integral_remainder.py --output <ruta-nueva>` | Código 1 en `current_manuscript_matches_pointer`. No se presenta como auditoría aprobada. |
+| `audit/research_status_20261022/collect_observations.py` | Aritmética exacta, discriminantes, tabla TeX, manifiestos complementarios y huellas de resultados guardados; informe en `observations.json`. |
+
+La inspección estática del TeX local no encontró referencias sin etiqueta,
+etiquetas duplicadas ni claves bibliográficas ausentes. No se compiló hoy.
+No se reejecutaron AB/C/derivadas con sus salidas predeterminadas porque esos
+scripts sobrescriben informes anteriores. No se repitieron todas las regiones,
+las búsquedas, las figuras ni los experimentos WL. No se hicieron envíos remotos.
+
+## Plan de 14 días: 23 de octubre a 5 de noviembre de 2026
+
+### Objetivo 1 — Congelar una versión matemática y su índice de evidencia
+
+**23–26 de octubre.** Comparar el TeX local, la fuente aprobada del envío y la
+fuente de la última auditoría; registrar qué cambios afectan fórmulas,
+hipótesis, bibliografía o solo prosa. Después de ese cotejo, crear un manifiesto
+de versión nuevo y actualizar explícitamente el puntero vigente. Mantener los
+manifiestos históricos y sus fuentes.
+
+La identificación, congelación y comparación con la revisión del 19-10 ya se
+hicieron el 22-10; quedan la matriz de evidencia y la decisión sobre la copia
+de trabajo local. No se necesita repetir la comparación por el cambio de estilo
+de la bibliografía.
+
+**Terminado cuando:** cada afirmación principal de la versión elegida enlaza
+su prueba y cada fila numérica enlaza configuración, fuentes, dominios y salida;
+hay una lista explícita de los enlaces que aún faltan. No se exige falsear un
+control histórico de «sin cambios» para aceptar una versión nueva.
+
+### Objetivo 2 — Cerrar la revisión del criterio central
+
+**27–30 de octubre.** Revisar `lemmabox` con sus hipótesis exactas, el primer
+tiempo de contacto, ceros múltiples, contribuciones conjugadas y uso de Platt
+en la positividad. Dibujar una dependencia explícita con `Dynz`, `dBru` y
+`lem:positive_imaginary_axis`; comprobar que no se usa un resultado posterior
+cuya prueba dependa del mismo criterio. Registrar por separado las cuestiones
+de uniformidad de `Distributionzero` que aún necesiten una lectura adicional.
+
+**Terminado cuando:** hay una nota corta por paso delicado, con referencia a
+la versión congelada y decisión «justificado», «requiere modificación» o
+«requiere fuente externa». La formalización auxiliar descrita abajo puede
+acompañar esta revisión; no sustituye el criterio entero.
+
+### Objetivo 3 — Ampliar la reproducción con una selección representativa
+
+**31 de octubre–5 de noviembre.** Preparar un flujo por configuración explícita,
+sin salidas globales mutables. Reejecutar una selección inicial: los dos signos
+de conductor 8, un par específico de D para d=365 y el caso d=-395 con M=3988.
+Si el presupuesto de tiempo obliga a reducirla, conservar los intentos y sus
+estados y priorizar d=365 y d=-395. Usar m4/m7 como regresiones solo después
+de un cambio de código que lo justifique. Planificar el resto de caracteres
+con tiempos medidos y un índice de cobertura; no declarar la tabla completa
+reproducida al acabar la selección.
+
+**Terminado cuando:** la selección elegida tiene fuentes e inputs congelados,
+precisión efectiva, todas las regiones o fallo explícito, y un informe portable.
+El flujo se ensaya desde un directorio limpio sin depender de rutas originales.
+
+## Una prueba para revisar y un primer resultado Lean
+
+La prueba prioritaria es **el lema `lemmabox`**: convierte las estimaciones
+numéricas en una cota para Lambda. La fuente es el bloque de ese lema en el
+TeX vigente; los informes de región (a) solo comprueban sus hipótesis numéricas.
+
+En la auditoría inicial no existía un proyecto Lean. Tras la petición posterior
+del autor se creó en `formalization/lean/` y se compiló el primer resultado:
+la identidad e inequación
+algebraica que controla un par de ceros conjugados en esa prueba. Para reales
+a,Y,v, con a distinto de cero e Y>0:
+
+```text
+(Y-v)/(a²+(Y-v)²) + (Y+v)/(a²+(Y+v)²)
+  = 2Y(a²+Y²-v²) / ((a²+(Y-v)²)(a²+(Y+v)²)).
+```
+
+Si además v²<=a²+Y², la expresión es no negativa. La versión Lean conserva
+la hipótesis estricta de cuadrados usada en el manuscrito y escribe a=x-xk,
+v=yk. Las hipótesis garantizan denominadores positivos. La prueba usa
+`field_simp`, `ring` y reglas de orden; no presupone el criterio completo.
+La correspondencia exacta y los límites de lo verificado están en
+`formalization/lean/README.md`. La variante con desigualdad débil de cuadrados
+no se añadió como un segundo resultado.
+
+## Automatizaciones útiles
+
+- Añadir rutas de salida nuevas y rechazo de sobrescritura a los auditores
+  AB/C/derivadas; preservar sus informes existentes.
+- Generar una matriz por `(m,d,D)` con versión de prueba, configuración,
+  productor, dependencias de inclusión y resultados (a)/(b)/(c).
+- Separar estados `screened`, `interval_passed`, `coverage_checked`,
+  `inconclusive` y `failed`; no usar un solo booleano para todo.
+- Mantener un planificador secuencial con límites, tiempos y reanudación
+  explícita por etapas para la reproducción restante.
+- Regenerar tablas y figuras desde una selección congelada y comprobar sus
+  parámetros. Guardar las gráficas diagnósticas como tales.
+- Detectar referencias a rutas absolutas y archivos externos antes de probar
+  el paquete limpio. Registrar versiones reales de Python, Flint y PARI/GP.
+
+## Primera tarea recomendada
+
+**Enlazar la versión de referencia ya congelada con la matriz de evidencia y
+revisar las dependencias del lema `lemmabox`.** La identificación del texto y la
+comparación de sus bloques matemáticos ya se completaron con el nuevo adjunto.
+Los fallos de huella de la copia local anterior se conservan como historia de
+esa copia. Las búsquedas de parámetros y de colisiones siguen después del cierre
+de la investigación existente.
+
+## Continuación 27 de octubre: identidad de Fourier finita de $W^L$ en Lean
+
+Se amplió `formalization/lean/C0/FiniteFourier.lean` para formalizar el paso
+finito de la demostración de la Proposición 4.8. El teorema
+`exponentialKernel_fourier_identity` demuestra, para $m>0$ y cada punto $x$
+que evita los polos de los términos cotangentes,
+\[
+ \frac{(e^{4\pi i x}-1)W^L(x)}{2\pi i}
+ =\frac1{2m}\sum_{r=0}^{4m}\beta_r e^{\pi i r x/m}\mathcal G_m(r).
+\]
+La prueba usa la periodicidad de $z_k^{4m}$, la identidad exponencial de la
+cotangente, el polinomio con medios pesos en los extremos, y el intercambio
+de dos sumas finitas. No requiere propiedades aritméticas del carácter para
+esta identidad.
+
+La hipótesis de no polo está explícita como
+`saddleExponential m x k ≠ 1` para todo $1\le k\le2m$. No se afirma la
+identidad en los polos ni se demuestra que un contorno particular los evite.
+La prueba no cubre la deformación de contorno, los residuos ni la integral
+gaussiana que producen $\mathcal K_m$; por tanto, no formaliza la Proposición
+4.8 completa. Tampoco se implementaron aún las identidades de periodicidad y
+paridad de $\mathcal G_m$ que aparecen después en esa subsección.
+
+La compilación directa `lake env lean C0/FiniteFourier.lean` terminó sin
+errores ni advertencias. Los informes `#print axioms` de los resultados nuevos
+incluyen únicamente `propext`, `Classical.choice` y `Quot.sound`; no hay
+`sorry`, `admit` ni axiomas locales. La explicación está en
+`formalization/lean/docs/C0_paso04_fourier_kernel.tex` y la salida, versiones
+y huellas en `formalization/lean/verification/c0_fourier_kernel_20261027/report.md`.
+
+## Continuación 27 de octubre: integral gaussiana orientada en Lean
+
+En `formalization/lean/C0/Prop48Remark42.lean` se añadió la definición de
+`orientedGaussianIntegral` y se probaron `lineDirection_sq`,
+`lineGaussian_eq_real_gaussian`, `lineGaussian_integral` y
+`orientedGaussianIntegral_value`. Para $m>0$, la parametrización
 $x=\delta+e^{i\pi/4}u$, con orientación de $u=+\infty$ a $u=-\infty$,
 reduce la integral a la gaussiana real con parámetro $2\pi/m$ y da
 \[

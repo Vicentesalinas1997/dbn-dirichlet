@@ -1,9 +1,0 @@
-{
-  "date": "2026-11-03",
-  "worklist": "numerical/manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv",
-  "ready": 58,
-  "not_ready": 0,
-  "checks": "parameter/config agreement, exact cap admissibility, required subdivision meshes and nonempty left-edge subdivision records",
-  "interval_computations_run": false,
-  "log": "numerical/validation/m400_preflight_20261103/pending_301_400.log"
-}

@@ -1,0 +1,21 @@
+{
+  "m": 28,
+  "d": 28,
+  "status": "passed",
+  "t0": "49/200",
+  "y0": "11/100",
+  "kind": "reference_comparison_extract",
+  "original_record_sha256": "4ff4ee47ddac346f0846e9fef606b05f7bcdcceab519865aa29280837984c872",
+  "region_a": {
+    "minimum_moving_time_interval_margin_lower": "[0.080949424593518868283 +/- 5.74e-22]"
+  },
+  "region_b_c": {
+    "region_b": {
+      "minimum_bottom_edge_clearance_lower": "[0.00114790751564099816626287372485 +/- 6.77e-33]",
+      "blocks_certified": 76
+    },
+    "region_c": {
+      "claim_c_clearance_lower": "[0.0783059809147090508168124928507898 +/- 5.06e-35]"
+    }
+  }
+}

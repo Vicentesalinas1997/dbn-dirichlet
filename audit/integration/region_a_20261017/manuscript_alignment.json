@@ -1,9 +1,0 @@
-{
-  "current_manuscript": "manuscript/Main_derivatives_interpolation.tex",
-  "before_sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
-  "after_sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
-  "unchanged": true,
-  "new_TeX_revision_needed": false,
-  "reason": "The integrated verifier implements the global spatial bound, cell-local temporal derivatives and endpoint rules already stated in the current manuscript. No pair, table, figure or mathematical assertion was changed.",
-  "section7_contains_operational_code_details_added_by_this_step": false
-}

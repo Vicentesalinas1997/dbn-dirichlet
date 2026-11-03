@@ -1,0 +1,60 @@
+\section{Numerical reproduction through conductor 400}
+\label{app:numerical-reproduction}
+The numerical material accompanies the manuscript supplied on 3 November
+2026, identified by \path{supplements/manuscript-reference.json}.
+The selected campaign consists of 242 reference parameter choices for
+$D=1$ and 14 distinct variants used for $D=3/4$. Each was re-evaluated with
+Arb at 256-bit precision, using stored PARI/GP meshes as subdivisions.
+The 484 appendix rows compare the reference pairs under two initial strips;
+they do not represent 484 separate computations.
+
+The exact parameters, selected certificates and checksums are listed in
+\path{numerics/numerical/manifests/m400_reproduction_worklist_20261103_complete.csv}.
+The source repository contains the scripts and documentation. The numerical
+data archive, approximately 342 MiB compressed, is distributed separately
+with its SHA-256 checksum. Extract it inside \path{numerics/}, as described in
+\path{numerics/numerical/guide/reviewer-bundle-m400.md}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.31\textwidth}p{0.61\textwidth}@{}}
+\toprule Role & Source location\\\midrule
+Reader instructions & \path{numerics/numerical/README.md}\\
+Code map & \path{numerics/numerical/CODE_MAP.md}\\
+Saved-record validation & \path{numerics/scripts/check_paper_numerics.py}\\
+Fresh interval replay & \path{numerics/scripts/replay_frozen_m400.py}\\
+Region (a) and error estimates & \path{numerics/src/verification/}\\
+Regions (b), (c) & \path{numerics/src/reference_snapshot/05_certify_regions_bc.py}\\
+Exact composition & \path{numerics/src/verification/composition.py}\\
+\bottomrule
+\end{tabular}\end{center}
+
+From \path{numerics/}, prepare the pinned Python environment:
+\begin{verbatim}
+python3.12 -m venv .venv
+.venv/bin/pip install -r environment/requirements.txt
+\end{verbatim}
+To check the selected saved records, run:
+\begin{verbatim}
+.venv/bin/python scripts/check_paper_numerics.py
+\end{verbatim}
+This checks exact parameters, stored interval margins and coverage fields,
+and the hashes of certificate components and frozen inputs. It does not
+re-evaluate the functions and does not modify the run directories.
+
+For a fresh interval evaluation from the archived inputs and sources:
+\begin{verbatim}
+.venv/bin/python scripts/replay_frozen_m400.py \
+  --case-id D1_m4_d-4 --output runs/reviewer_m4_01
+\end{verbatim}
+The output directory must be new. Replace the case selection with
+\texttt{--all} to repeat all 256 groups sequentially. The replay requires
+neither the author's historical working directories nor a new mesh search.
+It executes the frozen verifiers and composes new certificates. The cases
+$m=4$, $m=7$ and the $d=-111$ variant were tested in a separate local tree
+without the historical directories; this does not claim an independent-machine
+replication of the full campaign.
+
+The computations use the analytic estimates and the finite-height GRH
+verification cited in the paper. They do not reprove those inputs or the
+global initial-strip hypothesis required for $D=3/4$. The Lean coefficient
+formalization and the interval computations are separate supplements.

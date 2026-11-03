@@ -1,9 +1,0 @@
-{
-  "manuscript": "manuscript/Main_derivatives_interpolation.tex",
-  "before_sha256": "5a786aac07ec1715544f48cf57865d512dfd442cc538db343b14c3d2643e6416",
-  "after_sha256": "38e5d91d731875bc182cbee97c9e70a9df73691ec3b64642d2e2a3bce52549d0",
-  "label": "prop:RtN_decomp",
-  "old": "Let $\\sigma$, $T>0$ be real numbers, and $J$ be a nonnegative integer.",
-  "new": "Let $\\sigma\\in\\mathbb R$, $T>0$, and let $J$ be a nonnegative integer.",
-  "reason": "State sigma in R explicitly, as required by the negative-real-part use in the heat integral. No estimate, constant or parameter changes."
-}

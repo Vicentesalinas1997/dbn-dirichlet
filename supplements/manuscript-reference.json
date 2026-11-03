@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-11-03",
+  "sha256": "0b3b64972059ab400ae0255d4c8db9c203dba3adf408782120b2907aa0aa8d6d",
+  "scope": "Current manuscript supplied by the author; numbering and supplement correspondence refer to this source. The source was not edited.",
+  "results": {
+    "normalization": "Lemma 4.7",
+    "translation": "Remark 4.1",
+    "quotient": "Proposition 4.8",
+    "lateral_jump": "Remark 4.2",
+    "kernel_majorant": "Lemma 4.9",
+    "general_majorant": "Lemma 4.10",
+    "uniform_bound": "Theorem 4.11"
+  }
+}

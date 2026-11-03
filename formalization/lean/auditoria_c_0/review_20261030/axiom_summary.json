@@ -1,9 +1,0 @@
-{
-  "declarations": 244,
-  "axioms": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "status": "passed"
-}

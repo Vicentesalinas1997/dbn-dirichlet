@@ -1,0 +1,64 @@
+\section{Lean formalization of the leading coefficient}
+\label{app:lean-c0}
+The supplementary Lean files formalize the normalization of the leading
+coefficient $C_0^{(m)}$, its finite-sum formula, continuation within an open fixed
+branch, translation and lateral jump, and the uniform bound
+$|C_0^{(m)}|<3.33\sqrt m$ for $3\le m\le400000$.
+The package is in \path{lean/} of the
+source repository accompanying this supplement.
+Its proof sources and build configuration are identified by
+\path{source-manifest.json}; the accompanying guide gives the reading order
+and the full Lean names of the main statements.
+
+The formalization begins with the identity
+\[
+ \log(1+w)-w+\frac{w^2}{2}=w^3 T(w),\qquad |w|<1,
+\]
+where $T$ is analytic near zero. Substituting $w=2i\tau z$ removes the
+apparent singularity in the saddle exponent and gives $P_0=1$.
+The coefficient integral is then identified with
+$e^{-i\pi/8}\mathcal J_m(\delta)$, including the change of variable and
+orientation. The finite Fourier identity and contour displacement prove
+$(1-\rho)\mathcal J_m=\mathcal R_{m,M}-\rho\mathcal K_m$.
+The resonant value is obtained within a fixed branch; a separate theorem
+computes the jump between adjacent branches. The uniform estimate follows
+from the midpoint-contour majorant, Gaussian convolution and explicit
+logarithmic bounds, with $g_m$ represented by its defining integral.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.32\textwidth}p{0.60\textwidth}@{}}
+\toprule Result & Principal module in \path{C0/}\\\midrule
+Analytic normalization and $P_0=1$ & \path{Lemma47AnalyticExtension.lean}\\
+Quotient, resonance and translation & \path{Proposition48Complete.lean}\\
+One-sided limits and jump & \path{UnitBranchJump.lean}\\
+Original coefficient integral & \path{LeadingCoefficientBridge.lean}\\
+Integral and logarithmic bounds & \path{UniformC0Contour.lean}\\
+The constant $3.33$ and lateral bounds & \path{UniformC0Numerical.lean}\\
+\bottomrule
+\end{tabular}\end{center}
+
+The branch formula assumes $m>0$, $M<\delta<M+1$ and
+$\delta=N+(m-p)/2$, with $m,M,N\in\mathbb N$ and $p\in\mathbb R$.
+Translation is stated for $N=mk$, $k\in\mathbb N$.
+The explicit jump uses integer crossings at least one; the lateral bounds
+include the initial crossing at zero. The statements for the kernel allow
+arbitrary complex Dirichlet characters and hence apply to the real primitive
+characters considered here. These nonnegative branches cover the
+Riemann--Siegel application; the supplement does not assert the full
+extension to negative branch indices or global entireness in a complex
+saddle parameter. The constant $3.33$ is proved by rational estimates on
+six conductor ranges.
+
+The package fixes Lean 4.34.1 and Mathlib revision
+\path{d13f23b723b8a846827a245b89c10fc7d3f11612}.
+From \path{lean/}, run
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean C0/Audit.lean
+\end{verbatim}
+The last command displays the axiomatic dependencies of the main declarations.
+They are confined to \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The formal supplement checks the stated coefficient
+results; it does not include the zero-free-region criterion or the interval
+computations for the tables.

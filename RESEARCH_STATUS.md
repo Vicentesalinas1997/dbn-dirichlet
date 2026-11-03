@@ -1,32 +1,35 @@
 # Estado de investigación — actualizado el 3 de noviembre de 2026
 
-## Continuación: cierre numérico del lote 201–300 — 3 de noviembre
+## Cierre de la reevaluación numérica hasta m = 400 — 3 de noviembre
 
-Se completaron 67/67 grupos: 62 pares de referencia D=1 y cinco variantes
-D=3/4. Ambos verificadores registraron 256 bits efectivos. El control de solo
-lectura pasó 67/67 y comprobó parámetros exactos, caps, márgenes, cobertura
-de los bloques finitos, SHA-256 de certificados y 20 hashes de entradas
-congeladas por grupo. La suma de tiempos de verificación fue 10057.9 s; la
-mediana por grupo, 130.6 s; el máximo RSS muestreado, 157.6 MiB, con muestreo
-cada 0.5 s. Se cubrieron 4083 bloques finitos M.
+Se completaron los 58 grupos finales de 301--400: 55 pares de referencia
+D=1 y tres variantes D=3/4. Cada caso pasó las regiones numéricas con 256 bits
+efectivos. El checker de solo lectura pasó 58/58 y validó parámetros, caps,
+márgenes, bloques finitos, SHA-256 de certificados y 20 hashes de entradas
+congeladas por grupo. El informe con tiempos, márgenes y limitaciones está en
+[numerical/validation/m400_batch_301_400_20261103.md](numerical/validation/m400_batch_301_400_20261103.md).
 
-El acumulado es de 198 reevaluaciones intervalares frescas de 256 grupos:
-187 casos base D=1 y 11 variantes. Quedan 58 grupos: 55 bases y tres
-variantes, todos en 301--400. El nuevo worklist por caso es
-[numerical/manifests/m400_reproduction_worklist_20261103_after_201_300.csv](numerical/manifests/m400_reproduction_worklist_20261103_after_201_300.csv);
-el manifiesto pendiente está en
-[numerical/manifests/m400_pending_batches_after_201_300_20261103/](numerical/manifests/m400_pending_batches_after_201_300_20261103/).
-El [informe](numerical/validation/m400_batch_201_300_20261103.md) y el
-[estado acumulado](numerical/validation/m400_campaign_status_20261103_after_201_300.json)
-registran los resultados. El preflight de 301--400 encontró 58/58 entradas
-listas; no ejecutó Arb.
+El worklist completo registra 256/256 grupos reevaluados frescos: los 242
+pares D=1 y las 14 variantes de parámetros D=3/4. No quedan grupos pendientes.
+La suma de tiempos de 301--400 fue 7362.045 s; la mediana por caso, 123.444 s;
+el máximo RSS muestreado, 153.266 MiB; y se cubrieron 3482 bloques finitos M.
+El [worklist completo](numerical/manifests/m400_reproduction_worklist_20261103_complete.csv)
+y el [estado de campaña](numerical/validation/m400_campaign_status_20261103_complete.json)
+conservan rutas y huellas.
 
-Los certificados completos y las entradas congeladas permanecen en el
-checkout local; no están incluidos en GitHub. Se reutilizaron las mallas
-PARI/GP preservadas como subdivisiones, sin regenerarlas ni repetir la
-búsqueda. Esta campaña no vuelve a verificar Platt, las estimaciones
-analíticas ni la hipótesis global de franja requerida para las conclusiones
-con D=3/4.
+También se comprobó con fracciones exactas la aritmética de las 484 filas de
+la tabla: 136 mejoras de referencia, 149 selecciones para D=3/4 (135 usos de
+los mismos parámetros y 14 variantes), 93 cotas de franja y máximo
+$953/3200$. Los certificados frescos cubren el cap D=3/4 en esos 135 casos de
+reutilización y directamente en las 14 variantes.
+
+Esto cierra la reevaluación intervalar fresca de los grupos numéricos tabulados.
+Se conservaron las mallas PARI/GP como subdivisiones; no se regeneraron ni se
+repitió la búsqueda de parámetros. No se vuelven a verificar Platt, las
+estimaciones analíticas ni la hipótesis global de franja inicial para D=3/4.
+Los certificados completos y las entradas congeladas permanecen en el checkout
+local, no en GitHub. Sigue pendiente preparar y probar desde un checkout limpio
+el paquete de artefactos para revisores. No se modificó el manuscrito.
 
 ## Continuación: cierre numérico del lote 101–200 — 2 de noviembre
 
@@ -641,18 +644,18 @@ Esta línea queda después de terminar la reproducción del artículo actual.
    quedó congelada en el nuevo índice. Falta enlazarla con el conjunto de
    evidencia y decidir explícitamente cómo mantener el TeX de trabajo anterior.
    Sus controles de huella históricos no se actualizaron silenciosamente.
-2. **Procedencia histórica parcial.** El índice original conserva 200 filas
-   aprobadas sin manifiesto productor enlazado, correspondientes a 126 archivos
-   de resultado y 122 caracteres: `audit/step01_warnings.json`,
-   `audit/cases.json`, `docs/audit-status.md`. Las reejecuciones nuevas de dos
-   caracteres aportan sus propios productores, pero no actualizan ni cierran
-   automáticamente todo ese índice histórico. Recalcular el conjunto pendiente
-   con las sustituciones admitidas es una tarea concreta.
-3. **Reproducción portable incompleta.** El flujo conjunto acepta m4 y m7;
-   (b),(c) aún usan fuente conservada. Faltan casos representativos adicionales,
-   una interfaz por configuración arbitraria y una prueba desde un entorno
-   limpio con todos los archivos necesarios. Véanse
-   `docs/integrated-verifier-es.md` y `docs/repository-roadmap.md`.
+2. **Procedencia histórica parcial.** El índice original conserva filas
+   aprobadas sin manifiesto productor enlazado. Las reevaluaciones frescas de
+   los 256 grupos aportan entradas y fuentes congeladas para la evidencia nueva,
+   pero no reconstruyen qué productor histórico generó cada malla original.
+   Esa distinción sigue limitando cualquier afirmación de reproducción exacta
+   del productor histórico; véanse `audit/cases.json` y `docs/audit-status.md`.
+3. **Paquete portable pendiente.** El ejecutor general reevaluó los 256 grupos
+   hasta `m <= 400`, pero los certificados y entradas completas siguen en el
+   checkout del autor. Falta preparar una distribución autocontenida y probarla
+   desde un entorno limpio. El verificador integrado de referencia continúa
+   cubriendo m4 y m7; las corridas generales usan
+   `scripts/run_m400_reproduction.py`.
 4. **Código de búsqueda general.** La selección antigua de alturas en
    `src/reference_snapshot/01_select_all_X.py` y `05_plot_diagnostics.py`
    usa paridad del carácter. Es inocua para las alturas tabuladas con m<=400,
@@ -667,11 +670,13 @@ Esta línea queda después de terminar la reproducción del artículo actual.
    la corrección a fascículo 2 y DOI `10.2307/1968761`. Revisar esa corrección
    al sincronizar una futura copia de trabajo. El adjunto nuevo ya contiene
    esa corrección; no se modificaron los manuscritos anteriores.
-7. **Git y almacenamiento.** El Git local tiene muchos archivos preparados y
-   sin seguimiento, pero carece de un commit HEAD. No se cambió su índice.
-   El respaldo remoto no se comprobó. Las afirmaciones de transferencia de
-   `docs/storage-status.md` son registros previos, no una comprobación actual
-   de que un clon contenga toda la evidencia.
+7. **Git y almacenamiento.** El Git local conserva muchos archivos
+   preparados y sin seguimiento, y carece de un commit HEAD; el índice local no
+   se modificó durante la campaña. Se comprobó que el repositorio remoto privado
+   mantiene la rama `main`; allí se publicaron guías, manifiestos e informes,
+   pero no los directorios completos de corrida ni los certificados. Las notas
+   de `docs/storage-status.md` no sustituyen una prueba de clon limpio que
+   recupere toda la evidencia necesaria.
 
 La verificación real de una función L con M variable sigue pendiente de prueba
 completa. Los controles geométricos ya existen y todos los 255 conjuntos de

@@ -79,42 +79,35 @@ repetir las evaluaciones, desde la raíz del repositorio ejecuta
 `.venv/bin/python scripts/check_m040_numeric_pilot.py`. El alcance de este
 control de solo lectura está descrito en [`code-map.md`](code-map.md).
 
-## Etapa 3. Tabla completa `3 <= m <= 400`
+## Etapa 3. Tabla completa `3 <= m <= 400` — completada
 
-El detalle actualizado está en [closure-m400.md](closure-m400.md) y en el
-[inventario de 2 de noviembre](../manifests/m400_inventory_20261102/summary.json).
-Hay 242 bases y 14 variantes, no solo 13: `d=-111` mejora un par que ya estaba
-bajo la cota de franja. De los 256 grupos, 26 están reevaluados y 230 quedan
-pendientes; el ejecutor general todavía debe prepararse.
+La reevaluación intervalar fresca cubrió los 256 grupos: 242 pares de
+referencia y 14 variantes de parámetros para D=3/4. No hay grupos pendientes.
+El [worklist final](../manifests/m400_reproduction_worklist_20261103_complete.csv),
+el [informe final](../validation/m400_batch_301_400_20261103.md) y el
+[estado de campaña](../validation/m400_campaign_status_20261103_complete.json)
+registran las rutas, hashes, parámetros, márgenes y límites de la comprobación.
 
-El índice tiene 484 filas de comparación para 242 caracteres, no 484
-ejecuciones necesarias. Verificar la fila base de `D = 1` por carácter;
-después obtener los casos de `D = 3/4` por inclusión cuando
-`q < 9/16`, y registrar la cota de franja cuando esta sea más fuerte. El
-resumen del manuscrito contiene 13 mejoras adicionales de `D = 3/4` que no se
-obtienen restringiendo el par de referencia de `D = 1`. A ellas se suma la
-variante `d=-111`, cuya referencia ya mejora la franja: los 14 grupos
-distintos requieren su propia revisión de procedencia y verificación.
+El índice de 484 filas no representa 484 ejecuciones. Las 136 cotas de
+referencia que mejoran 9/32, las 149 selecciones D=3/4 y el máximo
+953/3200 se cotejaron mediante aritmética exacta. Las 149 selecciones se
+componen de 135 pares con los mismos parámetros, 14 variantes distintas y 93
+casos que conservan la cota de franja. Los certificados frescos documentan el
+cap D=3/4 en las 135 inclusiones y las 14 variantes.
 
-No confundir esta tabla con Platt: el artículo reporta cotas para `m <= 400`,
-mientras la verificación de Platt se usa como dato externo en un rango de
-conductores mucho mayor. Mantener diferenciadas las filas de referencia
-`D = 1`, las inclusiones válidas y los pares específicos de `D = 3/4`.
+La reevaluación usó mallas PARI/GP ya conservadas como subdivisiones, y no
+regeneró mallas ni repitió la búsqueda de parámetros. Tampoco verifica de nuevo
+Platt, las estimaciones analíticas ni la hipótesis global de franja inicial.
 
-El informe de cierre debe incluir una fila de estado por caso, su fuente de
-entrada, código y resultado, más una lista explícita de filas excluidas o no
-reproducidas y el motivo. No borrar intentos fallidos: guardarlos fuera del
-paquete curado de revisión, junto con el historial local.
+## Etapa 4. Paquete de revisión para GitHub — pendiente
 
-## Etapa 4. Paquete de revisión para GitHub
-
-Preparar un paquete de reproducción nuevo y acotado que contenga solo el código
-necesario, el entorno fijado, los manifiestos, instrucciones y resultados
-finales elegidos para respaldar el artículo. Mantener el archivo histórico
-local aparte. Antes de publicar, comparar con el remoto actual, preparar una
-lista explícita de altas y bajas y pedir autorización para el cambio remoto.
-No reemplazar ni limpiar el remoto desde este checkout, que no tiene un `HEAD`
-usable y conserva un índice con muchos cambios preexistentes.
+La campaña publicó el worklist, las guías y los informes, pero los certificados
+completos y las entradas congeladas siguen en el checkout del autor. El paso
+pendiente es preparar un paquete autocontenido que incluya el código necesario,
+el entorno fijado, los manifiestos, los certificados y las instrucciones; luego
+probarlo desde un checkout limpio. Los resultados de ejecución y el historial
+se conservan. No se limpiará el remoto ni se borrarán archivos históricos para
+armar ese paquete.
 
 ## Extensión posterior
 

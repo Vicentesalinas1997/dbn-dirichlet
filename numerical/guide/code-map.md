@@ -13,6 +13,8 @@ no romper las rutas de procedencia.
 | [`scripts/run_m040_numeric_pilot.py`](../../scripts/run_m040_numeric_pilot.py) | Python | Reevaluación intervalar fresca para los casos `m <= 40`: congela los insumos exactos, reutiliza las mallas como subdivisiones y ejecuta en serie las regiones (a), (b) y (c). No reproduce el productor PARI/GP histórico. |
 | [`scripts/check_m040_numeric_pilot.py`](../../scripts/check_m040_numeric_pilot.py) | Python | Auditoría de solo lectura de las salidas `m <= 40`: estados, huellas, parámetros exactos, rutas de los caps y solapamiento de los intervalos guardados. No recalcula las funciones. |
 | [`scripts/inventory_m400_reproduction.py`](../../scripts/inventory_m400_reproduction.py) | Python, biblioteca estándar | Inventario de los 242 casos base y 14 variantes: aritmética racional, enumeración de discriminantes y presencia de entradas. Escribe en un directorio nuevo y no ejecuta verificadores. |
+| [`scripts/run_m400_reproduction.py`](../../scripts/run_m400_reproduction.py) | Python | Ejecuta grupos de un manifiesto general en carpetas nuevas, congela entradas y código, comprueba la composición exacta y muestrea el RSS de cada proceso. Por seguridad, las listas de más de ocho filas requieren `--all-selected`. |
+| [`scripts/check_m400_reproduction.py`](../../scripts/check_m400_reproduction.py) | Python + Arb | Control de solo lectura de los certificados de una corrida general: parámetros, dominios, márgenes, bloques consecutivos, precisión y huellas. No vuelve a calcular las regiones. |
 | [`scripts/certify_region_a.py`](../../scripts/certify_region_a.py) | Python | Ejecuta el verificador mantenido para la región (a), incluido el lado izquierdo cuando se solicita. |
 | [`scripts/prepare_gp_run.py`](../../scripts/prepare_gp_run.py) | Python | Prepara en una carpeta nueva una copia de trabajo de la malla PARI/GP para una configuración. No certifica las regiones. |
 | [`scripts/reproduce_case.py`](../../scripts/reproduce_case.py) | Python | Punto de entrada para reejecuciones individuales históricas documentadas. Revisa su ayuda y el informe del caso antes de usarlo. |
@@ -121,3 +123,39 @@ verificaciones, usa:
 Este control lee también los certificados históricos usados en la comparación.
 Comprueba su identidad y los intervalos de margen; no resuelve la procedencia
 de los programas que generaron originalmente todas las mallas.
+
+## Revisar la reevaluación hasta `m <= 400`
+
+La campaña está completa. El estado por grupo y las rutas de certificado están
+en [`m400_reproduction_worklist_20261103_complete.csv`](../manifests/m400_reproduction_worklist_20261103_complete.csv);
+el resumen de 301--400 está en
+[`m400_batch_301_400_20261103.md`](../validation/m400_batch_301_400_20261103.md).
+Los manifiestos `pending_*` que aparecen en reportes fechados son instantáneas
+históricas, no una cola activa.
+
+Para comprobar los registros guardados del último lote sin repetir Arb:
+
+```sh
+.venv/bin/python scripts/check_m400_reproduction.py \
+  runs/m400_closure_pilot_20261103_batch_301_400
+```
+
+El control lee certificados y hashes, valida los parámetros y el cap objetivo,
+los márgenes intervalares y la cobertura de los bloques finitos. No vuelve a
+calcular los intervalos. Para una reevaluación nueva de un caso, el ejecutor
+`run_m400_reproduction.py` acepta el worklist completo y un `--case-id`; debe
+usarse un `--run-tag` nuevo para conservar la corrida existente.
+
+Para repetir los ocho grupos representativos con las entradas conservadas:
+
+```sh
+.venv/bin/python scripts/run_m400_reproduction.py \
+  --worklist numerical/manifests/m400_pilot_8_20261102.csv \
+  --run-tag reviewer_pilot8 --all-selected
+.venv/bin/python scripts/check_m400_reproduction.py \
+  runs/m400_closure_reviewer_pilot8
+```
+
+Cada corrida preserva las mallas como subdivisiones, no como valores
+certificados. El muestreo RSS es aproximado (un sondeo cada 0.5 segundos) y no
+forma parte del argumento de validez intervalar.

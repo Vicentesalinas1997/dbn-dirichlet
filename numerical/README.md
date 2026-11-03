@@ -7,18 +7,27 @@ hasta la tabla de conductores `m <= 400`.
 
 ## Alcance actual
 
-El [plan de cierre hasta 400](guide/closure-m400.md) organiza 242 casos base
-D=1 y 14 variantes de parámetros D=3/4: 256 grupos en total. Tras completar
-el lote 201--300, pasaron 198 reevaluaciones intervalares frescas (187 casos
-base y 11 variantes); quedan 58 grupos (55 casos base y tres variantes), todos
-en 301--400. El [informe del último lote](validation/m400_batch_201_300_20261103.md)
-y el [estado acumulado](validation/m400_campaign_status_20261103_after_201_300.json)
-señalan resultados y límites. El [worklist actual](manifests/m400_reproduction_worklist_20261103_after_201_300.csv)
-registra el estado por grupo y el [manifiesto pendiente](manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv)
-contiene los 58 casos restantes. El preflight dio 58/58 READY; comprobó
-entradas, sin ejecutar Arb. Los manifiestos y reportes previos se conservan
-como instantáneas. Los certificados y entradas congeladas siguen en el
-checkout del autor y se empaquetarán para distribución al cerrar la campaña.
+La reevaluación intervalar fresca de los 256 grupos hasta `m <= 400` está
+completa: 242 pares de referencia `D=1` y 14 variantes con parámetros propios
+para `D=3/4`; no quedan grupos pendientes. El [informe del lote final](validation/m400_batch_301_400_20261103.md),
+el [estado completo](validation/m400_campaign_status_20261103_complete.json)
+y el [worklist final](manifests/m400_reproduction_worklist_20261103_complete.csv)
+registran el resultado. Los lotes históricos y sus manifiestos se conservan
+como instantáneas.
+
+El checker de los registros finales se ejecuta desde la raíz con:
+
+```sh
+.venv/bin/python scripts/check_m400_reproduction.py \
+  runs/m400_closure_pilot_20261103_batch_301_400
+```
+
+Ese control pasó 58/58 en el lote final. Lee certificados guardados y valida
+parámetros, caps, márgenes, cobertura de bloques, hashes y precisión; no vuelve
+a correr Arb. La comprobación exacta de la tabla confirmó las 484 filas y los
+conteos 136, 149, 135, 14 y 93. Los certificados completos y las entradas
+congeladas siguen en el checkout del autor; el paquete limpio para revisores
+queda como paso de distribución, no como cálculo pendiente.
 
 El artículo reporta resultados para 242 caracteres reales primitivos, con
 484 filas de comparación entre D=3/4 y D=1, y 222 conductores. El índice de

@@ -1,29 +1,26 @@
 # Manifiestos de casos
 
 El inventario [m400_inventory_20261102/](m400_inventory_20261102/) registra
-los 242 casos base D=1 y las 14 variantes con parámetros diferentes. Se
-genera mediante scripts/inventory_m400_reproduction.py y solo comprueba
-aritmética exacta y presencia local de archivos; no ejecuta Arb. El caso
-d=-111 explica por qué hay 14 variantes aunque el manuscrito hable de 13
-mejoras adicionales sobre la franja.
+los 242 casos base D=1 y las 14 variantes con parámetros diferentes. Fue
+generado por `scripts/inventory_m400_reproduction.py` con aritmética exacta y
+presencia de archivos; no ejecuta Arb. El caso `d=-111` explica por qué hay
+14 variantes aunque el manuscrito hable de 13 mejoras adicionales sobre la
+franja.
 
-El [worklist actual tras 201--300](m400_reproduction_worklist_20261103_after_201_300.csv)
-contiene los 256 grupos: 198 reevaluados frescos y 58 pendientes. Los
-55 casos base y tres variantes pendientes se conservan en
-[m400_pending_batches_after_201_300_20261103/](m400_pending_batches_after_201_300_20261103/).
-El [informe del lote](../validation/m400_batch_201_300_20261103.md) y el
-[estado acumulado](../validation/m400_campaign_status_20261103_after_201_300.json)
-registran el resultado. El preflight de los 58 pendientes dio READY; solo
-comprobó las entradas, no ejecutó verificadores intervalares.
+El [worklist completo](m400_reproduction_worklist_20261103_complete.csv)
+contiene los 256 grupos, todos con una reevaluación fresca y una ruta/hash de
+certificado. La campaña no tiene casos pendientes. El [informe final](../validation/m400_batch_301_400_20261103.md)
+y el [estado de campaña](../validation/m400_campaign_status_20261103_complete.json)
+resumen las 58 últimas corridas. El manifiesto
+[m400_pending_batches_after_201_300_20261103/](m400_pending_batches_after_201_300_20261103/)
+se conserva como instantánea anterior a ese lote; ya no representa pendientes
+actuales.
 
-El worklist de 131 grupos reevaluados tras 101--200 y sus dos listas
-pendientes están en
-[m400_reproduction_worklist_20261102_after_101_200.csv](m400_reproduction_worklist_20261102_after_101_200.csv)
-y [m400_pending_batches_after_101_200_20261102/](m400_pending_batches_after_101_200_20261102/).
-Las instantáneas anteriores también se conservan, incluida la del estado
-previo a los lotes 41--100 y el worklist inicial de 256 grupos. Los
-certificados completos de 201--300 permanecen en el checkout local y todavía
-no se han publicado como paquete.
+Las reevaluaciones usaron las mallas PARI/GP existentes solo como datos de
+subdivisión. No repitieron la búsqueda de parámetros ni regeneraron mallas.
+Los certificados y entradas completos permanecen en el checkout local y no se
+incluyen en este índice publicado; preparar un paquete autocontenido para
+revisores sigue pendiente.
 
 `pilot_m040.csv` es una extracción por conductor del índice
 [`audit/cases.csv`](../../audit/cases.csv). Conserva sus columnas, valores,

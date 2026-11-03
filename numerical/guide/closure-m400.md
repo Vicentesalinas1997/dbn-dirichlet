@@ -4,30 +4,36 @@ Actualizado el 3 de noviembre de 2026. Alcance: los resultados del artículo
 para caracteres reales primitivos con `3 <= m <= 400`, donde `m = |d|`
 y `d` es un discriminante fundamental. No amplía las cotas del artículo.
 
-## Estado de campaña tras completar 201--300
+## Estado de campaña: reevaluación hasta 400 completada
 
-Los 67 grupos de 201--300 pasaron las regiones numéricas: 62 pares de
-referencia D=1 y cinco variantes D=3/4. Se usaron 256 bits efectivos. El
-control de solo lectura pasó 67/67 y comprobó parámetros, caps, márgenes,
-cobertura de bloques finitos, hashes de certificados y 20 hashes de entradas
-por grupo. Las etapas sumaron 10057.9 segundos; la mediana fue 130.6 segundos
-por grupo. El máximo RSS muestreado fue 157.6 MiB, con muestras cada 0.5 s.
-Se verificaron 4083 bloques finitos M.
+Los 256 grupos numéricos retenidos pasaron una reevaluación intervalar fresca:
+242 pares de referencia D=1 y 14 variantes con parámetros diferentes para
+D=3/4. No hay grupos pendientes. El [worklist final](../manifests/m400_reproduction_worklist_20261103_complete.csv)
+enlaza cada certificado y su SHA-256; el [estado de campaña](../validation/m400_campaign_status_20261103_complete.json)
+resume las etapas.
 
-En total hay 198 reevaluaciones frescas de 256 grupos: 187 bases D=1 y 11
-variantes. Quedan 58: 55 bases y tres variantes, todas en 301--400. El
-[informe](../validation/m400_batch_201_300_20261103.md), el
-[resumen de campaña](../validation/m400_campaign_status_20261103_after_201_300.json)
-y el [worklist](../manifests/m400_reproduction_worklist_20261103_after_201_300.csv)
-registran el estado. El manifiesto pendiente está en
-[301--400](../manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv).
-Su preflight encontró 58/58 casos listos y no ejecutó Arb. Los certificados
-completos y las entradas congeladas permanecen locales, no en GitHub.
+El último lote, 301--400, incluyó 55 grupos D=1 y tres variantes D=3/4.
+Los 58 pasaron a 256 bits. El checker de solo lectura validó 58/58; el tiempo
+de las etapas fue 7362.045 s, la mediana 123.444 s por grupo, el máximo RSS
+muestreado 153.266 MiB y la cobertura 3482 bloques finitos M. El informe
+[del lote final](../validation/m400_batch_301_400_20261103.md) contiene los
+márgenes mínimos y explica exactamente qué comprueba el checker.
 
-Las reevaluaciones usaron las mallas PARI/GP preservadas únicamente como
-subdivisiones; no regeneraron mallas ni repitieron la búsqueda de parámetros.
-Tampoco verifican de nuevo Platt, las estimaciones analíticas ni la hipótesis
-global de franja inicial requerida para D=3/4.
+Las 484 filas de comparación de la tabla también se revisaron con aritmética
+racional: 136 pares de referencia mejoran 9/32; la selección D=3/4 contiene
+149 mejoras, desglosadas en 135 pares con los mismos parámetros, 14 variantes
+y 93 casos que conservan la cota de franja. El máximo de referencia es
+953/3200. La comprobación confirmó los caps D=3/4 en las 135 reutilizaciones
+y en las 14 variantes.
+
+Las ejecuciones reutilizaron las mallas PARI/GP como subdivisiones y no
+repitieron ni su generación ni la búsqueda de parámetros. Tampoco verifican de
+nuevo Platt, las estimaciones analíticas del manuscrito ni la hipótesis global
+de franja inicial que se requiere para las conclusiones con D=3/4.
+
+La reevaluación numérica está cerrada; el paquete distribuible para revisores
+no. Los certificados, las entradas y fuentes congeladas están en el checkout
+del autor y aún falta comprobar el paquete desde un checkout limpio.
 
 ## Inventario y estado de partida antes del lote 41--100
 
@@ -151,53 +157,38 @@ conteos de bloques; la memoria no se midió en esta primera corrida. El
 ejecutor actual añade muestreo de memoria para los siguientes lotes. Estos
 tiempos no bastan para prometer la duración de toda la cola.
 
-### 3. Completar el último lote sin repetir lo ya aceptado
+### 3. Reevaluar el lote final — completado
 
-Los lotes 41--100, 101--200 y 201--300 están completos. Queda un lote:
+Los 58 grupos de 301--400 pasaron: 55 pares de referencia D=1 y tres variantes
+D=3/4. El preflight comprobó las entradas antes de correr, y luego se ejecutaron
+los verificadores Arb en serie, con un run-tag nuevo. El checker posterior
+pasó 58/58. El informe y los certificados locales están en
+[`validation/m400_batch_301_400_20261103.md`](../validation/m400_batch_301_400_20261103.md)
+y `runs/m400_closure_pilot_20261103_batch_301_400/`.
 
-| Conductores | Bases D=1 pendientes | Variantes pendientes | Total pendiente |
-| --- | ---: | ---: | ---: |
-| 301--400 | 55 | 3 | 58 |
+### 4. Comparaciones de D=3/4 — comprobación aritmética completada
 
-El preflight del 3 de noviembre encontró 58/58 entradas listas; no corrió los
-verificadores. Ejecutar esos grupos en serie con un run-tag nuevo, conservar
-cada certificado y revisar el lote con el checker de solo lectura. Los intentos
-fallidos o superados se conservan; no se convierten en éxitos ni se borran.
-### 4. Cerrar las dos comparaciones de D=3/4
+La tabla de 484 filas se revisó con aritmética exacta. Las 136 referencias que
+mejoran 9/32 y las 149 selecciones D=3/4 se desglosan como 135 pares con los
+mismos parámetros, 14 variantes y 93 cotas de franja. Se comprobó `q < 9/16`
+y el cap `3/4` en los certificados frescos para los 135 casos de reutilización;
+las 14 variantes tienen sus certificados directos con ese cap. El resultado
+está en [`validation/m400_batch_301_400_20261103.md`](../validation/m400_batch_301_400_20261103.md)
+y en [`validation/m400_campaign_status_20261103_complete.json`](../validation/m400_campaign_status_20261103_complete.json).
 
-Para el apéndice que repite los pares D=1, comprobar las 136 restricciones
-admisibles y registrar que en los otros 106 casos la cota de franja es más
-fuerte que ese par de referencia. Para la selección específica, enlazar las
-135 reutilizaciones, las 14 variantes y las 93 cotas de franja.
+## Estado de cierre
 
-Comprobar `q < 9/16` con fracciones exactas es necesario para reutilizar un
-par, pero no sustituye las inclusiones completas de los tres dominios,
-la identidad de X y de los parámetros, ni la composición de certificados.
-El informe debe distinguir estos enlaces de una corrida intervalar nueva.
+La reevaluación fresca de todos los grupos tabulados está completa. El worklist
+final contiene 256/256 grupos aprobados, y el lote final tiene certificados a
+256 bits con parámetros, cobertura, márgenes e inputs enlazados. La aritmética
+exacta de las 484 filas y la descomposición `135 + 14 + 93 = 242` también se
+comprobaron. Esto cierra el cómputo numérico descrito en las tablas.
 
-## Cuándo podremos decir que la reproducción hasta 400 está cerrada
-
-- Los 242 caracteres coinciden con la enumeración de discriminantes
-  fundamentales y tienen su verificación D=1 enlazada y aprobada.
-- Los 14 grupos distintos están reevaluados o enlazados a una nueva
-  verificación de un dominio padre con restricción comprobada.
-- Las regiones, fronteras, truncaciones y colas cubren el dominio afirmado,
-  sin huecos al cambiar M o al unir bloques.
-- Las 484 filas del apéndice se regeneran desde parámetros exactos;
-  se verifican los redondeos y el máximo `953/3200`.
-- El resumen D=3/4 se reconstruye como `135 + 14 + 93 = 242`, con
-  `149 = 136 + 13` mejoras sobre la franja. Se conserva la hipótesis global.
-- Cada certificado identifica entradas, fuentes, entorno, precisión,
-  cobertura y márgenes intervalares decididos. Las discrepancias se resuelven
-  explícitamente, sin exigir igualdad byte a byte de todos los intervalos.
-  El solapamiento con resultados antiguos es un diagnóstico adicional,
-  no el criterio matemático de aceptación de una nueva ejecución.
-- Una copia limpia, fuera del archivo de trabajo, puede ejecutar los
-  comandos documentados sin rutas del ordenador del autor. Se comprueban
-  primero los casos representativos y después toda la campaña.
-
-La reproducción numérica no verifica de nuevo Platt, no demuestra la
-hipótesis D=3/4 y no reemplaza la revisión de las estimaciones analíticas.
+La campaña no vuelve a verificar Platt ni demuestra la hipótesis global de
+franja D=3/4, y la reevaluación no regenera las mallas ni la búsqueda de
+parámetros. Para dejar un paquete reproducible a disposición del revisor falta
+preparar una copia autocontenida, identificar el entorno y ejecutar los
+comandos documentados desde un checkout limpio.
 
 ## Paquete final para el revisor
 
@@ -220,12 +211,8 @@ en parámetros, cobertura, desigualdades o afirmaciones justificaría corregir
 su texto o tablas. Una nota de disponibilidad de código podrá apuntar al
 paquete que finalmente se compruebe.
 
-## Primer paso recomendado
+## Próximo paso recomendado
 
-Ejecutar en serie los 58 grupos de 301--400 con el manifiesto inmutable
-numerical/manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv,
-y después ejecutar el checker de solo lectura sobre la carpeta nueva. Ese
-lote es lo único que falta para completar la reevaluación intervalar fresca de
-los 256 grupos. El cierre todavía requiere revisar la aritmética de tablas,
-las inclusiones D=3/4 y preparar una copia distribuible de los certificados,
-entradas y comandos desde un checkout limpio.
+Preparar el paquete autocontenido de certificados, entradas y código congelado
+y comprobarlo desde un checkout limpio. El lote numérico 301--400 ya no está
+pendiente y sus corridas no deben repetirse para cerrar la campaña.

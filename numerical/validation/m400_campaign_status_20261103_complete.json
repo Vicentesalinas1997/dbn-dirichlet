@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-03",
+  "scope": "fresh interval reevaluation of retained parameter groups supporting the numerical results for primitive real characters with 3 <= m <= 400",
+  "inventory": {
+    "D1_base_groups": 242,
+    "D34_variant_groups": 14,
+    "total_parameter_groups": 256
+  },
+  "fresh_reevaluations": {
+    "through_m40": 26,
+    "m400_pilot8": 8,
+    "m41_100": 34,
+    "m101_200": 63,
+    "m201_300": 67,
+    "m301_400": 58,
+    "total": 256,
+    "D1_base_groups": 242,
+    "D34_variant_groups": 14
+  },
+  "pending": {
+    "total": 0,
+    "D1_base_groups": 0,
+    "D34_variant_groups": 0,
+    "batches": []
+  },
+  "m41_100": {
+    "unique_groups": 34,
+    "passed_numerical_regions": 34,
+    "failed": 0,
+    "effective_precision_bits": 256,
+    "runner_results": [
+      {
+        "run_root": "runs/m400_closure_pilot_20261102_batch_41_100",
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "run_root": "runs/m400_closure_pilot_20261102_resume_41_100",
+        "passed": 22,
+        "failed": 0
+      }
+    ],
+    "read_only_checks": {
+      "resumed_22": "PASS: 22/22, certificate parameters, caps, margins, finite-block coverage, effective precision 256 bits, and 20 input hashes per group.",
+      "first_run_12": "The checker printed PASS for all 12 completed groups but exited nonzero after encountering the interrupted m61 group in the original run root. That m61 attempt is not counted as passed; its fresh rerun is one of the 22 separately checked groups."
+    },
+    "verification_stage_seconds_sum": 4359.606,
+    "per_group_seconds_median": 127.245,
+    "run_roots": [
+      "runs/m400_closure_pilot_20261102_batch_41_100",
+      "runs/m400_closure_pilot_20261102_resume_41_100"
+    ],
+    "preserved_interrupted_attempt": "runs/m400_closure_pilot_20261102_batch_41_100/D1_m61_d61"
+  },
+  "checks_already_done": {
+    "m400_pilot8": "8/8 fresh Arb reevaluations at 256 bits; saved-record check passed.",
+    "through_m40": "26 saved/fresh runs passed the previously recorded check.",
+    "m301_400": "58/58 fresh interval reevaluations at 256 bits; read-only checker passed all saved records and 20 input hashes per group.",
+    "D34_table_arithmetic": "Exact rational consistency check passed for all 484 rows; counts 136 reference improvements and 149 cap-specific selections (135 same-parameter caps, 14 variants, 93 strip fallbacks)."
+  },
+  "limitations": [
+    "Fresh runs reevaluated the interval regions using preserved PARI/GP meshes only as subdivision inputs; mesh generation and parameter search were not rerun.",
+    "The read-only checker validates saved records and hashes; it is not a second interval computation.",
+    "These computations do not reverify Platt, the analytic estimates, or the global initial-strip hypothesis required for conclusions with D=3/4.",
+    "Peak RSS was sampled by the runner every 0.5 seconds; the reported maximum is sampled, not necessarily the exact process peak.",
+    "Full run folders, frozen inputs, and interval certificates remain in the author checkout and have not been uploaded."
+  ],
+  "worklist": "numerical/manifests/m400_reproduction_worklist_20261103_complete.csv",
+  "pending_manifest_directory": "numerical/manifests/m400_pending_batches_after_201_300_20261103",
+  "distribution_status": {
+    "github_commit_contents": "documentation, manifests, scripts, and result summaries only",
+    "full_run_certificates_uploaded": false,
+    "note": "Full per-case run folders, frozen inputs, and interval certificates remain in the author checkout. A reviewer-ready artifact package from a clean checkout remains to be prepared and checked."
+  },
+  "m101_200": {
+    "unique_groups": 63,
+    "passed_numerical_regions": 63,
+    "failed": 0,
+    "D1_base_groups": 60,
+    "D34_variant_groups": 3,
+    "effective_precision_bits": 256,
+    "read_only_check": "PASS: 63/63; exact parameters, target caps, interval margins, finite-M block coverage, effective precision 256 bits, certificate SHA-256, and 20 frozen-input hashes per group.",
+    "verification_stage_seconds_sum": 7711.626,
+    "per_group_seconds_median": 116.785,
+    "per_group_seconds_min": 77.961,
+    "per_group_seconds_max": 231.353,
+    "sampled_peak_rss_kib_max": 158336,
+    "sampled_peak_rss_mib_max": 154.625,
+    "rss_samples_total": 15260,
+    "finite_M_blocks_total": 3688,
+    "preflight_next_batch": "67/67 READY for 201-300; preflight checked inputs only and did not run Arb.",
+    "run_root": "runs/m400_closure_pilot_20261102_batch_101_200",
+    "summary": "runs/m400_closure_pilot_20261102_batch_101_200/pilot_summary.json",
+    "read_only_record_check": "runs/m400_closure_pilot_20261102_batch_101_200/post_run_check.json",
+    "worklist": "numerical/manifests/m400_reproduction_worklist_20261102_after_101_200.csv",
+    "pending_manifest_directory": "numerical/manifests/m400_pending_batches_after_101_200_20261102"
+  },
+  "m201_300": {
+    "unique_groups": 67,
+    "passed_numerical_regions": 67,
+    "failed": 0,
+    "D1_base_groups": 62,
+    "D34_variant_groups": 5,
+    "effective_precision_bits": 256,
+    "read_only_check": "PASS: 67/67; exact parameters, target caps, interval margins, finite-M block coverage, effective precision 256 bits, certificate SHA-256, and 20 frozen-input hashes per group.",
+    "verification_stage_seconds_sum": 10057.912,
+    "per_group_seconds_median": 130.581,
+    "per_group_seconds_min": 84.086,
+    "per_group_seconds_max": 313.752,
+    "sampled_peak_rss_kib_max": 161360,
+    "sampled_peak_rss_mib_max": 157.578,
+    "rss_samples_total": 19862,
+    "finite_M_blocks_total": 4083,
+    "frozen_input_hashes_total": 1340,
+    "preflight_next_batch": "58/58 READY for 301-400; preflight checked inputs only and did not run Arb.",
+    "run_root": "runs/m400_closure_pilot_20261102_batch_201_300",
+    "summary": "runs/m400_closure_pilot_20261102_batch_201_300/pilot_summary.json",
+    "read_only_record_check": "runs/m400_closure_pilot_20261102_batch_201_300/post_run_check.json",
+    "batch_report": "numerical/validation/m400_batch_201_300_20261103.md",
+    "preflight": "numerical/validation/m400_preflight_20261103/summary.json"
+  },
+  "previous_pending_snapshot": "numerical/manifests/m400_pending_batches_after_201_300_20261103/ (snapshot before the completed final batch; no current pending groups)",
+  "m301_400": {
+    "unique_groups": 58,
+    "passed_numerical_regions": 58,
+    "failed": 0,
+    "D1_base_groups": 55,
+    "D34_variant_groups": 3,
+    "effective_precision_bits": 256,
+    "read_only_check": "PASS 58/58; exact parameters, target caps, interval margins, finite-M block coverage, certificate SHA-256, and 20 frozen-input hashes per group.",
+    "verification_stage_seconds_sum": 7362.045,
+    "per_group_seconds_median": 123.444,
+    "per_group_seconds_min": 81.569,
+    "per_group_seconds_max": 228.963,
+    "sampled_peak_rss_kib_max": 156944,
+    "sampled_peak_rss_mib_max": 153.266,
+    "rss_samples_total": 14550,
+    "finite_M_blocks_total": 3482,
+    "frozen_input_hashes_total": 1160,
+    "minimum_interval_margins": {
+      "region_a": [
+        "0.05214740053660943932393055133",
+        "D1_m312_d-312"
+      ],
+      "region_b_bottom": [
+        "0.00006381558129344709524723793594",
+        "D1_m301_d301"
+      ],
+      "region_c": [
+        "0.02528514085917028993720869778",
+        "D1_m312_d-312"
+      ]
+    },
+    "run_root": "runs/m400_closure_pilot_20261103_batch_301_400",
+    "summary": "runs/m400_closure_pilot_20261103_batch_301_400/pilot_summary.json",
+    "read_only_record_check": "runs/m400_closure_pilot_20261103_batch_301_400/post_run_check.json",
+    "batch_report": "numerical/validation/m400_batch_301_400_20261103.md"
+  },
+  "table_arithmetic_check": {
+    "source": "tables/retained_pairs_D1_D34.csv",
+    "method": "read-only exact rational arithmetic using Python fractions",
+    "result": {
+      "comparison_rows": 484,
+      "characters": 242,
+      "D1_reference_improvements_below_9_32": 136,
+      "D34_selected_improvements_below_9_32": 149,
+      "D34_same_parameter_reuses": 135,
+      "D34_distinct_parameter_groups": 14,
+      "D34_strip_fallbacks": 93,
+      "maximum_D1_pair_bound": "953/3200"
+    },
+    "checks": "Exact lambda=t0+y0^2/2 where parameters are present; U_D matches the selected pair or 9/32 fallback; the 135 same-parameter D=3/4 cases have a D=3/4 cap in the fresh combined certificate, and the 14 distinct variants have target cap 3/4."
+  }
+}

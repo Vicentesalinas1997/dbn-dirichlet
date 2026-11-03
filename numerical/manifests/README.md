@@ -9,19 +9,18 @@ El caso `d=-111` explica por qué hay 14 variantes aunque el manuscrito hable
 correctamente de 13 mejoras adicionales sobre la franja. El plan de cierre
 está en [closure-m400.md](../guide/closure-m400.md).
 
-El [worklist inicial de 256 grupos](m400_reproduction_worklist_20261102.csv)
-se conserva como instantánea anterior al primer piloto generalizado. El
-[worklist actualizado tras 41--100](m400_reproduction_worklist_20261102_after_41_100.csv)
-registra el estado actual, con 68 grupos reevaluados y 188 pendientes. Sus
-tres CSV están en
-[m400_pending_batches_after_41_100_20261102/](m400_pending_batches_after_41_100_20261102/).
-Las cuatro listas originales en `m400_pending_batches_20261102/` y el
-preflight en `numerical/validation/m400_preflight_20261102/summary.json` se
-conservan como registros de la etapa inicial; el preflight solo comprobó la
-presencia de entradas y no ejecutó verificadores intervalares. El informe del
-lote y el resumen actual son
-[`../validation/m400_batch_41_100_20261102.md`](../validation/m400_batch_41_100_20261102.md)
-y [`../validation/m400_campaign_status_20261102_after_41_100.json`](../validation/m400_campaign_status_20261102_after_41_100.json).
+El [worklist actualizado tras 101--200](m400_reproduction_worklist_20261102_after_101_200.csv)
+registra el estado actual, con 131 grupos reevaluados y 125 pendientes. Los
+dos CSV pendientes están en
+[m400_pending_batches_after_101_200_20261102/](m400_pending_batches_after_101_200_20261102/).
+El estado anterior al lote se conserva en el [worklist tras 41--100](m400_reproduction_worklist_20261102_after_41_100.csv)
+y sus tres listas de trabajo. El [worklist inicial de 256 grupos](m400_reproduction_worklist_20261102.csv)
+y las cuatro listas originales también se conservan como instantáneas.
+El preflight inicial en `numerical/validation/m400_preflight_20261102/summary.json`
+solo comprobó presencia de entradas y no ejecutó verificadores intervalares.
+El informe de lote y el resumen actual son
+[`../validation/m400_batch_101_200_20261102.md`](../validation/m400_batch_101_200_20261102.md)
+y [`../validation/m400_campaign_status_20261102_after_101_200.json`](../validation/m400_campaign_status_20261102_after_101_200.json).
 El resumen de resultados del piloto
 de ocho grupos está en
 [`../validation/pilot_m400_results_20261102.json`](../validation/pilot_m400_results_20261102.json)

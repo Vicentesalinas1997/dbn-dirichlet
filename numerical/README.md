@@ -9,27 +9,17 @@ hasta la tabla de conductores `m <= 400`.
 
 El [plan concreto de cierre hasta 400](guide/closure-m400.md) distingue 242
 bases D=1 y 14 variantes de parámetros: 256 grupos en total. Tras completar
-el rango 41--100, hay 68 reevaluaciones intervalares frescas (65 bases y 3
-variantes) y 188 grupos pendientes. El [informe del lote 41--100](validation/m400_batch_41_100_20261102.md)
-y el [estado de campaña](validation/m400_campaign_status_20261102_after_41_100.json)
-registran qué se ejecutó y sus límites. El piloto de ocho casos se resume en
-[`validation/pilot_m400_closure_20261102.md`](validation/pilot_m400_closure_20261102.md).
-Los resultados por caso, con intervalos, tiempos y hashes de certificados,
-están en [`validation/pilot_m400_results_20261102.json`](validation/pilot_m400_results_20261102.json).
-El paquete completo de entradas y salidas se conserva localmente y se
-preparará para distribución al cerrar la campaña.
-Las 13 mejoras adicionales sobre la franja no equivalen a 13 variantes:
-`d=-111` añade una decimocuarta que mejora una cota ya inferior a `9/32`.
-El [inventario actual](manifests/m400_inventory_20261102/summary.json)
-es aritmética exacta y presencia de archivos, no una nueva corrida Arb.
-El [worklist inicial](manifests/m400_reproduction_worklist_20261102.csv) y
-las cuatro listas originales de pendientes se conservan como la instantánea
-anterior al lote. El [worklist actualizado](manifests/m400_reproduction_worklist_20261102_after_41_100.csv)
-marca el estado actual por grupo. Las tres listas en
-[`manifests/m400_pending_batches_after_41_100_20261102/`](manifests/m400_pending_batches_after_41_100_20261102/)
-contienen los 188 grupos restantes. El preflight original de 222 grupos solo
-comprobó que las entradas estuvieran presentes; no ejecutó Arb. Se vuelve a
-ejecutar el preflight sobre cada lote antes de procesarlo.
+`101--200`, hay 131 reevaluaciones intervalares frescas (125 bases y seis
+variantes) y 125 grupos pendientes (117 bases y ocho variantes). El [informe
+del lote](validation/m400_batch_101_200_20261102.md) y el [estado de campaña](validation/m400_campaign_status_20261102_after_101_200.json)
+registran los resultados y sus límites. El [worklist actualizado](manifests/m400_reproduction_worklist_20261102_after_101_200.csv)
+marca el estado por grupo; los dos CSV en
+[`manifests/m400_pending_batches_after_101_200_20261102/`](manifests/m400_pending_batches_after_101_200_20261102/)
+contienen los lotes `201--300` y `301--400`. El preflight encontró 67/67 grupos
+listos para `201--300`; no ejecutó Arb. Los worklists y manifiestos anteriores
+se conservan como instantáneas históricas. El paquete completo de entradas,
+certificados y salidas todavía está en el checkout del autor y se preparará
+para distribución al cerrar la campaña.
 
 El artículo reporta resultados para 242 caracteres reales primitivos, con
 484 filas de comparación entre `D = 3/4` y `D = 1`, y 222 conductores. El

@@ -1,5 +1,33 @@
 # Estado de investigación — actualizado el 2 de noviembre de 2026
 
+## Continuación: cierre numérico del lote 101–200 — 2 de noviembre
+
+Se completaron los 63 grupos del rango `101 <= m <= 200`: 60 pares de
+referencia D=1 y tres variantes D=3/4. Todos pasaron las regiones numéricas
+con Arb a 256 bits efectivos. El control de solo lectura pasó 63/63 grupos y
+comprobó parámetros exactos, caps, márgenes, cobertura de bloques finitos,
+hashes de certificados y 20 hashes de entradas por grupo. El tiempo total de
+las etapas fue 7711.6 segundos; la mediana fue
+116.8 segundos por grupo. El máximo RSS
+muestreado fue 154.6 MiB, con muestreo cada 0.5 segundos.
+
+El acumulado es de 131 grupos reevaluados frescos de 256: 125 bases D=1 y seis
+variantes. Quedan 125 grupos, 117 bases y ocho variantes: 67 en `201--300` y
+58 en `301--400`. El worklist y sus manifiestos actuales están en
+[`numerical/manifests/m400_reproduction_worklist_20261102_after_101_200.csv`](numerical/manifests/m400_reproduction_worklist_20261102_after_101_200.csv)
+y [`numerical/manifests/m400_pending_batches_after_101_200_20261102/`](numerical/manifests/m400_pending_batches_after_101_200_20261102/).
+El informe del lote y el estado JSON están en
+[`numerical/validation/m400_batch_101_200_20261102.md`](numerical/validation/m400_batch_101_200_20261102.md)
+y [`numerical/validation/m400_campaign_status_20261102_after_101_200.json`](numerical/validation/m400_campaign_status_20261102_after_101_200.json).
+El preflight del lote `201--300` encontró 67/67 grupos listos; solo comprobó
+la disponibilidad de entradas.
+
+Los certificados completos siguen en el checkout local, no en GitHub. La
+reevaluación reutilizó las mallas PARI/GP como subdivisiones y no repitió su
+generación ni la búsqueda de parámetros. No verifica de nuevo el resultado de
+Platt, las estimaciones analíticas ni la hipótesis global de franja para
+`D=3/4`.
+
 ## Continuación: cierre numérico del lote 41–100 — 2 de noviembre
 
 Se completaron los 34 grupos de parámetros del rango `41 <= m <= 100` con

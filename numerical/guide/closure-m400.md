@@ -4,28 +4,35 @@ Propuesta del 2 de noviembre de 2026. Alcance: los resultados del artículo
 para caracteres reales primitivos con `3 <= m <= 400`, donde `m = |d|`
 y `d` es un discriminante fundamental. No amplía las cotas del artículo.
 
-## Estado de campaña tras completar 41--100
+## Estado de campaña tras completar 101--200
 
-Los 34 grupos de ese rango se reevaluaron con Arb a 256 bits efectivos.
-Doce terminaron en el primer proceso; este se interrumpió durante m61. Se
-conservó ese intento y una corrida nueva verificó m61 junto con los otros 21
-grupos pendientes. Los 22 resultados de la corrida nueva pasaron el control
-de solo lectura. En el primer directorio, el control imprimió PASS para los
-12 resultados terminados, pero el proceso completo salió con error al hallar
-el estado incompleto de m61. No se considera aprobado ese intento; el
-certificado de m61 de la corrida nueva sí está aprobado.
+Los 63 grupos de `101--200` pasaron las regiones numéricas: 60 pares de
+referencia D=1 y tres variantes D=3/4. Se usaron 256 bits efectivos. El
+control de solo lectura pasó 63/63 grupos y comprobó parámetros, caps,
+márgenes, cobertura de bloques finitos, SHA-256 de certificados y 20 hashes
+de entradas congeladas por grupo. Las etapas de verificación sumaron
+7711.6 segundos; la mediana fue 116.8 segundos por grupo. El máximo RSS
+muestreado fue 154.6 MiB, con muestreo cada 0.5 segundos.
 
-El acumulado es de 68 reevaluaciones frescas de 256 grupos: 65 bases D=1 y
-3 variantes. Quedan 188 grupos: 177 bases y 11 variantes. La mediana del
-tiempo de verificación para los 34 casos del rango fue 127.2 segundos por
-grupo y la suma de etapas fue 4359.6 segundos. El informe y el resumen
-detallado están en
-[`../validation/m400_batch_41_100_20261102.md`](../validation/m400_batch_41_100_20261102.md)
-y [`../validation/m400_campaign_status_20261102_after_41_100.json`](../validation/m400_campaign_status_20261102_after_41_100.json).
-El worklist con los estados actuales está en
-[`../manifests/m400_reproduction_worklist_20261102_after_41_100.csv`](../manifests/m400_reproduction_worklist_20261102_after_41_100.csv),
-y las tres listas de trabajo pendientes en
-[`../manifests/m400_pending_batches_after_41_100_20261102/`](../manifests/m400_pending_batches_after_41_100_20261102/).
+En total hay 131 reevaluaciones frescas de 256 grupos: 125 bases D=1 y seis
+variantes. Quedan 125: 117 bases y ocho variantes, distribuidas en 67 grupos
+para `201--300` y 58 para `301--400`. El informe y el resumen detallado están
+en [`../validation/m400_batch_101_200_20261102.md`](../validation/m400_batch_101_200_20261102.md)
+y [`../validation/m400_campaign_status_20261102_after_101_200.json`](../validation/m400_campaign_status_20261102_after_101_200.json).
+El worklist actualizado está en
+[`../manifests/m400_reproduction_worklist_20261102_after_101_200.csv`](../manifests/m400_reproduction_worklist_20261102_after_101_200.csv),
+y los lotes pendientes en
+[`../manifests/m400_pending_batches_after_101_200_20261102/`](../manifests/m400_pending_batches_after_101_200_20261102/).
+
+El preflight de `201--300` encontró 67/67 grupos listos; solo comprobó la
+disponibilidad de entradas. Los certificados y las entradas congeladas de las
+corridas recientes permanecen en el checkout local y aún no forman un paquete
+autónomo en GitHub.
+
+Las reevaluaciones usan las mallas PARI/GP existentes únicamente como datos de
+subdivisión; no repiten su generación ni la búsqueda de parámetros. Tampoco
+verifican de nuevo Platt, las estimaciones analíticas ni la hipótesis global
+de franja inicial requerida para `D=3/4`.
 
 ## Inventario y estado de partida antes del lote 41--100
 

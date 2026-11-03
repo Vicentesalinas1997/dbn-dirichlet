@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-03",
+  "source_snapshot": "numerical/manifests/m400_pending_batches_after_101_200_20261102/pending_301_400.csv",
+  "pending_groups": 58,
+  "D1_base_groups": 55,
+  "D34_variant_groups": 3,
+  "preflight": "58/58 READY; inputs checked only, no Arb computation",
+  "preflight_log": "numerical/validation/m400_preflight_20261103/pending_301_400.log",
+  "note": "Immutable snapshot after completing 201-300; earlier manifests are preserved."
+}

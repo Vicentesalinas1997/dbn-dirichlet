@@ -1,4 +1,32 @@
-# Estado de investigación — actualizado el 2 de noviembre de 2026
+# Estado de investigación — actualizado el 3 de noviembre de 2026
+
+## Continuación: cierre numérico del lote 201–300 — 3 de noviembre
+
+Se completaron 67/67 grupos: 62 pares de referencia D=1 y cinco variantes
+D=3/4. Ambos verificadores registraron 256 bits efectivos. El control de solo
+lectura pasó 67/67 y comprobó parámetros exactos, caps, márgenes, cobertura
+de los bloques finitos, SHA-256 de certificados y 20 hashes de entradas
+congeladas por grupo. La suma de tiempos de verificación fue 10057.9 s; la
+mediana por grupo, 130.6 s; el máximo RSS muestreado, 157.6 MiB, con muestreo
+cada 0.5 s. Se cubrieron 4083 bloques finitos M.
+
+El acumulado es de 198 reevaluaciones intervalares frescas de 256 grupos:
+187 casos base D=1 y 11 variantes. Quedan 58 grupos: 55 bases y tres
+variantes, todos en 301--400. El nuevo worklist por caso es
+[numerical/manifests/m400_reproduction_worklist_20261103_after_201_300.csv](numerical/manifests/m400_reproduction_worklist_20261103_after_201_300.csv);
+el manifiesto pendiente está en
+[numerical/manifests/m400_pending_batches_after_201_300_20261103/](numerical/manifests/m400_pending_batches_after_201_300_20261103/).
+El [informe](numerical/validation/m400_batch_201_300_20261103.md) y el
+[estado acumulado](numerical/validation/m400_campaign_status_20261103_after_201_300.json)
+registran los resultados. El preflight de 301--400 encontró 58/58 entradas
+listas; no ejecutó Arb.
+
+Los certificados completos y las entradas congeladas permanecen en el
+checkout local; no están incluidos en GitHub. Se reutilizaron las mallas
+PARI/GP preservadas como subdivisiones, sin regenerarlas ni repetir la
+búsqueda. Esta campaña no vuelve a verificar Platt, las estimaciones
+analíticas ni la hipótesis global de franja requerida para las conclusiones
+con D=3/4.
 
 ## Continuación: cierre numérico del lote 101–200 — 2 de noviembre
 

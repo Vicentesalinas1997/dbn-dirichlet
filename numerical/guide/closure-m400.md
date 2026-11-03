@@ -1,38 +1,33 @@
 # Cierre de la reproducción numérica hasta m = 400
 
-Propuesta del 2 de noviembre de 2026. Alcance: los resultados del artículo
+Actualizado el 3 de noviembre de 2026. Alcance: los resultados del artículo
 para caracteres reales primitivos con `3 <= m <= 400`, donde `m = |d|`
 y `d` es un discriminante fundamental. No amplía las cotas del artículo.
 
-## Estado de campaña tras completar 101--200
+## Estado de campaña tras completar 201--300
 
-Los 63 grupos de `101--200` pasaron las regiones numéricas: 60 pares de
-referencia D=1 y tres variantes D=3/4. Se usaron 256 bits efectivos. El
-control de solo lectura pasó 63/63 grupos y comprobó parámetros, caps,
-márgenes, cobertura de bloques finitos, SHA-256 de certificados y 20 hashes
-de entradas congeladas por grupo. Las etapas de verificación sumaron
-7711.6 segundos; la mediana fue 116.8 segundos por grupo. El máximo RSS
-muestreado fue 154.6 MiB, con muestreo cada 0.5 segundos.
+Los 67 grupos de 201--300 pasaron las regiones numéricas: 62 pares de
+referencia D=1 y cinco variantes D=3/4. Se usaron 256 bits efectivos. El
+control de solo lectura pasó 67/67 y comprobó parámetros, caps, márgenes,
+cobertura de bloques finitos, hashes de certificados y 20 hashes de entradas
+por grupo. Las etapas sumaron 10057.9 segundos; la mediana fue 130.6 segundos
+por grupo. El máximo RSS muestreado fue 157.6 MiB, con muestras cada 0.5 s.
+Se verificaron 4083 bloques finitos M.
 
-En total hay 131 reevaluaciones frescas de 256 grupos: 125 bases D=1 y seis
-variantes. Quedan 125: 117 bases y ocho variantes, distribuidas en 67 grupos
-para `201--300` y 58 para `301--400`. El informe y el resumen detallado están
-en [`../validation/m400_batch_101_200_20261102.md`](../validation/m400_batch_101_200_20261102.md)
-y [`../validation/m400_campaign_status_20261102_after_101_200.json`](../validation/m400_campaign_status_20261102_after_101_200.json).
-El worklist actualizado está en
-[`../manifests/m400_reproduction_worklist_20261102_after_101_200.csv`](../manifests/m400_reproduction_worklist_20261102_after_101_200.csv),
-y los lotes pendientes en
-[`../manifests/m400_pending_batches_after_101_200_20261102/`](../manifests/m400_pending_batches_after_101_200_20261102/).
+En total hay 198 reevaluaciones frescas de 256 grupos: 187 bases D=1 y 11
+variantes. Quedan 58: 55 bases y tres variantes, todas en 301--400. El
+[informe](../validation/m400_batch_201_300_20261103.md), el
+[resumen de campaña](../validation/m400_campaign_status_20261103_after_201_300.json)
+y el [worklist](../manifests/m400_reproduction_worklist_20261103_after_201_300.csv)
+registran el estado. El manifiesto pendiente está en
+[301--400](../manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv).
+Su preflight encontró 58/58 casos listos y no ejecutó Arb. Los certificados
+completos y las entradas congeladas permanecen locales, no en GitHub.
 
-El preflight de `201--300` encontró 67/67 grupos listos; solo comprobó la
-disponibilidad de entradas. Los certificados y las entradas congeladas de las
-corridas recientes permanecen en el checkout local y aún no forman un paquete
-autónomo en GitHub.
-
-Las reevaluaciones usan las mallas PARI/GP existentes únicamente como datos de
-subdivisión; no repiten su generación ni la búsqueda de parámetros. Tampoco
-verifican de nuevo Platt, las estimaciones analíticas ni la hipótesis global
-de franja inicial requerida para `D=3/4`.
+Las reevaluaciones usaron las mallas PARI/GP preservadas únicamente como
+subdivisiones; no regeneraron mallas ni repitieron la búsqueda de parámetros.
+Tampoco verifican de nuevo Platt, las estimaciones analíticas ni la hipótesis
+global de franja inicial requerida para D=3/4.
 
 ## Inventario y estado de partida antes del lote 41--100
 
@@ -156,22 +151,18 @@ conteos de bloques; la memoria no se midió en esta primera corrida. El
 ejecutor actual añade muestreo de memoria para los siguientes lotes. Estos
 tiempos no bastan para prometer la duración de toda la cola.
 
-### 3. Completar los lotes sin repetir lo ya aceptado
+### 3. Completar el último lote sin repetir lo ya aceptado
 
-La tanda 41--100 está completa. Restan estos lotes:
+Los lotes 41--100, 101--200 y 201--300 están completos. Queda un lote:
 
 | Conductores | Bases D=1 pendientes | Variantes pendientes | Total pendiente |
 | --- | ---: | ---: | ---: |
-| 101--200 | 60 | 3 | 63 |
-| 201--300 | 62 | 5 | 67 |
 | 301--400 | 55 | 3 | 58 |
-| Total | 177 | 11 | 188 |
 
-Correr inicialmente un caso a la vez, como en el piloto. Separar los
-certificados finales elegidos de intentos fallidos o superados, conservando
-estos últimos en el archivo local. No convertir una ausencia de registro
-en un éxito ni un cribado sin candidato en una imposibilidad matemática.
-
+El preflight del 3 de noviembre encontró 58/58 entradas listas; no corrió los
+verificadores. Ejecutar esos grupos en serie con un run-tag nuevo, conservar
+cada certificado y revisar el lote con el checker de solo lectura. Los intentos
+fallidos o superados se conservan; no se convierten en éxitos ni se borran.
 ### 4. Cerrar las dos comparaciones de D=3/4
 
 Para el apéndice que repite los pares D=1, comprobar las 136 restricciones
@@ -231,7 +222,10 @@ paquete que finalmente se compruebe.
 
 ## Primer paso recomendado
 
-Ejecutar los cuatro lotes pendientes en serie, registrar el RSS muestreado y
-revisar cada lote con el control de solo lectura antes de integrarlo al
-resumen. Hay 222 grupos pendientes: el piloto no anuncia que la tabla completa
-haya sido reproducida.
+Ejecutar en serie los 58 grupos de 301--400 con el manifiesto inmutable
+numerical/manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv,
+y después ejecutar el checker de solo lectura sobre la carpeta nueva. Ese
+lote es lo único que falta para completar la reevaluación intervalar fresca de
+los 256 grupos. El cierre todavía requiere revisar la aritmética de tablas,
+las inclusiones D=3/4 y preparar una copia distribuible de los certificados,
+entradas y comandos desde un checkout limpio.

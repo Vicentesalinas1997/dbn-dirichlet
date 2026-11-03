@@ -1,31 +1,29 @@
 # Manifiestos de casos
 
-El inventario completo [m400_inventory_20261102/](m400_inventory_20261102/)
-añade una fila por cada uno de los 242 casos D=1 y una tabla de las 14
-variantes con parámetros diferentes. Se genera mediante
-`scripts/inventory_m400_reproduction.py --output <directorio-nuevo>` y solo
-comprueba aritmética exacta y presencia local de archivos. No ejecuta Arb.
-El caso `d=-111` explica por qué hay 14 variantes aunque el manuscrito hable
-correctamente de 13 mejoras adicionales sobre la franja. El plan de cierre
-está en [closure-m400.md](../guide/closure-m400.md).
+El inventario [m400_inventory_20261102/](m400_inventory_20261102/) registra
+los 242 casos base D=1 y las 14 variantes con parámetros diferentes. Se
+genera mediante scripts/inventory_m400_reproduction.py y solo comprueba
+aritmética exacta y presencia local de archivos; no ejecuta Arb. El caso
+d=-111 explica por qué hay 14 variantes aunque el manuscrito hable de 13
+mejoras adicionales sobre la franja.
 
-El [worklist actualizado tras 101--200](m400_reproduction_worklist_20261102_after_101_200.csv)
-registra el estado actual, con 131 grupos reevaluados y 125 pendientes. Los
-dos CSV pendientes están en
-[m400_pending_batches_after_101_200_20261102/](m400_pending_batches_after_101_200_20261102/).
-El estado anterior al lote se conserva en el [worklist tras 41--100](m400_reproduction_worklist_20261102_after_41_100.csv)
-y sus tres listas de trabajo. El [worklist inicial de 256 grupos](m400_reproduction_worklist_20261102.csv)
-y las cuatro listas originales también se conservan como instantáneas.
-El preflight inicial en `numerical/validation/m400_preflight_20261102/summary.json`
-solo comprobó presencia de entradas y no ejecutó verificadores intervalares.
-El informe de lote y el resumen actual son
-[`../validation/m400_batch_101_200_20261102.md`](../validation/m400_batch_101_200_20261102.md)
-y [`../validation/m400_campaign_status_20261102_after_101_200.json`](../validation/m400_campaign_status_20261102_after_101_200.json).
-El resumen de resultados del piloto
-de ocho grupos está en
-[`../validation/pilot_m400_results_20261102.json`](../validation/pilot_m400_results_20261102.json)
-y la descripción de alcance en
-[`../validation/pilot_m400_closure_20261102.md`](../validation/pilot_m400_closure_20261102.md).
+El [worklist actual tras 201--300](m400_reproduction_worklist_20261103_after_201_300.csv)
+contiene los 256 grupos: 198 reevaluados frescos y 58 pendientes. Los
+55 casos base y tres variantes pendientes se conservan en
+[m400_pending_batches_after_201_300_20261103/](m400_pending_batches_after_201_300_20261103/).
+El [informe del lote](../validation/m400_batch_201_300_20261103.md) y el
+[estado acumulado](../validation/m400_campaign_status_20261103_after_201_300.json)
+registran el resultado. El preflight de los 58 pendientes dio READY; solo
+comprobó las entradas, no ejecutó verificadores intervalares.
+
+El worklist de 131 grupos reevaluados tras 101--200 y sus dos listas
+pendientes están en
+[m400_reproduction_worklist_20261102_after_101_200.csv](m400_reproduction_worklist_20261102_after_101_200.csv)
+y [m400_pending_batches_after_101_200_20261102/](m400_pending_batches_after_101_200_20261102/).
+Las instantáneas anteriores también se conservan, incluida la del estado
+previo a los lotes 41--100 y el worklist inicial de 256 grupos. Los
+certificados completos de 201--300 permanecen en el checkout local y todavía
+no se han publicado como paquete.
 
 `pilot_m040.csv` es una extracción por conductor del índice
 [`audit/cases.csv`](../../audit/cases.csv). Conserva sus columnas, valores,

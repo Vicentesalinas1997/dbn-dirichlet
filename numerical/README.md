@@ -7,46 +7,43 @@ hasta la tabla de conductores `m <= 400`.
 
 ## Alcance actual
 
-El [plan concreto de cierre hasta 400](guide/closure-m400.md) distingue 242
-bases D=1 y 14 variantes de parámetros: 256 grupos en total. Tras completar
-`101--200`, hay 131 reevaluaciones intervalares frescas (125 bases y seis
-variantes) y 125 grupos pendientes (117 bases y ocho variantes). El [informe
-del lote](validation/m400_batch_101_200_20261102.md) y el [estado de campaña](validation/m400_campaign_status_20261102_after_101_200.json)
-registran los resultados y sus límites. El [worklist actualizado](manifests/m400_reproduction_worklist_20261102_after_101_200.csv)
-marca el estado por grupo; los dos CSV en
-[`manifests/m400_pending_batches_after_101_200_20261102/`](manifests/m400_pending_batches_after_101_200_20261102/)
-contienen los lotes `201--300` y `301--400`. El preflight encontró 67/67 grupos
-listos para `201--300`; no ejecutó Arb. Los worklists y manifiestos anteriores
-se conservan como instantáneas históricas. El paquete completo de entradas,
-certificados y salidas todavía está en el checkout del autor y se preparará
-para distribución al cerrar la campaña.
+El [plan de cierre hasta 400](guide/closure-m400.md) organiza 242 casos base
+D=1 y 14 variantes de parámetros D=3/4: 256 grupos en total. Tras completar
+el lote 201--300, pasaron 198 reevaluaciones intervalares frescas (187 casos
+base y 11 variantes); quedan 58 grupos (55 casos base y tres variantes), todos
+en 301--400. El [informe del último lote](validation/m400_batch_201_300_20261103.md)
+y el [estado acumulado](validation/m400_campaign_status_20261103_after_201_300.json)
+señalan resultados y límites. El [worklist actual](manifests/m400_reproduction_worklist_20261103_after_201_300.csv)
+registra el estado por grupo y el [manifiesto pendiente](manifests/m400_pending_batches_after_201_300_20261103/pending_301_400.csv)
+contiene los 58 casos restantes. El preflight dio 58/58 READY; comprobó
+entradas, sin ejecutar Arb. Los manifiestos y reportes previos se conservan
+como instantáneas. Los certificados y entradas congeladas siguen en el
+checkout del autor y se empaquetarán para distribución al cerrar la campaña.
 
 El artículo reporta resultados para 242 caracteres reales primitivos, con
-484 filas de comparación entre `D = 3/4` y `D = 1`, y 222 conductores. El
-índice de casos que respalda esta guía es
-[`audit/cases.csv`](../audit/cases.csv). El manifiesto
-[`manifests/pilot_m040.csv`](manifests/pilot_m040.csv) extrae sus 52 filas con
-`m <= 40`: 26 caracteres, cada uno con las dos filas de `D`. Ocho filas
-para `D = 3/4` registran que la búsqueda acotada no retuvo un par. Eso no
-significa que el resultado sea imposible ni que una cota numérica haya sido
-verificada para esas filas.
+484 filas de comparación entre D=3/4 y D=1, y 222 conductores. El índice de
+casos que respalda esta guía es
+[audit/cases.csv](../audit/cases.csv). El manifiesto
+[manifests/pilot_m040.csv](manifests/pilot_m040.csv) extrae sus 52 filas con
+m <= 40: 26 caracteres, cada uno con las dos filas de D. Ocho filas para
+D=3/4 registran que la búsqueda acotada no retuvo un par. Eso no significa
+que el resultado sea imposible ni que una cota numérica haya sido verificada
+para esas filas.
 
 Las 52 filas son comparaciones de resultados, no 52 corridas: en el piloto,
-18 filas de `D = 3/4` reutilizan la ruta del certificado de `D = 1`; las ocho
+18 filas de D=3/4 reutilizan la ruta del certificado de D=1; las ocho
 restantes quedan cubiertas por la cota de franja bajo su hipótesis global.
-El detalle está en [`validation/cap_reuse_m040.md`](validation/cap_reuse_m040.md).
+El detalle está en [validation/cap_reuse_m040.md](validation/cap_reuse_m040.md).
 
-La reproducción de referencia acepta el caso directo `m = 4, d = -4` y la
-composición del caso `m = 7, d = -7`. Para ampliar el piloto se añadió
-[`scripts/run_m040_numeric_pilot.py`](../scripts/run_m040_numeric_pilot.py):
+La reproducción de referencia acepta el caso directo m=4, d=-4 y la
+composición del caso m=7, d=-7. Para ampliar el piloto se añadió
+[scripts/run_m040_numeric_pilot.py](../scripts/run_m040_numeric_pilot.py):
 crea una carpeta nueva por carácter, congela entradas y código, y recalcula
 las cotas intervalares con los verificadores mantenidos. Reutiliza las mallas
-PARI/GP como datos de subdivisión; no vuelve a generar esas mallas ni afirma
-reproducir el programa histórico que las produjo. El piloto `m <= 40` ya
-terminó: las 24 filas aparte de `m = 4,7` pasaron; los detalles y límites
-están en [`validation/pilot_m040_progress_20261028.md`](validation/pilot_m040_progress_20261028.md).
-La procedencia de los productores históricos sigue sin estar enlazada para 44
-filas del índice. Esta tarea de trazabilidad es distinta de la reevaluación
+PARI/GP como datos de subdivisión; no vuelve a generarlas ni afirma
+reproducir el programa histórico que las produjo. El piloto m <= 40 ya
+terminó. La procedencia de los productores históricos sigue sin enlazarse
+para parte de las filas del índice; esto es distinto de la reevaluación
 intervalar fresca y no indica que los resultados históricos sean incorrectos.
 
 ## Lectura recomendada

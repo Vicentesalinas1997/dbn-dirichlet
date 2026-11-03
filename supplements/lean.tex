@@ -1,8 +1,8 @@
 \section{Lean formalization of the leading coefficient}
 \label{app:lean-c0}
 The supplementary Lean files formalize the normalization of the leading
-coefficient $C_0^{(m)}$, its finite-sum formula, continuation within an open fixed
-branch, translation and lateral jump, and the uniform bound
+coefficient $C_0^{(m)}$, its finite-sum formula, continuation within an fixed
+branch, jump, and the uniform bound
 $|C_0^{(m)}|<3.33\sqrt m$ for $3\le m\le400000$.
 The package is in \path{lean/} of the
 source repository accompanying this supplement.
@@ -22,7 +22,7 @@ orientation. The finite Fourier identity and contour displacement prove
 $(1-\rho)\mathcal J_m=\mathcal R_{m,M}-\rho\mathcal K_m$.
 The resonant value is obtained within a fixed branch; a separate theorem
 computes the jump between adjacent branches. The uniform estimate follows
-from the midpoint-contour majorant, Gaussian convolution and explicit
+from the majorant, Gaussian convolution and explicit
 logarithmic bounds, with $g_m$ represented by its defining integral.
 
 \begin{center}\small
@@ -60,5 +60,4 @@ lake env lean C0/Audit.lean
 The last command displays the axiomatic dependencies of the main declarations.
 They are confined to \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. The formal supplement checks the stated coefficient
-results; it does not include the zero-free-region criterion or the interval
-computations for the tables.
+results.

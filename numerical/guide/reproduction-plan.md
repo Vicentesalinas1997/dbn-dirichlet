@@ -114,6 +114,8 @@ en el repositorio. Los controles del paquete leen registros guardados; no
 vuelven a ejecutar Arb. La generación de mallas y la búsqueda de parámetros
 tampoco forman parte de esos controles. No se eliminan ni reescriben resultados
 históricos para preparar la distribución.
+El registro del paquete y su validación está en
+[`../validation/m400_reviewer_bundle_20261103.md`](../validation/m400_reviewer_bundle_20261103.md).
 
 ## Extensión posterior
 

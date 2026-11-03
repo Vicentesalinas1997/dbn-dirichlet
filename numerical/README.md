@@ -82,6 +82,9 @@ intervalar fresca y no indica que los resultados históricos sean incorrectos.
     contiene los ocho casos representativos, tiempos, bloques y alcance.
 11. [`guide/reviewer-bundle-m400.md`](guide/reviewer-bundle-m400.md): cómo
     obtener, extraer y comprobar los registros de los 256 grupos.
+12. [`validation/m400_reviewer_bundle_20261103.md`](validation/m400_reviewer_bundle_20261103.md):
+    hash del archivo distribuido, comprobaciones ejecutadas y límites de su
+    alcance.
 
 Para comprobar los artefactos guardados sin repetir los cálculos, ejecuta desde
 la raíz del repositorio:

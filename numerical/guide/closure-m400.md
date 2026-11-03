@@ -199,6 +199,10 @@ fuera del historial Git. La guía
 la extracción y los siete controles de solo lectura. El constructor deja
 intactos los directorios originales.
 
+El registro de la extracción, los conteos, el SHA-256 y el commit de GitHub
+están en
+[`../validation/m400_reviewer_bundle_20261103.md`](../validation/m400_reviewer_bundle_20261103.md).
+
 El archivo se generó y se verificó al extraerlo en un directorio temporal.
 Los checkers leen los registros guardados, no vuelven a ejecutar Arb. El
 paquete se entrega aparte con su sidecar SHA-256; no se presenta como un

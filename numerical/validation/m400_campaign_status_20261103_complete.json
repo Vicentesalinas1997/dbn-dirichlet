@@ -63,14 +63,40 @@
     "The read-only checker validates saved records and hashes; it is not a second interval computation.",
     "These computations do not reverify Platt, the analytic estimates, or the global initial-strip hypothesis required for conclusions with D=3/4.",
     "Peak RSS was sampled by the runner every 0.5 seconds; the reported maximum is sampled, not necessarily the exact process peak.",
-    "Full run folders, frozen inputs, and interval certificates remain in the author checkout and have not been uploaded."
+    "Complete author run roots are not committed to Git. The selected 256-group records, frozen inputs, and source snapshots are packaged in a separate reviewer archive."
   ],
   "worklist": "numerical/manifests/m400_reproduction_worklist_20261103_complete.csv",
   "pending_manifest_directory": "numerical/manifests/m400_pending_batches_after_201_300_20261103",
   "distribution_status": {
-    "github_commit_contents": "documentation, manifests, scripts, and result summaries only",
+    "github_commit": "5677c9e3867ff0a8ae3d8b6a8035be83e1349e91",
+    "github_commit_contents": "review instructions, package builder, m<=40 saved-record checker, and all 26 historical comparison certificates required by that checker",
+    "repository_visibility": "private",
+    "m040_historical_comparison_certificates_available": 26,
+    "complete_run_directories_committed_to_git": false,
     "full_run_certificates_uploaded": false,
-    "note": "Full per-case run folders, frozen inputs, and interval certificates remain in the author checkout. A reviewer-ready artifact package from a clean checkout remains to be prepared and checked."
+    "review_bundle": {
+      "file": "m400_reviewer_bundle_20261103.tar.zst",
+      "sha256": "b9366aa8de76df96acf5ec112378f336fa4a986ef6e300d21d3326732b88ded3",
+      "size_bytes": 358293418,
+      "compressed_MiB": 341.7,
+      "case_directories": 256,
+      "case_files": 10715,
+      "case_files_uncompressed_MiB": 1113.9,
+      "stored_in_git": false,
+      "distribution": "separate archive and .sha256 sidecar"
+    },
+    "saved_record_check": {
+      "status": "PASS",
+      "commands": 7,
+      "groups": 256,
+      "source_blob_hashes_matched_remote": 40,
+      "remote_source_commit": "5677c9e3867ff0a8ae3d8b6a8035be83e1349e91",
+      "python": "3.12.14",
+      "python_flint": "0.9.0",
+      "fresh_arb_evaluations_during_package_check": 0,
+      "test_method": "temporary extraction plus read-only checkers; support-source Git blob hashes matched the remote commit"
+    },
+    "note": "The archive is not a GitHub Release asset. Full original run roots remain in the author checkout; the selected review bundle is distributed separately."
   },
   "m101_200": {
     "unique_groups": 63,

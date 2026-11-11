@@ -1,25 +1,36 @@
-# Selected numerical results
+# Current numerical results
 
-`verified_pairs.csv` reports the 242 reference parameter choices and 14
-variants used in the paper, including exact parameters, covered caps, stored
-interval margins, finite-block counts and source-certificate checksums.
-The entries were extracted from the selected successful records and checked
-against the worklist. This table is a report of those computations, not a
-new interval evaluation or a replacement for the complete data archive.
+`new_mesh_m400.csv` lists the 259 selected successful calculations for the
+current manuscript: 242 D=1 groups and 17 distinct D=3/4 variants. The table
+contains exact parameters, covered caps, stored interval margins, finite
+block counts, stage times and combined-certificate SHA-256 hashes.
+`new_mesh_m400_index.json` identifies the selected certificates, and
+`new_mesh_m400_summary.json` records the totals and scope.
 
-The original campaign re-evaluated all 256 groups with Arb at 256 bits.
-The corrected saved-record checker passed for all groups. Eight integrity
-regression tests passed. Three subsequent fresh local portability checks
-(m4, m7 and the d=-111 variant) passed; they do not constitute independent
-replication of the whole campaign. The paper's analytic estimates and the
-D=3/4 initial-strip hypothesis remain mathematical inputs.
+All selected groups generated new PARI/GP subdivisions and passed the Arb
+checks for region (a), the full left edge, regions (b),(c), and composition
+at 256 bits. The subsequent review checked all 259 saved records, including
+component/input hashes, contiguous block coverage, tail conditions and cap
+inclusion. This review did not repeat interval function evaluations.
 
-For complete certificates, source snapshots, configurations, subdivision
-meshes and logs, obtain the separate archive described in
-[the instructions](../numerical/README.md). Its SHA-256 is
-`b9366aa8de76df96acf5ec112378f336fa4a986ef6e300d21d3326732b88ded3`.
+The 242 appendix rows agree with exact rational arithmetic. For D=3/4,
+152 bounds are below 9/32: 135 reuse D=1 parameters and 17 use distinct
+verified pairs. The remaining 90 use the initial-strip bound. The global
+initial strip remains a hypothesis for these D=3/4 conclusions.
 
-The [new-mesh m4 integration record](new_mesh_m4.json) documents regeneration
-with PARI/GP followed by Arb at 256 bits. It gives the same bound 13/50, using
-381 newly generated time intervals. It does not replace the original campaign
-records or claim that every mesh has been regenerated.
+Selected successful stages total 96,839.237 seconds (26.90 hours):
+62,331.697 s for GP mesh generation, 22,792.934 s for region (a) and the full
+left edge, 11,579.754 s for regions (b),(c), and 134.852 s for composition.
+The median group total is 315.409 s. These are accumulated stage times,
+not elapsed time for an uninterrupted run. Search, failed attempts, pauses
+and this record review are excluded. Memory sampling measures individual
+stage processes, not total machine memory.
+
+Full frozen sources, meshes, logs and certificates are in the separate
+archive described in `new_mesh_m400_archive.json`. Obtain it from the
+authors and follow [the extraction instructions](../numerical/README.md).
+The code can regenerate the calculations without this archive.
+
+`verified_pairs.csv` and `new_mesh_m4.json` are preserved historical results
+for the earlier selection and integration test. They are not the current
+259-group campaign. No global parameter optimality is claimed.

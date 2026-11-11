@@ -1,75 +1,68 @@
-# Numerical calculations and reproduction
+# Installation and reproduction
 
-Run commands from the parent **`numerics/` directory**. Read
-[the workflow](../WORKFLOW.md) for the order from search to the final numerical
-bound; [CODE_MAP.md](CODE_MAP.md) identifies the programs.
+Run commands from **`numerics/`**. The [workflow](../WORKFLOW.md) gives the
+mathematical role of each step; [CODE_MAP.md](CODE_MAP.md) identifies its source.
 
-## Installation
+## Install
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/pip install -r environment/requirements.txt
 ```
 
-For new meshes, also install PARI/GP and put `gp` on PATH, or use the runner's
-`--gp /path/to/gp` option. The pinned Python environment uses python-flint and
-NumPy. The local new-mesh integration test used PARI/GP 2.17.2.
+Install PARI/GP separately. Use `gp` on PATH or supply `--gp /path/to/gp`.
+The selected campaign used Python 3.12.14, python-flint 0.9.0, NumPy 2.2.6,
+and PARI/GP 2.17.2, with Arb at 256 bits.
 
-## A. Calculate from exact parameters and generate new meshes
+## Regenerate a case or a range
 
-No numerical data archive is needed. The exact retained configurations are
-included in `inputs/paper_parameters.json`:
-
-```sh
-.venv/bin/python scripts/run_from_parameters.py --case-id D1_m4_d-4 --output runs/m4_new_mesh
-```
-
-The output directory must be new. This prepares the GP input, generates new
-subdivisions, evaluates region (a) and the full left edge with Arb, verifies
-regions (b),(c), and composes the results. Logs, frozen sources and the final
-certificate remain in the new directory. A failed stage is not a bound.
-Check its saved output with
-`python scripts/check_experiment.py runs/m4_new_mesh` using the same virtual environment.
-
-To discover new inputs first, follow [search/README.md](../search/README.md).
-Then supply the exported JSON using `--config` instead of `--case-id`.
-The discovery tools use floating point and a finite search menu. They need
-not recover the paper's parameters or a globally optimal pair.
-
-## B. Repeat calculations on the stored meshes
-
-Obtain `m400_reviewer_bundle_20261103.tar.zst` and its `.sha256` sidecar from
-the authors. The archive is approximately 342 MiB. Verify and extract it
-**inside `numerics/`**:
+No data archive is required. The exact inputs are in
+`inputs/paper_parameters.json`.
 
 ```sh
-shasum -a 256 -c m400_reviewer_bundle_20261103.tar.zst.sha256
-zstd -dc m400_reviewer_bundle_20261103.tar.zst | tar -xf -
-.venv/bin/python scripts/replay_frozen_m400.py --case-id D1_m4_d-4 --output runs/m4_stored_mesh
+.venv/bin/python scripts/run_from_parameters.py --case-id D1_m4_d-4 --output runs/m4_new
+.venv/bin/python scripts/check_experiment.py runs/m4_new
+.venv/bin/python scripts/run_campaign.py --min-m 3 --max-m 40 --output runs/pilot_m40
 ```
 
-This route uses the frozen sources and subdivisions from the selected run,
-but computes new interval values. Select `D1_m7_d-7` for parent composition
-or `D34_m111_d-111` for cap restriction. Use `--all` instead of `--case-id`
-to repeat all 256 groups sequentially. No PARI/GP execution is needed here.
+Use `--max-m 400` for all 259 groups. A successful case generates new GP
+subdivisions, evaluates region (a) and the full left edge with Arb, checks
+regions (b),(c), and composes the verified domains. Outputs include frozen
+sources, exact inputs, meshes, logs, timings and certificates. Resume the same
+campaign command to reuse only already passed cases with unchanged inputs
+and sources. To discover new candidates first, follow
+[search/README.md](../search/README.md) and supply the exported JSON to
+`run_from_parameters.py --config`. A search pass is not a numerical bound.
 
-## C. Check saved results without repeating the calculations
+## Check the completed new-mesh campaign
 
-After extracting the archive:
+Obtain `m400_new_mesh_20261111.tar.zst` and its `.sha256` sidecar from the
+authors (approximately 727 MiB). The exact digest and size are recorded in
+`results/new_mesh_m400_archive.json`. Extract **inside `numerics/`**:
 
 ```sh
-.venv/bin/python scripts/check_paper_numerics.py
+shasum -a 256 -c m400_new_mesh_20261111.tar.zst.sha256
+zstd -dc m400_new_mesh_20261111.tar.zst | tar -xf -
+.venv/bin/python scripts/check_campaign.py
 ```
 
-The checker verifies selected records, component and input hashes, exact
-parameters and stored coverage/margins. It does not evaluate L-functions or
-modify saved runs. The small reference comparisons are compact extracts of
-successful records; their numerical values and original-record hashes are
-retained, without old filesystem paths.
+The checker validates saved inputs, component hashes, stage results, all
+finite-block clearances, the full left edge, tail conditions and cap inclusion.
+It recomposes the stored component bounds without evaluating the finite sums
+again. `--min-m 3 --max-m 40` checks only that range. Use `--runs` for a campaign
+in another directory. The archive includes an inventory of all files and
+checksums, in `runs/new_mesh_m400/archive_files.json`.
 
-The [results table](../results/README.md) is readable without the archive.
-It reports 242 reference groups and 14 variants, not 484 separate numerical
-experiments. The reported archive campaign used 256-bit Arb arithmetic.
-The whole 256-case search and mesh generation have not been repeated for
-this update. The analytic approximation, Platt's verification and the
-D=3/4 global strip remain mathematical inputs.
+## Historical replay
+
+The earlier `m400_reviewer_bundle_20261103.tar.zst` contains the preceding
+242+14 selection re-evaluated on saved meshes. Its SHA-256 is
+`b9366aa8de76df96acf5ec112378f336fa4a986ef6e300d21d3326732b88ded3`.
+For that archive only, extract inside `numerics/` and use
+`check_paper_numerics.py` for saved-record checking or
+`replay_frozen_m400.py --all --output runs/legacy_replay` for fresh interval
+values on its original subdivisions. These commands retain the historical
+256-group worklist; use the new-mesh commands above for current parameters.
+
+All numerical bounds use the paper's analytic estimates and Platt's result.
+The global initial strip for D=3/4 remains a mathematical hypothesis.

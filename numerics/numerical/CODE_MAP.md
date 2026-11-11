@@ -21,3 +21,15 @@ Python 3.12, python-flint and NumPy are used; versions are pinned in
 It is not needed for the frozen-input replay. Source files are also frozen
 inside each archived run, identifying which implementation produced it.
 The reader replay imports those snapshots in fresh subprocesses.
+
+## Current campaign entry points
+
+- `scripts/run_campaign.py`: sequential new GP meshes and Arb calculations for
+  the retained parameters, with a resumable conductor range.
+- `scripts/check_campaign.py`: check the current 259-group saved campaign.
+- `scripts/check_experiment.py`: check one new-mesh run, including its component
+  records, full left edge, block continuity and domain composition.
+- `results/new_mesh_m400.csv`: exact selected inputs, margins and stage times.
+
+The original `check_paper_numerics.py` and replay worklist refer to the
+earlier 256-group archived campaign. They remain available for that archive.

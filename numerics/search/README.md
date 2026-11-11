@@ -44,3 +44,32 @@ After exporting a candidate, run the full calculation:
 This regenerates the PARI/GP subdivisions before executing Arb. A failed
 candidate remains failed; only a passed final numerical check supplies a
 numerical bound, conditional on the analytic inputs described in the paper.
+
+For a bounded local search that keeps the retained $X$ fixed for
+`D1_m4_d-4`, use `18_optimize_m4_fixed_X.py`. It explores joint horizontal,
+vertical and diagonal changes in $(t_0,y_0)$, considers only points with lower
+$\lambda_L$ than the current center, and halves the step when a neighborhood
+does not improve the best screened point. It uses the existing finite-block
+and tail screens from `15_refine_best_pairs_by_D.py`; a screen pass is not a
+certificate and does not check region (a). The CSV is checkpointed after each
+evaluation and can be resumed with identical $X$ and $D$:
+
+```sh
+.venv/bin/python search/18_optimize_m4_fixed_X.py \
+  --output runs/m4_local/lambda_search.csv \
+  --max-evaluations 500 --step 0.01 --min-step 0.0001 --D 1
+.venv/bin/python search/18_optimize_m4_fixed_X.py \
+  --output runs/m4_local/lambda_search.csv --resume \
+  --max-evaluations 1000 --step 0.01 --min-step 0.0001 --D 1
+```
+
+To certify a promising pair, first export its exact parameters using
+`03_export_gp_config.py`, preserving the fixed `X` from
+`inputs/paper_parameters.json`, then run `scripts/run_from_parameters.py`
+with that JSON configuration. The local search makes no claim of global
+optimality and a failed local search does not imply infeasibility.
+
+`scripts/refine_strip_bounds.py --plan` lists current D=1 pairs at or above
+9/32 for an optional further search. It reads the current result table, not
+the historical 256-group selection. Running its search is optional and does
+not form part of reproducing the retained paper bounds.

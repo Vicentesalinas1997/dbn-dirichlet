@@ -1,0 +1,11 @@
+{
+  "filename": "m400_new_mesh_20261111.tar.zst",
+  "sha256": "74b0ed1316765abeed0c273b947af366a4b2836445376e08be157c81f8923cc6",
+  "size_bytes": 762526454,
+  "files": 10101,
+  "parameter_groups": 259,
+  "extract_inside": "numerics/",
+  "status": "extracted_and_checked",
+  "extracted_files_hash_checked": 10101,
+  "saved_groups_rechecked": 259
+}

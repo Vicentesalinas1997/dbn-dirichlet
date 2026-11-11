@@ -26,7 +26,7 @@ class PipelineInputTests(unittest.TestCase):
 
     def test_retained_configurations_have_exact_inputs(self):
         cases = json.loads((ROOT/'inputs/paper_parameters.json').read_text())['cases']
-        self.assertEqual(len(cases), 256)
+        self.assertEqual(len(cases), 259)
         for key, cfg in cases.items():
             m, d = int(cfg['m']), int(cfg['d'])
             self.assertEqual(m, abs(d), key)
@@ -36,6 +36,13 @@ class PipelineInputTests(unittest.TestCase):
             self.assertGreaterEqual(Fraction(cfg['X']), 480, key)
             self.assertGreater(int(cfg['M1']), 0, key)
             self.assertTrue(all(m % int(p) for p in cfg['Euler_primes']), key)
+
+    def test_strip_refinement_uses_current_baselines(self):
+        sys.path.insert(0, str(ROOT/'scripts'))
+        from refine_strip_bounds import targets, bound, STRIP_BOUND
+        selected = targets(ROOT)
+        self.assertEqual(len(selected), 105)
+        self.assertTrue(all(bound(row) >= STRIP_BOUND for row, _ in selected))
 
     def test_gp_template_has_no_author_path_or_stack_reset(self):
         source = (ROOT/'mesh_generation/region_a.gp').read_text()

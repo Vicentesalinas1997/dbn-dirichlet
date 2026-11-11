@@ -56,13 +56,26 @@ The independently generated-mesh route above uses the maintained kernels.
 Neither route reproduces Platt's GRH verification or proves the analytic
 approximation and the initial global strip for D=3/4.
 
-The 256 reported parameter groups were previously re-evaluated using saved
-meshes. Testing a new mesh-generation route for one case does not mean that
-all 256 meshes or all heuristic searches have been regenerated.
+## Completed campaign and whole-range reproduction
 
-The [m4 integration record](results/new_mesh_m4.json) reports the new-mesh
-route actually executed. Search, screening and exact export were also checked
-for m4, as were small explicit-seed refinement and bounded robust-search
-examples. The newly discovered candidates were not separately passed through
-a second full GP/Arb run; the complete integration test used the retained
-paper parameters.
+The current campaign contains 259 groups: 242 for D=1 and 17 distinct
+D=3/4 variants. Every selected group used a newly generated GP mesh followed
+by Arb at 256 bits. `results/new_mesh_m400.csv` lists the exact inputs,
+margins, block counts, stage timings and certificate hashes. The summary
+and index are in the same folder. The 2026-11-11 review checked these saved
+records and recomposed their domains; it did not repeat the function evaluations.
+
+Run `scripts/run_campaign.py --output runs/new_mesh_m400 --max-m 400`
+with the project Python to regenerate all selected groups sequentially.
+The output directory must be new, or belong to that same campaign for a
+resume. `--min-m` and `--max-m` select a smaller conductor range.
+Use `scripts/check_campaign.py --runs runs/new_mesh_m400` to check
+completed records, optionally with the same conductor range. A new valid
+mesh can have different certificate hashes from the published run.
+
+The full new-mesh archive is obtained from the authors; its checksum is in
+`results/new_mesh_m400_archive.json`. Extract it inside `numerics/`.
+The earlier archive and `check_paper_numerics.py` retain their original
+256-group selection and are documented as historical. Neither route
+repeats Platt's verification, the analytic estimates, or the initial global
+strip hypothesis for D=3/4.

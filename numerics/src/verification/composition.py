@@ -10,7 +10,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compose(run,parent_folder,candidate_folder):
+def compose(run,parent_folder,candidate_folder, *, write=True):
     parent,candidate = run/parent_folder,run/candidate_folder
     pcfg = json.loads((parent/'selected_candidate.json').read_text())
     cfg = json.loads((candidate/'selected_candidate.json').read_text())
@@ -90,6 +90,8 @@ def compose(run,parent_folder,candidate_folder):
         'smaller_cap_requires_initial_global_strip_hypothesis':True,
         'upstream_analytic_formula_audit_complete':False,
         'scope':'Fresh interval numerical checks and exact domain inclusion. This report does not establish the initial global strip hypothesis or the manuscript analytic remainder theorems.'}
+    if not write:
+        return report
     path = run/'combined_certificate.json'
     with path.open('x') as stream:json.dump(report,stream,indent=2);stream.write('\n')
     return path

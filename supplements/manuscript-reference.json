@@ -1,7 +1,7 @@
 {
-  "reference_date": "2026-11-03",
-  "sha256": "0b3b64972059ab400ae0255d4c8db9c203dba3adf408782120b2907aa0aa8d6d",
-  "scope": "Current manuscript supplied by the author; numbering and supplement correspondence refer to this source. The source was not edited.",
+  "reference_date": "2026-11-11",
+  "sha256": "a92c08be0d58046ada925c07fd4216b575e26d6ed9c7dac31976577633eaa195",
+  "scope": "Overleaf source exported on 10 November 2026; numerical appendix checked against the 259 current parameter groups. The manuscript was not edited. Lean correspondence labels are retained; Lean proof sources were not changed in this numerical review.",
   "results": {
     "normalization": "Lemma 4.7",
     "translation": "Remark 4.1",

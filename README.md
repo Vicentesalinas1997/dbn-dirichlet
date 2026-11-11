@@ -14,8 +14,9 @@ self-contained.
 | Which code does what | [Code map](numerics/numerical/CODE_MAP.md) | Match each stage to its program |
 
 All 34 Lean proof modules are needed; six are the main mathematical entry
-points. Numerical data contain 256 selected successful parameter groups,
-not all exploratory attempts. The large data archive is distributed separately
+points. The current numerical selection contains 259 successful parameter groups,
+covering 242 D=1 choices and 17 distinct D=3/4 variants. All used newly
+generated meshes and interval checks; exploratory failures are not included. The large data archive is distributed separately
 with its checksum; replaying the original subdivisions requires that archive. Generating new
 subdivisions from the retained parameters does not. The complete data archive is currently obtained from the authors.
 

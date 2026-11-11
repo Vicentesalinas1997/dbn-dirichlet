@@ -26,7 +26,9 @@ def main():
     group.add_argument('--config', type=Path, help='Exact JSON configuration from a new search')
     p.add_argument('--output', type=Path, required=True, help='NEW experiment directory')
     p.add_argument('--gp', default='gp', help='PARI/GP executable or absolute path')
-    p.add_argument('--check-gp-only', action='store_true', help='Load/configuration check; no mesh or bound')
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--check-gp-only', action='store_true', help='Load/configuration check; no mesh or bound')
+    mode.add_argument('--mesh-only', action='store_true', help='Generate new GP subdivisions and stop before Arb')
     a = p.parse_args()
     gp = shutil.which(a.gp)
     require(gp is not None, 'PARI/GP is required; install it or supply --gp /path/to/gp.')
@@ -64,7 +66,8 @@ def main():
         path = candidate/name
         inputs.append(dict(path=str(path.relative_to(out)), sha256=sha256(path)))
     gp_version = subprocess.run([gp, '--version-short'], capture_output=True, text=True, check=True).stdout.strip()
-    producer = dict(gp_version=gp_version, kind='new_mesh_and_interval_evaluation', created_at_utc=now(),
+    kind = 'new_mesh_only' if a.mesh_only else 'new_mesh_and_interval_evaluation'
+    producer = dict(gp_version=gp_version, kind=kind, created_at_utc=now(),
                     parameter_source=a.case_id or 'user-supplied configuration',
                     inputs=inputs, precision_bits=256, stored_meshes_used=False,
                     GP_role='floating-point mesh generation; Arb establishes the numerical inequalities')
@@ -100,6 +103,15 @@ def main():
         producer['generated_subdivisions'] = [dict(path=str(x.relative_to(out)), sha256=sha256(x))
                                              for x in sorted(candidate.glob('gp_*/*.csv'))]
         (out/'producer_manifest.json').write_text(json.dumps(producer, indent=2)+'\n')
+        if a.mesh_only:
+            for filename in (f'boundary_time_{tag}.csv', f'summary_boundary_time_{tag}.csv'):
+                with (mesh/filename).open(newline='') as f:
+                    rows = csv.reader(f)
+                    next(rows, None)
+                    require(bool(next(rows, None)), f'Empty GP subdivision file: {filename}.')
+            state.update(status='mesh_generated', numerical_regions_verified=False,
+                         producer_manifest_sha256=sha256(out/'producer_manifest.json'))
+            return
         stage('region_a', [sys.executable, str(out/'code/scripts/certify_region_a.py'),
                           '--config', str(candidate/'selected_candidate.json'), '--output', str(candidate),
                           '--mesh-dir', str(mesh), '--left-segments', str(segments), '--precision', '256'])

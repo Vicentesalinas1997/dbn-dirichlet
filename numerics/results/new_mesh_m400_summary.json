@@ -1,0 +1,26 @@
+{
+  "check_kind": "saved_record_validation",
+  "recomputed_intervals": false,
+  "selected_count": 259,
+  "expected_count": 259,
+  "failed_count": 0,
+  "cases_by_cap": {
+    "1": 242,
+    "3/4": 17
+  },
+  "stage_seconds": {
+    "gp_mesh": 62331.697,
+    "region_a": 22792.934,
+    "regions_bc": 11579.754,
+    "composition": 134.852
+  },
+  "total_stage_seconds": 96839.237,
+  "median_case_seconds": 315.409,
+  "max_sampled_rss_kib": 166448,
+  "finite_blocks": 15390,
+  "files": 10101,
+  "uncompressed_bytes": 2662481527,
+  "record_check_date": "2026-11-11",
+  "fresh_calculations_in_this_review": false,
+  "scope": "Completed new-mesh calculations selected by exact current input parameters; validated after completion. Times sum selected successful stages and exclude search and failed attempts."
+}

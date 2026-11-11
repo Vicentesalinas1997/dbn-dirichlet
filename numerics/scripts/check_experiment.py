@@ -4,15 +4,21 @@ import argparse
 from fractions import Fraction
 import json
 from pathlib import Path
+import sys
 
 from flint import arb, ctx
 from reproduction_support import require, sha256
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('run', type=Path)
-    a = p.parse_args(); run = a.run.resolve(strict=True);ctx.prec = 256
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.verification.composition import compose
+
+
+def check_run(run):
+    """Check saved enclosures and coverage; never evaluate the finite sums."""
+    run = Path(run).resolve(strict=True)
+    ctx.prec = 256
     def read(path):return json.loads(path.read_text())
     state = read(run/'run_state.json')
     require(state['status']=='passed_numerical_regions', 'This experiment has not passed the numerical regions.')
@@ -31,6 +37,7 @@ def main():
     require(cert['status']=='passed_numerical_regions', 'Combined status is not passed.')
     require(cert['region_a_precision_bits']==cert['regions_bc_precision_bits']==256, 'Precision mismatch.')
     config = read(run/'candidate/selected_candidate.json')
+    require(config == read(run/'input_parameters.json'), 'Candidate and exact input configurations differ.')
     for key in ['m','d','X','t0','y0']:
         require(Fraction(str(cert[key]))==Fraction(str(config[key])), 'Parameter mismatch: '+key)
     q = Fraction(config['y0'])**2+2*Fraction(config['t0'])
@@ -40,9 +47,22 @@ def main():
     for item in cert['components'].values():
         path = (run/item['path']).resolve(strict=True)
         require(run in path.parents and sha256(path)==item['sha256'], 'Component hash mismatch: '+item['path'])
-    print(json.dumps(dict(status='passed', check_kind='saved_record_validation',
-                         recomputed_intervals=False, lambda_pair=cert['lambda_pair'],
-                         caps=cert['caps'], source_certificate_sha256=state['certificate_sha256']), indent=2))
+    # Recheck all components, left-edge domain, contiguous finite blocks,
+    # tail conditions and cap inclusion using their stored interval values.
+    # The optional write=False leaves every original file untouched.
+    recomposed = compose(run, 'candidate', 'candidate', write=False)
+    require(recomposed == cert, 'Stored composition does not match the component records.')
+    return dict(status='passed', check_kind='saved_record_validation',
+                recomputed_intervals=False, composition_rechecked=True,
+                lambda_pair=cert['lambda_pair'], caps=cert['caps'],
+                source_certificate_sha256=state['certificate_sha256'])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run', type=Path)
+    args = parser.parse_args()
+    print(json.dumps(check_run(args.run), indent=2))
 
 
 if __name__=='__main__':main()

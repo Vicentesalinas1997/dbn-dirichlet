@@ -83,7 +83,13 @@ def check_run(run: Path, case_ids: list[str] | None = None) -> dict:
                 f"Effective precision mismatch: {case_id}.")
 
         tag = f"m{row['m']}_d{row['d']}"
-        parent_folder = "parent" if row["route"] == "parent_restriction" else "candidate"
+        # A direct calculation can store region (a) under parent/ as well.
+        # The frozen producer inputs identify the layout used by composition.
+        has_parent = any(item["path"] == "parent/selected_candidate.json"
+                         for item in producer["inputs"])
+        require(row["route"] != "parent_restriction" or has_parent,
+                f"Missing frozen parent configuration: {case_id}.")
+        parent_folder = "parent" if has_parent else "candidate"
         parent_dir = case / parent_folder
         candidate_dir = case / "candidate"
         a_path = parent_dir / f"arb_certification_{tag}" / f"certificate_{tag}.json"

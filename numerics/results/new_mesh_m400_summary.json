@@ -22,5 +22,8 @@
   "uncompressed_bytes": 2662481527,
   "record_check_date": "2026-11-11",
   "fresh_calculations_in_this_review": false,
-  "scope": "Completed new-mesh calculations selected by exact current input parameters; validated after completion. Times sum selected successful stages and exclude search and failed attempts."
+  "scope": "Completed new-mesh calculations selected by exact current input parameters; validated after completion. Times sum selected successful stages and exclude search and failed attempts.",
+  "gp_versions": {
+    "2.17.3": 259
+  }
 }

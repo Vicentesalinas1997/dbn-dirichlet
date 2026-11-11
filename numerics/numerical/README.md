@@ -12,7 +12,7 @@ python3.12 -m venv .venv
 
 Install PARI/GP separately. Use `gp` on PATH or supply `--gp /path/to/gp`.
 The selected campaign used Python 3.12.14, python-flint 0.9.0, NumPy 2.2.6,
-and PARI/GP 2.17.2, with Arb at 256 bits.
+and PARI/GP 2.17.3, with Arb at 256 bits.
 
 ## Regenerate a case or a range
 

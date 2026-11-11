@@ -260,7 +260,7 @@
     },
     {
       "path": "numerics/numerical/README.md",
-      "sha256": "94adf47ab14c9b7e7f7ca427042fb3367e0080f6c8727b70554f7566332666d3",
+      "sha256": "615c9914b9f6c2a96fc1048457a2fffee25369f2384028514b88d192ec651c32",
       "bytes": 3007
     },
     {
@@ -450,8 +450,8 @@
     },
     {
       "path": "numerics/results/new_mesh_m400_summary.json",
-      "sha256": "b3208ddcb8f6f3527fe1696bba87c810252d782ef6df17fc2ad81cb7173037b8",
-      "bytes": 799
+      "sha256": "c95bb1148046fb6f811bc1f7a8c4d2052a90d1ca4d6bc8c4b6ac7c51e4ee022f",
+      "bytes": 841
     },
     {
       "path": "numerics/results/verified_pairs.csv",
@@ -655,7 +655,7 @@
     },
     {
       "path": "supplements/main.pdf",
-      "sha256": "9cf7c781561481739c028fe92c5e69d1b76368fa47b3a1252e5c02417341b674",
+      "sha256": "266d2f003b8a9ec24af6685157c560d7ec2a9fba0f2fb47817c964fe4ab0df55",
       "bytes": 228679
     },
     {
@@ -670,7 +670,7 @@
     },
     {
       "path": "supplements/numerical.tex",
-      "sha256": "54b0be1721723872e3baaec3104e1a4a43aed858ce34b2198a05a947d0a896e4",
+      "sha256": "93869ca77bafc0021683c80dfd5730c629cd454cf117ce4ee22c8db5442b3302",
       "bytes": 3949
     }
   ]

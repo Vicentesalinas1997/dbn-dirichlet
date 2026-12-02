@@ -1,7 +1,7 @@
 {
   "status": "reader_edition",
-  "manuscript_sha256": "a92c08be0d58046ada925c07fd4216b575e26d6ed9c7dac31976577633eaa195",
-  "scope": "Current 259-group numerical selection and unchanged Lean coefficient package. Large full archive supplied separately. Historical records are explicitly identified.",
+  "manuscript_sha256": "0e4565d8984bdda41983a99f4dfb78b717d32f1ea6b4ea7244c645ac3477df89",
+  "scope": "Overleaf Main.tex exported on 2 December 2026; byte-for-byte identical to the source in arXiv:2610.27343v2 and submitted to Journal of Number Theory. Current 259-group numerical selection; Lean coefficient package unchanged. Full frozen archive supplied separately; historical records are identified.",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "750ce6600e607225143d89e2b05d3b17dde467569f7731738d88fb9bd97a27d0",
-      "bytes": 2372
+      "sha256": "0f71ba9b3a54a8804961cd00be32549abbd1e084f6b3dcfa0146e5e6f79f0aff",
+      "bytes": 2548
     },
     {
       "path": "lean/C0/Audit.lean",
@@ -665,8 +665,8 @@
     },
     {
       "path": "supplements/manuscript-reference.json",
-      "sha256": "ed5aa9c4110af8ac438ca5fdea24df2affce75f6015a335e0972540d04c91f43",
-      "bytes": 646
+      "sha256": "2788e6b01be22f0fdf990b70bf966eac6f5a919c1d10f78ddf4abe7a5c0ca375",
+      "bytes": 828
     },
     {
       "path": "supplements/numerical.tex",

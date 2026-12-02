@@ -1,7 +1,10 @@
 {
-  "reference_date": "2026-11-11",
-  "sha256": "a92c08be0d58046ada925c07fd4216b575e26d6ed9c7dac31976577633eaa195",
-  "scope": "Overleaf source exported on 10 November 2026; numerical appendix checked against the 259 current parameter groups. The manuscript was not edited. Lean correspondence labels are retained; Lean proof sources were not changed in this numerical review.",
+  "reference_date": "2026-12-02",
+  "source_file": "Overleaf Main.tex",
+  "sha256": "0e4565d8984bdda41983a99f4dfb78b717d32f1ea6b4ea7244c645ac3477df89",
+  "arxiv_version": "arXiv:2610.27343v2",
+  "submission": "Journal of Number Theory, 2026-12-02",
+  "scope": "Overleaf source exported on 2 December 2026. Main.tex is byte-for-byte identical to Main09oct.tex in arXiv:2610.27343v2 and is the version submitted to Journal of Number Theory. The numerical appendix was checked against the 259 current parameter groups; Lean correspondence labels are retained.",
   "results": {
     "normalization": "Lemma 4.7",
     "translation": "Remark 4.1",

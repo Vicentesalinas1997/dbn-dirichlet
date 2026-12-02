@@ -3,9 +3,12 @@
 Start with [the two-page supplement](supplements/main.pdf), accompanying the
 paper on upper bounds for Dirichlet de Bruijn–Newman constants. Its Appendix A
 explains the Lean correspondence; Appendix B explains numerical reproduction.
-The [manuscript hash](supplements/manuscript-reference.json) identifies the
-version used for this material. The [TeX source](supplements/main.tex) is
-self-contained.
+The paper submitted to the *Journal of Number Theory* on 2 December 2026 is
+[arXiv v2](https://arxiv.org/abs/2610.27343v2). The Overleaf `Main.tex`
+export saved that day is byte-for-byte identical to the arXiv source. Its
+SHA-256 and the version used for this material are given in the
+[manuscript reference](supplements/manuscript-reference.json). The
+[supplement TeX source](supplements/main.tex) is self-contained.
 
 | Read this part | Go to | What to do |
 | --- | --- | --- |
@@ -25,9 +28,8 @@ or the numerical tables. The numerical computations depend on the analytic
 estimates and Platt's verification cited in the paper. Conclusions for D=3/4
 retain the global initial-strip hypothesis.
 
-This is the reader edition of the supplementary material. The source
-repository is currently private; access can be provided by the authors.
-The numerical [results table](numerics/results/README.md) is included here.
+This is the public reader edition of the supplementary material. The
+numerical [results table](numerics/results/README.md) is included here.
 The full frozen-input archive is supplied separately by the authors, with
 its checksum. A permanent data download location and a project-wide software
 licence have not yet been assigned. Dependencies retain their own licences.
